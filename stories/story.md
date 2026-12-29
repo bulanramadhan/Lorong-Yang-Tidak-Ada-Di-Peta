@@ -592,7 +592,7 @@ Xandria mengangkat kotak kardus berbalut kain hitam yang ia temukan di depan rum
 *KRSSSSHHH…*
 Lampu merah kecil menembus kain.
 
-> **ATURAN PENUTUP (NOMOR 14): KAMU TIDAK BISA LARI DARI RUMAH YANG SUDAH MENCATAT SUARAMU. JIKA KETUKAN KETIGA DATANG DI LUAR DESA, PANGGIL NAMA ASLI PEMILIK SUARA ITU SEBELUM REKAMAN SELESAI.**
+> **ATURAN PENUTUP (NOMOR 14): KAMU TIDAK BISA LARI DARI RUMAH YANG SUDAH MENCATAT SUARAMU. JIKA KETUKAN KETIGA DATANG DI LUAR DESA, TIGA ORANG YANG MENGENAL PEMILIK SUARA HARUS MEMANGGIL NAMA ASLINYA SEBELUM REKAMAN SELESAI. PEMILIK SUARA HARUS MENGAKUI DIRINYA SENDIRI.**
 
 Semua mata tertuju pada **Xandria**.
 Clara teringat file audio singkat yang masuk ke ponselnya: rekaman itu mengikuti suara yang pernah menjawab di kamar mandi. Wajah Xandria mengeras. Untuk pertama kalinya, ia nggak melucu.
