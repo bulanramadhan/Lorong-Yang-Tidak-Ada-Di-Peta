@@ -20,8 +20,8 @@ The story has a clear central device (voice imitation + micro-habits), a coheren
 | ST-07 | Medium | Ep. 11–12 | Resolved: a partial audio message in Ep. 10 foreshadows naming the voice owner before the recording ends; Ep. 11 reveals the complete rule. | Foreshadow inserted before the rule is formally discovered. |
 | ST-08 | Medium | Prolog, Ep. 10 and Ep. 12 | Corrected to three distinct single knocks (1, pause, 2, pause, 3); remove grouped 1+2+1 notation. | Prolog corrected; final pass applies same convention in Ep. 10 and Ep. 12. |
 | ST-09 | Medium | All episodes | Resolved: A/B prompts are engagement-only; canon remains linear and is independent of comments. | Declared in screenplay format note. |
-| ST-10 | Medium | Ep. 1 onward | Narration alternates between second-person “kamu” and third-person character blocking. | Define narrator convention: second-person audience framing for hooks/bridges, third-person limited scene action; avoid switching inside a paragraph. |
-| ST-11 | Low | Ep. 7 | Partially resolved: label clarified as the third night since entering Karangweni. Full elapsed-time stamps across all episodes remain a production continuity task. | Clarified in Ep. 7; full timeline sheet still recommended. |
+| ST-10 | Medium | Ep. 1 onward | Resolved: hooks/transitions use second-person audience framing; scene blocking uses third-person action. | Convention documented in screenplay header. |
+| ST-11 | Low | Ep. 7 | Partially resolved: the third night is now anchored to entry into Karangweni. Exact elapsed hours across all episodes remain a production continuity task. | Clarified in Ep. 7; detailed timeline sheet remains recommended. |
 | ST-12 | Medium | Ep. 12 | Resolved: Clara, Nana, and Kira call Xandria separately; he affirms his identity and current reality. | Added three distinct calls and Xandria's affirmation. |
 
 ## Character continuity checks
