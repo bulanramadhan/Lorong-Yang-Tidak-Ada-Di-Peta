@@ -56,7 +56,9 @@ Status: NOT STARTED, IN PROGRESS, BLOCKED, DONE.
 - [ ] Timeline and scene assembly model.
 - [ ] Voice, dialogue, ambience, music, and subtitle tracks.
 - [ ] Preview rendering and final render validation.
-- [ ] Colab notebook for reproducible setup, resume, render, and artifact backup.
+- [x] Prepare a persistent Google Colab notebook for Blender location blockout generation, Drive caching, validation, checksums, and per-run backup (execution still pending).
+- [ ] Run the Blender Colab notebook and review all seven generated location previews/GLB exports.
+- [ ] Colab notebook for Raea renderer compatibility, GPU/Vulkan validation, and final scene rendering.
 
 ## Phase 6 — User interface and operations
 - [ ] Production dashboard.
