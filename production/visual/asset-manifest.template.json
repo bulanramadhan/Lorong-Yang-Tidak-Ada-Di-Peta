@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "project": "Lorong Yang Tidak Ada Di Peta",
+  "visual_target": "stylized_semi_realistic_3d_cinematic",
+  "assets": [
+    {
+      "asset_id": "CHR-CLARA-001",
+      "asset_type": "character",
+      "status": "planned",
+      "version": "v0.1.0",
+      "source_refs": ["assets/character-sheet-clara.png"],
+      "scale_policy": "measured",
+      "continuity_notes": ["Female, 17-18, 165 cm, athletic; match canonical sheet exactly."]
+    },
+    {
+      "asset_id": "CHR-XANDRIA-001",
+      "asset_type": "character",
+      "status": "planned",
+      "version": "v0.1.0",
+      "source_refs": ["assets/character-sheet-xandria.png"],
+      "scale_policy": "measured",
+      "continuity_notes": ["Male, 17-19, 178 cm, 63 kg; preserve hoodie front/back graphics."]
+    },
+    {
+      "asset_id": "CHR-NANA-001",
+      "asset_type": "character",
+      "status": "planned",
+      "version": "v0.1.0",
+      "source_refs": ["assets/character-sheet-nana.png"],
+      "scale_policy": "not_applicable",
+      "continuity_notes": ["Preserve white hijab, black outer garment, white dress, bag, and tasbih."]
+    },
+    {
+      "asset_id": "CHR-KIRA-001",
+      "asset_type": "character",
+      "status": "planned",
+      "version": "v0.1.0",
+      "source_refs": ["assets/character-sheet-kira.png"],
+      "scale_policy": "measured",
+      "continuity_notes": ["Male, 17, 178 cm; preserve glasses and distinct hoodie front/back graphics."]
+    }
+  ]
+}
