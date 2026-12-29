@@ -26,12 +26,12 @@ The script exits non-zero if an asset is missing, still an LFS pointer, or canno
 1. Inspect every image at full resolution, not only the contact sheet.
 2. For each video, inspect the contact sheet and play the full clip with audio.
 3. Record subject, shot/action, location, character identity, visual style, continuity risks, and any rights/provenance evidence.
-4. Assign `episode_ids` and `scene_ids` only when the actual footage clearly matches a screenplay scene. If a clip is generic inspiration, keep it global and mark it as a style reference.
+4. Keep all ten `KRL TERAKHIR` clips global style references with empty `episode_ids` and `scene_ids`. Do not treat them as in-story footage. Assign story episode/scene IDs only to production assets that visibly depict those scenes.
 5. Copy measured technical values into `assets/manifest.json`; retain the probe report as evidence.
 
 ## Current verified state
 - 16 repository paths and LFS pointer OIDs/sizes inventoried.
 - 4 character-sheet filenames linked to their character IDs (filename-level mapping only).
 - 2 generic images unclassified.
-- 10 `KRL TERAKHIR` clips unassigned; filenames do not prove they belong to this story.
+- 10 `KRL TERAKHIR` clips confirmed by the user as global visual/style references only; do not map them to story episodes or scenes.
 - Binary retrieval, image appearance, video playback, duration, resolution, frame rate, audio, episode/scene mapping, and licensing remain unverified in this session.
