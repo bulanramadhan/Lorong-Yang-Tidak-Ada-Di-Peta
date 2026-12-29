@@ -10,10 +10,12 @@ This folder contains a procedural **graybox generator**, not finished environmen
 ## Run
 
 ```bash
-blender -b --python scripts/visual/build_location_blockouts.py -- --output artifacts/location-blockouts
+blender -b --python scripts/visual/build_location_blockouts.py -- --output artifacts/location-blockouts --engine BLENDER_WORKBENCH
 ```
 
-The generator writes one `.blend`, `.glb`, and `.png` preview per location plus `blockout-manifest.json`.
+The generator writes one `.blend`, `.glb`, and `.png` preview per location plus `blockout-manifest.json`. The default `BLENDER_WORKBENCH` engine is recommended for reliable headless graybox previews; `BLENDER_EEVEE_NEXT` is optional when a working GPU context is available.
+
+A persistent Google Colab runner is available at `notebooks/blender-location-blockout-colab.ipynb`. It caches the official Blender archive in Drive, validates all seven outputs, creates SHA-256 records, and backs up each run to a unique Drive folder.
 
 ## Included location proxies
 
