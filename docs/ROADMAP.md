@@ -1,6 +1,6 @@
 # Implementation Roadmap
 
-Status: `NOT STARTED`, `IN PROGRESS`, `BLOCKED`, `DONE`.
+Status: NOT STARTED, IN PROGRESS, BLOCKED, DONE.
 
 ## Phase 0 — Repository foundation
 - [x] Establish project purpose and scope.
@@ -10,7 +10,7 @@ Status: `NOT STARTED`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 - [x] Inventory media paths, record Git LFS pointer metadata, and create asset manifest.
 - [ ] Pull LFS binaries, complete visual/audio inspection, probe video metadata, and confirm media-to-episode/scene mapping (runbook and script ready; execution pending).
 - [x] Apply screenplay continuity corrections and record editorial decisions (see story audit).
-- [ ] Decide providers, platform, and output profiles.
+- [ ] Decide final providers, platform, and output profiles.
 - [ ] Define contribution and release conventions.
 
 ## Phase 1 — Backend foundation
@@ -24,17 +24,20 @@ Status: `NOT STARTED`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 
 ## Phase 2 — Creative pre-production
 - [x] Establish initial story bible and character canon (draft; see audit findings).
-- [ ] Resolve story continuity findings and approve screenplay canon.
-- [ ] Screenplay and dialogue workflow.
-- [ ] Scene/shot breakdown and storyboard schema.
-- [ ] Prompt templates and versioning.
-- [ ] Human review and approval gates.
+- [x] Apply identified screenplay continuity corrections; exact elapsed-hour timeline and final editorial approval remain pending.
+- [x] Define initial audio voice bible, sound palette, and Gemini handoff prompt.
+- [x] Create episode-level audio cue sheet and audio delivery manifest template.
+- [ ] Complete line-by-line dialogue breakdown with stable audio IDs and approved pronunciation notes.
+- [ ] Complete exact episode chronology and scene/shot breakdown.
+- [ ] Complete visual media review and approve visual canon.
+- [ ] Approve screenplay, voice references, and production direction.
+- [ ] Define storyboard schema, prompt versioning, and human review gates.
 
 ## Phase 3 — AI provider integrations
 - [ ] Text/story provider adapter.
 - [ ] Image generation adapter.
 - [ ] Video generation adapter.
-- [ ] Text-to-speech and voice adapter.
+- [ ] Text-to-speech and voice adapter (Gemini audio generation currently planned as an owner-operated step; no API integration assumed).
 - [ ] Music and sound-effect adapters.
 - [ ] Provider capability, cost, and quota tracking.
 
@@ -44,12 +47,16 @@ Status: `NOT STARTED`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 - [ ] Retry and resume behavior.
 - [ ] Character/location/style reference propagation.
 - [ ] Asset review, selection, and revision history.
+- [ ] Asset provenance and external storage adapter for large audio/video deliverables.
 
 ## Phase 5 — Editing and export
+- [ ] Evaluate Raea compatibility with the selected Google Colab runtime and GPU.
+- [ ] Define FFmpeg processing, mixing, and encoding profiles.
+- [ ] Define Whisper transcription and subtitle workflow.
 - [ ] Timeline and scene assembly model.
 - [ ] Voice, dialogue, ambience, music, and subtitle tracks.
-- [ ] Preview rendering.
-- [ ] Export profiles and final render validation.
+- [ ] Preview rendering and final render validation.
+- [ ] Colab notebook for reproducible setup, resume, render, and artifact backup.
 
 ## Phase 6 — User interface and operations
 - [ ] Production dashboard.
@@ -59,4 +66,5 @@ Status: `NOT STARTED`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 - [ ] Deployment and backup procedures.
 
 ## Completion policy
-A phase is DONE only after implementation, relevant automated tests, and documented evidence pass. Manual verification gaps must be listed separately.
+
+A phase is DONE only after implementation, relevant automated tests, and documented evidence pass. Manual verification gaps must be listed separately. A prepared prompt or design document is not evidence that external audio generation, rendering, or device/runtime execution has succeeded.
