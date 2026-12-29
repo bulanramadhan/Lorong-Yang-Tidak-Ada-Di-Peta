@@ -8,36 +8,164 @@
       "asset_type": "character",
       "status": "planned",
       "version": "v0.1.0",
-      "source_refs": ["assets/character-sheet-clara.png"],
+      "source_refs": [
+        "assets/character-sheet-clara.png"
+      ],
       "scale_policy": "measured",
-      "continuity_notes": ["Female, 17-18, 165 cm, athletic; match canonical sheet exactly."]
+      "continuity_notes": [
+        "Female, 17-18, 165 cm, athletic; match canonical sheet exactly."
+      ]
     },
     {
       "asset_id": "CHR-XANDRIA-001",
       "asset_type": "character",
       "status": "planned",
       "version": "v0.1.0",
-      "source_refs": ["assets/character-sheet-xandria.png"],
+      "source_refs": [
+        "assets/character-sheet-xandria.png"
+      ],
       "scale_policy": "measured",
-      "continuity_notes": ["Male, 17-19, 178 cm, 63 kg; preserve hoodie front/back graphics."]
+      "continuity_notes": [
+        "Male, 17-19, 178 cm, 63 kg; preserve hoodie front/back graphics."
+      ]
     },
     {
       "asset_id": "CHR-NANA-001",
       "asset_type": "character",
       "status": "planned",
       "version": "v0.1.0",
-      "source_refs": ["assets/character-sheet-nana.png"],
+      "source_refs": [
+        "assets/character-sheet-nana.png"
+      ],
       "scale_policy": "not_applicable",
-      "continuity_notes": ["Preserve white hijab, black outer garment, white dress, bag, and tasbih."]
+      "continuity_notes": [
+        "Preserve white hijab, black outer garment, white dress, bag, and tasbih."
+      ]
     },
     {
       "asset_id": "CHR-KIRA-001",
       "asset_type": "character",
       "status": "planned",
       "version": "v0.1.0",
-      "source_refs": ["assets/character-sheet-kira.png"],
+      "source_refs": [
+        "assets/character-sheet-kira.png"
+      ],
       "scale_policy": "measured",
-      "continuity_notes": ["Male, 17, 178 cm; preserve glasses and distinct hoodie front/back graphics."]
+      "continuity_notes": [
+        "Male, 17, 178 cm; preserve glasses and distinct hoodie front/back graphics."
+      ]
+    },
+    {
+      "asset_id": "LOC-KARANGWENI-ROAD",
+      "asset_type": "location",
+      "status": "proxy_not_approved",
+      "version": "v0.1.0",
+      "source_refs": [
+        "stories/story.md",
+        "docs/story-bible.md",
+        "scripts/visual/build_location_blockouts.py"
+      ],
+      "scale_policy": "provisional",
+      "continuity_notes": [
+        "Narrow wet asphalt road enclosed by bamboo; DESA KARANGWENI sign. E09 looping variation reuses same recognizable road assets.",
+        "All dimensions are provisional graybox units, not measured canon."
+      ]
+    },
+    {
+      "asset_id": "LOC-KIRA-HOUSE",
+      "asset_type": "location",
+      "status": "proxy_not_approved",
+      "version": "v0.1.0",
+      "source_refs": [
+        "stories/story.md",
+        "docs/story-bible.md",
+        "scripts/visual/build_location_blockouts.py"
+      ],
+      "scale_policy": "provisional",
+      "continuity_notes": [
+        "Two-storey peeling white house and kamboja tree. Exterior graybox only; interior floorplan is intentionally unapproved.",
+        "All dimensions are provisional graybox units, not measured canon."
+      ]
+    },
+    {
+      "asset_id": "LOC-BACKYARD-WELL",
+      "asset_type": "location",
+      "status": "proxy_not_approved",
+      "version": "v0.1.0",
+      "source_refs": [
+        "stories/story.md",
+        "docs/story-bible.md",
+        "scripts/visual/build_location_blockouts.py"
+      ],
+      "scale_policy": "provisional",
+      "continuity_notes": [
+        "Old circular moss-covered stone well in the rear yard; camera coverage must obey the no-looking-down rule.",
+        "All dimensions are provisional graybox units, not measured canon."
+      ]
+    },
+    {
+      "asset_id": "LOC-OLD-SCHOOL",
+      "asset_type": "location",
+      "status": "proxy_not_approved",
+      "version": "v0.1.0",
+      "source_refs": [
+        "stories/story.md",
+        "docs/story-bible.md",
+        "scripts/visual/build_location_blockouts.py"
+      ],
+      "scale_policy": "provisional",
+      "continuity_notes": [
+        "Closed SD Karangweni school, including classroom and class-17 layout placeholders; exact readable signage is composited later.",
+        "All dimensions are provisional graybox units, not measured canon."
+      ]
+    },
+    {
+      "asset_id": "LOC-MIRROR-CORRIDOR",
+      "asset_type": "location",
+      "status": "proxy_not_approved",
+      "version": "v0.1.0",
+      "source_refs": [
+        "stories/story.md",
+        "docs/story-bible.md",
+        "scripts/visual/build_location_blockouts.py"
+      ],
+      "scale_policy": "provisional",
+      "continuity_notes": [
+        "Narrow mirror corridor, repeated door rhythm, yellow practical lights, and handleless final door.",
+        "All dimensions are provisional graybox units, not measured canon."
+      ]
+    },
+    {
+      "asset_id": "LOC-CLARA-HOME-PORCH",
+      "asset_type": "location",
+      "status": "proxy_not_approved",
+      "version": "v0.1.0",
+      "source_refs": [
+        "stories/story.md",
+        "docs/story-bible.md",
+        "scripts/visual/build_location_blockouts.py"
+      ],
+      "scale_policy": "provisional",
+      "continuity_notes": [
+        "Clara's home facade and porch with front door, window sightline, and streetlight; architecture remains generic pending reference.",
+        "All dimensions are provisional graybox units, not measured canon."
+      ]
+    },
+    {
+      "asset_id": "LOC-CITY-COFFEE-SHOP",
+      "asset_type": "location",
+      "status": "proxy_not_approved",
+      "version": "v0.1.0",
+      "source_refs": [
+        "stories/story.md",
+        "docs/story-bible.md",
+        "scripts/visual/build_location_blockouts.py"
+      ],
+      "scale_policy": "provisional",
+      "continuity_notes": [
+        "Ordinary city coffee shop interior for the epilogue; no real-world cafe or city identity is assumed.",
+        "All dimensions are provisional graybox units, not measured canon."
+      ]
     }
   ]
 }
