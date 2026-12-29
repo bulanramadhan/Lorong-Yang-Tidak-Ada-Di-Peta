@@ -260,7 +260,7 @@ def setup_stage(scene, target, output, resolution):
     cam.location=(target[0],-5.8,1.05)
     direction=Vector(target)-cam.location
     cam.rotation_euler=direction.to_track_quat("-Z","Y").to_euler()
-    camd.type="ORTHO"; camd.ortho_scale=2.35
+    camd.type="ORTHO"; camd.ortho_scale=6.4
     scene.camera=cam
     for name,loc,power,size,color in [
         ("Key",(target[0]-3,-4,4.5),850,4.0,(1.0,0.78,0.63)),
@@ -307,12 +307,9 @@ def main():
         bpy.context.view_layer.objects.active=next(iter(coll.objects),None)
         glb=out/entry["model_file"]
         bpy.ops.export_scene.gltf(filepath=str(glb),export_format="GLB",use_selection=True,export_apply=True)
-        if a.render:
-            # Render each character in isolation, preserving the same studio setup.
-            for c in list(scene.collection.children):
-                if c == root: continue
-            scene.render.filepath=str(out/entry["render_file"])
-            bpy.ops.render.render(write_still=True)
+    if a.render:
+        scene.render.filepath=str(out/"character-lineup.png")
+        bpy.ops.render.render(write_still=True)
     manifest["files"]={"blend":blend.name,"lineup_render":"character-lineup.png"}
     manifest["note"]="Procedural first-pass geometry only. Not a final likeness, facial rig, or animation-ready asset. Compare against canonical sheets before approval."
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")
