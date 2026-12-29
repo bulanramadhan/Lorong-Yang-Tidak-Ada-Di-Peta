@@ -24,6 +24,8 @@ CHECK_FILE="$TMP_DIR/check_drive.py"
 CHECK_OUTPUT_FILE="$TMP_DIR/check_output.txt"
 VERIFY_FILE="$TMP_DIR/verify_drive.py"
 VERIFY_OUTPUT_FILE="$TMP_DIR/verify_output.txt"
+GPU_CHECK_FILE="$TMP_DIR/check_gpu.py"
+GPU_OUTPUT_FILE="$TMP_DIR/check_gpu_output.txt"
 WRAPPER_FILE="$TMP_DIR/blender_location_blockout_wrapper.py"
 
 cleanup() {
@@ -107,14 +109,72 @@ echo "============================================================"
 if colab status -s "$SESSION_NAME"; then
     echo "[OK] Session tersedia."
 else
-    echo "[INFO] Session belum tersedia. Membuat session baru..."
-    if ! run_visible colab new -s "$SESSION_NAME"; then
-        echo "[ERROR] Gagal membuat session Colab."
+    echo "[INFO] Session belum tersedia. Membuat session GPU T4..."
+    if ! run_visible colab new -s "$SESSION_NAME" --gpu T4; then
+        echo "[ERROR] Gagal membuat session Colab dengan GPU T4."
+        echo "[INFO] Pastikan kuota/akses GPU T4 tersedia pada akun Colab."
         exit 1
     fi
-    echo "[OK] Session berhasil dibuat."
+    echo "[OK] Permintaan session GPU T4 berhasil."
 fi
 
+# ============================================================
+# VERIFY EXACT GPU MODEL
+# ============================================================
+
+cat > "$GPU_CHECK_FILE" <<'PY'
+import subprocess
+import sys
+
+try:
+    result = subprocess.run(
+        ["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"],
+        check=True, capture_output=True, text=True
+    )
+except (FileNotFoundError, subprocess.CalledProcessError) as error:
+    print("GPU_T4_VERIFIED=0", flush=True)
+    print("GPU_CHECK_ERROR=" + str(error), flush=True)
+    sys.exit(2)
+
+names = [line.strip() for line in result.stdout.splitlines() if line.strip()]
+print("GPU_NAMES=" + " | ".join(names), flush=True)
+is_t4 = bool(names) and all("T4" in name.upper() for name in names)
+print("GPU_T4_VERIFIED=" + ("1" if is_t4 else "0"), flush=True)
+if not is_t4:
+    sys.exit(3)
+PY
+
+echo
+echo "============================================================"
+echo " MEMVERIFIKASI GPU NVIDIA T4"
+echo "============================================================"
+
+if ! colab exec -s "$SESSION_NAME" -f "$GPU_CHECK_FILE" >"$GPU_OUTPUT_FILE" 2>&1; then
+    cat "$GPU_OUTPUT_FILE"
+    echo "[WARN] Session yang ada bukan GPU T4 atau GPU tidak tersedia."
+    echo "[INFO] Menghentikan session lama dan meminta T4 baru..."
+    if ! run_visible colab stop -s "$SESSION_NAME"; then
+        echo "[ERROR] Tidak dapat menghentikan session lama."
+        exit 1
+    fi
+    if ! run_visible colab new -s "$SESSION_NAME" --gpu T4; then
+        echo "[ERROR] Colab tidak dapat menyediakan GPU T4."
+        echo "[INFO] Tidak ada fallback CPU; proses dibatalkan."
+        exit 1
+    fi
+    if ! colab exec -s "$SESSION_NAME" -f "$GPU_CHECK_FILE" >"$GPU_OUTPUT_FILE" 2>&1; then
+        cat "$GPU_OUTPUT_FILE"
+        echo "[ERROR] Session baru gagal diverifikasi sebagai GPU T4."
+        exit 1
+    fi
+fi
+
+cat "$GPU_OUTPUT_FILE"
+if ! grep -q "GPU_T4_VERIFIED=1" "$GPU_OUTPUT_FILE"; then
+    echo "[ERROR] GPU yang tersedia bukan NVIDIA T4. Proses dibatalkan."
+    exit 1
+fi
+echo "[OK] NVIDIA T4 terverifikasi. Tidak ada fallback CPU."
 # ============================================================
 # CHECK GOOGLE DRIVE
 # ============================================================
