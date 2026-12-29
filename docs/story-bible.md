@@ -10,7 +10,9 @@ Empat teman tersesat ke Karangweni, sebuah desa yang merekam suara, meniru manus
 
 ## Tema dan aturan dunia
 - **Identitas vs tiruan:** makhluk dapat meniru suara/wajah, tetapi tidak konsisten meniru kebiasaan mikro dan respons spontan.
-- **Suara sebagai jejak:** menjawab atau memberi respons pada panggilan tertentu memungkinkan desa merekam suara seseorang.
+- **Suara sebagai jejak:** respons verbal kepada ketukan ketiga—termasuk pertanyaan—membuat desa merekam suara. Diam berarti tidak memberi respons.
+- **Aturan 1:** larangan berlaku untuk mencoba meninggalkan Karangweni setelah magrib, bukan untuk tiba di rumah/tempat berlindung setelah magrib.
+- **Aturan 4:** hitungan nama Ratri berlaku pada ucapan manusia yang hidup di hadapan entitas; pengulangan oleh entitas sendiri tidak menambah hitungan.
 - **Memori sebagai jangkar:** nama, kebiasaan, foto, dan ingatan bersama membantu membedakan manusia asli dari tiruan.
 - **Karangweni bersifat ambang:** ruang dan waktu berubah; rumah, sekolah, sumur, dan lorong dapat saling menggantikan.
 - **Harga emosional:** rasa bersalah dan kerinduan dipakai sebagai umpan. Ratri yang muncul tidak boleh otomatis dianggap Ratri asli.
@@ -65,7 +67,7 @@ Empat teman tersesat ke Karangweni, sebuah desa yang merekam suara, meniru manus
 | 02.17 | Waktu jangkar rekaman; jam berhenti di sini ketika siklus aktif. |
 | Melati + tanah basah | Pertanda kehadiran/rekaman Karangweni; jangan gunakan sebagai dekorasi netral. |
 | Radio tanpa kabel | Media rekaman suara; lampu merah dan desis adalah tanda aktivitas. |
-| Tiga ketukan | Ambang respons/undangan; hitung pola secara konsisten dalam naskah dan desain suara. |
+| Tiga ketukan | Ambang respons/undangan; selalu ditulis sebagai tiga ketukan terpisah dengan jeda yang jelas. Jangan gabungkan pola 1+2+1 yang terbaca sebagai empat ketukan. |
 | Cermin/pantulan terlambat | Tiruan atau identitas yang terpisah; cermin harus ditutup setelah aturan 9 diperkenalkan. |
 | Hujan pertama | Pemicu musim/kejadian Karangweni; konsisten sebagai latar hilangnya Ratri. |
 | Kebiasaan mikro | Tes identitas yang lebih kuat daripada suara atau rupa, tetapi tetap dapat dikelabui. |
@@ -75,12 +77,13 @@ Empat teman tersesat ke Karangweni, sebuah desa yang merekam suara, meniru manus
 2. **Episode 1–3:** empat tokoh masuk Karangweni, tiba di rumah Kira, menemukan peniruan suara dan ancaman di rumah.
 3. **Episode 4–5:** sumur dan sekolah mengungkap nama Ratri serta rasa bersalah Kira.
 4. **Episode 6–8:** cermin, kenangan palsu, dan rumah kembar menguji identitas; Kira harus memilih untuk tidak mengikuti tiruan Ratri.
-5. **Episode 9–10:** desa menghapus identitas; kelompok menolak panggilan dan keluar dari Karangweni.
-6. **Episode 11–12:** ancaman ternyata ikut terbawa melalui suara Xandria; aturan penutup memutus keterikatan rekaman dan kelompok selamat.
+5. **Episode 9–10:** desa menghapus identitas; kelompok menolak panggilan dan keluar dari Karangweni. Foto Ratri diletakkan di ambang pintu, lalu diambil kembali sebelum mereka benar-benar pergi.
+6. **Episode 10–11:** beberapa minggu setelah keluar, rekaman yang melekat pada suara Xandria muncul di luar desa; file audio memberi petunjuk parsial tentang cara memutusnya.
+7. **Episode 12:** Clara, Nana, dan Kira memanggil nama Xandria satu per satu; Xandria mengakui identitas dan keberadaannya di dunia nyata, sehingga rekaman kehilangan jangkar.
 
 ## Keputusan kontinuitas yang wajib dipertahankan
-- Episode 10 adalah **keluar dari Karangweni**, bukan akhir ancaman; ancaman yang tersisa adalah rekaman yang melekat pada suara Xandria. Episode 11 harus menegaskan jeda beberapa minggu dan sebab ancaman kembali.
+- Episode 10 adalah **keluar dari Karangweni**, bukan akhir ancaman. Beberapa minggu kemudian, rekaman yang melekat pada suara Xandria muncul di luar desa melalui radio yang ditemukan di depan rumah Xandria. Episode 11 memperlihatkan sebab ancaman kembali dan file audio memberi foreshadow aturan penutup.
 - Aturan 14 harus diperkenalkan secara foreshadow sebelum Episode 11 atau diposisikan jelas sebagai aturan tersembunyi yang baru ditemukan, bukan aturan yang sudah diketahui sejak awal.
 - Pada final, panggilan nama Xandria harus dijelaskan sebagai pemanggilan identitas asli untuk memutus rekaman, bukan sekadar menyebut nama.
-- Foto Ratri harus punya jalur kontinuitas yang eksplisit dari Episode 8 sampai Episode 12.
-- Penonton tidak boleh diminta menentukan A/B jika cabang cerita tidak benar-benar akan memengaruhi episode berikutnya. Jika episode tetap linear, sebut pilihan sebagai interaksi komentar, bukan keputusan kanonis.
+- Foto Ratri harus punya jalur kontinuitas yang eksplisit dari Episode 8 sampai Episode 12: diletakkan di ambang pintu, diambil kembali oleh Kira, disimpan di saku, lalu diletakkan di samping radio pada final.
+- Penonton tidak diminta menentukan A/B sebagai cabang kanonis; seluruh A/B adalah pemantik komentar dan alur cerita tetap linear.
