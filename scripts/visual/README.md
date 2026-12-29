@@ -15,7 +15,23 @@ blender -b --python scripts/visual/build_location_blockouts.py -- --output artif
 
 The generator writes one `.blend`, `.glb`, and `.png` preview per location plus `blockout-manifest.json`. The default `BLENDER_WORKBENCH` engine is recommended for reliable headless graybox previews; `BLENDER_EEVEE_NEXT` is optional when a working GPU context is available.
 
-A persistent Google Colab runner is available at `notebooks/blender-location-blockout-colab.ipynb`. It caches the official Blender archive in Drive, validates all seven outputs, creates SHA-256 records, and backs up each run to a unique Drive folder.
+## Google Colab via Termux
+
+Use the Python runner and Termux launcher (the notebook workflow has been replaced):
+
+```bash
+bash scripts/visual/blender_location_blockout.sh
+```
+
+The launcher checks/creates the `blender-blockout` Colab session, checks Google Drive, mounts it when needed, injects the local configuration into the Python runner, and executes with unlimited timeout. The Python runner caches the official Blender archive in Drive, checks runtime libraries, generates all seven locations, validates GLB/PNG signatures, creates SHA-256 records, and backs up each run into a unique Drive folder with a ZIP archive.
+
+Default Drive output:
+`/content/drive/MyDrive/Lorong-Yang-Tidak-Ada-Di-Peta/production-output/location-blockouts`
+
+Default Blender archive cache:
+`/content/drive/MyDrive/Lorong-Yang-Tidak-Ada-Di-Peta/cache/blender`
+
+The launcher accepts a custom Drive output folder and preview resolution (320–4096).
 
 ## Included location proxies
 
