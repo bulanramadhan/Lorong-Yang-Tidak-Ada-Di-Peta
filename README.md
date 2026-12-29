@@ -22,7 +22,7 @@ An AI-assisted horror storytelling and video production studio. This repository 
 
 ## Current status
 
-**Phase 0 — project foundation established.** Architecture, repository conventions, story bible baseline, initial asset manifest, and audit findings are documented. Backend implementation and AI provider integrations have not started. The screenplay continuity corrections have been applied and documented; binary media inspection and episode/scene mapping remain pending because LFS payloads are not exposed in this session.
+**Foundation and screenplay continuity baseline are in develop.** The first audio-production handoff package is being prepared on a feature branch. Gemini audio generation, binary visual-media inspection, runtime compatibility tests, and the automated rendering pipeline are not yet complete.
 
 - [Architecture](docs/architecture/overview.md)
 - [Implementation roadmap](docs/ROADMAP.md)
@@ -32,5 +32,10 @@ An AI-assisted horror storytelling and video production studio. This repository 
 - [Asset manifest](assets/manifest.json)
 - [Media asset audit and runbook](docs/audits/asset-audit.md)
 - [Media probe tool](scripts/audit_media.py)
+- [Audio production plan](docs/production/audio-production-plan.md)
+- [Episode audio cue sheet](docs/production/episode-audio-cue-sheet.md)
+- [Gemini audio handoff](docs/production/GEMINI-AUDIO-HANDOFF.md)
+- [Gemini audio generation prompt](prompts/audio/gemini-audio-generation-brief.md)
+- [Audio asset manifest template](production/audio/manifest.template.json)
 - [Prompt library conventions](prompts/README.md)
 - [Asset storage conventions](assets/README.md)
