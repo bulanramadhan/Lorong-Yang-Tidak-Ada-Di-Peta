@@ -98,15 +98,6 @@ blender --background --python scripts/characters/build_character_prototypes.py -
 The generated geometry is explicitly a **prototype/blocking pass**. It does not yet include likeness-matched facial sculpting, clean production topology, skinning, facial blendshapes, animation controls, or visual approval. The script has been committed but has not been executed in Blender in this session; output files are therefore not claimed to exist yet. Compare every result with the original character sheets before promoting any model.
 
 
-### Google Colab execution (Python only)
-
-The supported Colab workflow is the Python runner at `scripts/characters/blender_character_prototypes.sh + scripts/characters/run_character_prototypes_colab.py`. It mounts Drive, installs Blender when needed, clones this branch, executes the generator, and verifies all expected outputs. No .ipynb notebook is required. From a Colab code cell, run:
-
-```python
-!wget -q https://raw.githubusercontent.com/bulanramadhan/Lorong-Yang-Tidak-Ada-Di-Peta/feature/cinematic-location-environments/scripts/characters/blender_character_prototypes.sh + scripts/characters/run_character_prototypes_colab.py -O /content/run_character_build.py && python /content/run_character_build.py
-```
-
-
 ### Colab execution convention
 
 The production workflow follows the repository's established two-part convention: run `scripts/characters/blender_character_prototypes.sh` from Termux; it manages the named Colab session, requires and verifies an NVIDIA Tesla T4 (no CPU fallback), checks Drive, and submits `scripts/characters/run_character_prototypes_colab.py`. The Colab-side Python runner mounts Drive, installs Blender if absent, checks the T4 again, clones this feature branch, and invokes the Blender-native generator `scripts/characters/build_character_prototypes.py`. No notebook and no single-file replacement runner are used.
