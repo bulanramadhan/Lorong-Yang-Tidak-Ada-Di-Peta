@@ -33,7 +33,9 @@ Status: NOT STARTED, IN PROGRESS, BLOCKED, DONE.
 - [ ] Complete binary visual media audit and approve final 3D character models/visual canon; turnarounds and model approval remain pending.
 - [ ] Approve screenplay, voice references, and production direction.
 - [x] Define initial storyboard shot specification, JSON schema, reusable scene prompt template, and human review gates (see `docs/production/storyboard-shot-spec.md`, `schemas/storyboard-shot.schema.json`, and `prompts/visual/scene-shot-template.md`).
-- [ ] Define prompt versioning implementation and complete the episode-by-episode scene/shot breakdown.
+- [x] Define visual prompt versioning, candidate traceability, and approval manifest (see `prompts/visual/prompt-versioning.md` and `production/visual/manifest.template.json`).
+- [x] Draft episode-by-episode shotlists for the Prologue and Episodes 1–12 (see `docs/production/shotlists/`).
+- [ ] Review screenplay anchors line-by-line, resolve any timing/continuity issues in animatic, and obtain owner approval before generating final scenes.
 
 ## Phase 3 — AI provider integrations
 - [ ] Text/story provider adapter.
