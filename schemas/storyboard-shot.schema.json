@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/schemas/storyboard-shot.schema.json",
+  "$id": "urn:lorong-yang-tidak-ada-di-peta:schemas:storyboard-shot:1.0",
   "title": "Storyboard Shot",
   "description": "A production shot record for Lorong Yang Tidak Ada Di Peta. Screenplay and story-bible sources remain authoritative.",
   "type": "object",
