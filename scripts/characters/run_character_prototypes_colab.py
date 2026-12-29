@@ -88,7 +88,7 @@ def main() -> None:
     drive.mount("/content/drive")
     OUTPUT.mkdir(parents=True, exist_ok=True)
 
-    # Install both tools before cloning so Git LFS smudge can retrieve the real PNGs.
+    # Install tools first; fetch only the four canonical character-sheet LFS objects.
     run(["apt-get", "update", "-qq"])
     run(["apt-get", "install", "-y", "blender", "git-lfs"])
     run(["git", "lfs", "install", "--skip-repo"])
