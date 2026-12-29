@@ -1,11 +1,11 @@
 # Story & Character Continuity Audit
 
-**Source reviewed:** `stories/story.md` after continuity corrections (commit `5f4f83f` and follow-up knock-count fix)  
+**Source reviewed:** `stories/story.md` after continuity corrections (commit `0c83e7b`)  
 **Audit type:** Textual continuity and canon audit  
 **Status:** Editorial corrections applied to the screenplay; remaining findings are documented below.
 
 ## Summary
-The story has a clear central device (voice imitation + micro-habits), a coherent emotional center (Kira/Ratri), and a repeatable visual/audio identity (02.17, radio static, jasmine, wet earth). The main risks are rule logic, timeline transitions, prop continuity, and interactive choices that currently do not branch the plot.
+The story has a clear central device (voice imitation + micro-habits), a coherent emotional center (Kira/Ratri), and a repeatable visual/audio identity (02.17, radio static, jasmine, wet earth). The principal rule-logic, photo-prop, episode-bridge, narrator, and engagement-prompt findings have been corrected. Exact elapsed-hour chronology remains a minor follow-up.
 
 ## Findings
 
@@ -28,18 +28,18 @@ The story has a clear central device (voice imitation + micro-habits), a coheren
 - **Clara:** finger tapping is established in Ep. 1 and appears at the end; keep it as a stress/decision tell. Her emotional vulnerability to family voices is introduced in Ep. 7; echo it briefly in the finale.
 - **Xandria:** nervous voice break and humor-as-defense are consistent in Eps. 1–3 and 11–12. His warehouse trauma is introduced in Ep. 7 and should be foreshadowed before E7 if it becomes the final mechanism.
 - **Nana:** three-count breathing is established in Eps. 1 and 11. Ensure every deliberate use is three beats, and keep her observation role active rather than only reacting.
-- **Kira:** photo-touching is central, but the photo's physical movement is inconsistent after E8. Her guilt confession should remain stable: she left Ratri during evacuation and later opened the forbidden door.
+- **Kira:** photo-touching remains central; the screenplay now shows retrieval after the threshold crossing. Her guilt confession remains stable: she left Ratri during evacuation and later opened the forbidden door.
 - **Ratri:** maintain ambiguity between the real missing child and the entity impersonating her.
 
 ## Applied editorial decisions
 1. Clarify Rule 1 as a travel/exit restriction rather than a ban on entering the family home after sunset.
 2. Make Rule 3 explicitly cover any verbal response to a knock, including questions.
 3. Make Rule 4 count the entity hearing the name from a human source; its own repetition does not count.
-4. Keep the Ratri photo with Kira in E8, or add a retrieval beat at the start of E9.
-5. Add an Ep. 10 final line that the village has released them but the radio/voice imprint remains with Xandria; bridge into Ep. 11 with a clear “several weeks later.”
+4. Resolved: Kira retrieves the photo after crossing the threshold and keeps it in her pocket.
+5. Resolved: a several-weeks-later bridge shows the voice imprint and radio following Xandria outside the village.
 6. Foreshadow Rule 14 with a partial recording or note in E9/E10.
 7. Treat A/B prompts as engagement-only until a real branching production format is implemented.
-8. Standardize knock choreography in the screenplay and sound design sheet.
+8. Resolved in screenplay: each counted knock is written as a separate single knock. Carry this convention into the sound design sheet.
 
 ## Media review limitation
 The screenplay corrections above were applied on the feature branch. Narrator convention is retained as second-person hooks/bridges with third-person blocking inside scene action; avoid switching perspective within a paragraph. The full elapsed-time sheet and the visual/audio media review remain separate pending tasks because the available repository connector exposes LFS pointers rather than binary media.
