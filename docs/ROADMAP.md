@@ -8,8 +8,8 @@ Status: `NOT STARTED`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 - [x] Add repository hygiene and media tracking rules.
 - [x] Create initial canonical story bible and character continuity baseline.
 - [x] Inventory media paths, record Git LFS pointer metadata, and create asset manifest.
-- [ ] Complete visual/audio inspection and confirm media-to-episode mapping.
-- [ ] Apply and review screenplay continuity corrections.
+- [ ] Pull LFS binaries, complete visual/audio inspection, probe video metadata, and confirm media-to-episode/scene mapping (runbook and script ready; execution pending).
+- [x] Apply screenplay continuity corrections and record editorial decisions (see story audit).
 - [ ] Decide providers, platform, and output profiles.
 - [ ] Define contribution and release conventions.
 
