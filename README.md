@@ -22,10 +22,14 @@ An AI-assisted horror storytelling and video production studio. This repository 
 
 ## Current status
 
-**Phase 0 — project foundation established.** Architecture, repository conventions, and implementation roadmap are documented. Backend implementation and AI provider integrations have not started.
+**Phase 0 — project foundation established.** Architecture, repository conventions, story bible baseline, initial asset manifest, and audit findings are documented. Backend implementation and AI provider integrations have not started. Media binary inspection and screenplay continuity corrections remain pending.
 
 - [Architecture](docs/architecture/overview.md)
 - [Implementation roadmap](docs/ROADMAP.md)
 - [Story workspace conventions](stories/README.md)
+- [Canonical story bible](docs/story-bible.md)
+- [Story continuity audit](docs/audits/story-continuity-audit.md)
+- [Asset manifest](assets/manifest.json)
+- [Media asset audit](docs/audits/asset-audit.md)
 - [Prompt library conventions](prompts/README.md)
 - [Asset storage conventions](assets/README.md)
