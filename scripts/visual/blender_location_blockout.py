@@ -76,6 +76,17 @@ def require_environment() -> None:
         raise RuntimeError("Script ini harus dijalankan di Google Colab (/content tidak ditemukan).")
     if not (DRIVE_ROOT / "MyDrive").is_dir():
         raise RuntimeError("Google Drive belum ter-mount di /content/drive/MyDrive.")
+    try:
+        gpu_names = subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"],
+            text=True, stderr=subprocess.STDOUT,
+        ).splitlines()
+    except (FileNotFoundError, subprocess.CalledProcessError) as error:
+        raise RuntimeError("GPU NVIDIA tidak terdeteksi; runtime T4 wajib.") from error
+    gpu_names = [name.strip() for name in gpu_names if name.strip()]
+    if not gpu_names or not all("T4" in name.upper() for name in gpu_names):
+        raise RuntimeError("Runtime wajib NVIDIA T4. GPU terdeteksi: " + ", ".join(gpu_names or ["none"]))
+    log("[OK] GPU terverifikasi: " + ", ".join(gpu_names))
     if not REPOSITORY.startswith("https://github.com/"):
         raise ValueError("Repository harus menggunakan URL HTTPS GitHub.")
     if not BRANCH:
@@ -221,6 +232,7 @@ def validate_outputs(local_output: Path, revision: str, started: str) -> dict:
         "git_revision": revision,
         "blender_version": BLENDER_VERSION,
         "render_engine": RENDER_ENGINE,
+        "gpu": gpu_names,
         "resolution": RESOLUTION,
         "status": "GENERATED_UNREVIEWED_PROXY",
         "location_count": len(assets),
