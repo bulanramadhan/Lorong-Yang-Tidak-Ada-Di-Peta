@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "lorong-yang-tidak-ada-di-peta",
+  "production_priority": "characters_before_detailed_locations",
+  "visual_style": "stylized_semi_realistic_cinematic_3d",
+  "status": "PRE_PRODUCTION_REFERENCE_RETRIEVAL_PENDING",
+  "characters": [
+    {
+      "character_id": "CHAR-CLARA",
+      "character_name": "Clara",
+      "source_reference": "assets/character-sheet-clara.png",
+      "source_asset_id": "CHR-CLARA-001",
+      "planned_model_asset_id": "CHR3D-CLARA-001",
+      "model_file": null,
+      "interchange_file": null,
+      "rig_file": null,
+      "review_status": "REFERENCE_BINARY_NOT_YET_RETRIEVED",
+      "visual_review": "PENDING",
+      "model_approval": "NOT_STARTED",
+      "story_continuity": {
+        "traits": ["brave", "sarcastic", "skeptical"],
+        "micro_behavior": "taps steering wheel or table with thumb when thinking or anxious"
+      }
+    },
+    {
+      "character_id": "CHAR-XANDRIA",
+      "character_name": "Xandria",
+      "source_reference": "assets/character-sheet-xandria.png",
+      "source_asset_id": "CHR-XANDRIA-001",
+      "planned_model_asset_id": "CHR3D-XANDRIA-001",
+      "model_file": null,
+      "interchange_file": null,
+      "rig_file": null,
+      "review_status": "REFERENCE_BINARY_NOT_YET_RETRIEVED",
+      "visual_review": "PENDING",
+      "model_approval": "NOT_STARTED",
+      "story_continuity": {
+        "traits": ["anxious", "fearful", "talkative", "uses_jokes_as_defense"],
+        "micro_behavior": "voice pitch cracks slightly at the end of a nervous sentence"
+      }
+    },
+    {
+      "character_id": "CHAR-NANA",
+      "character_name": "Nana",
+      "source_reference": "assets/character-sheet-nana.png",
+      "source_asset_id": "CHR-NANA-001",
+      "planned_model_asset_id": "CHR3D-NANA-001",
+      "model_file": null,
+      "interchange_file": null,
+      "rig_file": null,
+      "review_status": "REFERENCE_BINARY_NOT_YET_RETRIEVED",
+      "visual_review": "PENDING",
+      "model_approval": "NOT_STARTED",
+      "story_continuity": {
+        "traits": ["calm", "gentle", "pattern_sensitive", "wears_hijab"],
+        "micro_behavior": "regulates or counts breathing in three beats before speaking"
+      }
+    },
+    {
+      "character_id": "CHAR-KIRA",
+      "character_name": "Kira",
+      "source_reference": "assets/character-sheet-kira.png",
+      "source_asset_id": "CHR-KIRA-001",
+      "planned_model_asset_id": "CHR3D-KIRA-001",
+      "model_file": null,
+      "interchange_file": null,
+      "rig_file": null,
+      "review_status": "REFERENCE_BINARY_NOT_YET_RETRIEVED",
+      "visual_review": "PENDING",
+      "model_approval": "NOT_STARTED",
+      "story_continuity": {
+        "traits": ["quiet", "thoughtful", "guarded"],
+        "micro_behavior": "touches the photograph of Ratri in her pocket before important decisions"
+      }
+    }
+  ],
+  "approval_policy": {
+    "reference_visual_review_required": true,
+    "human_model_approval_required": true,
+    "rig_deformation_tests_required": true,
+    "export_roundtrip_test_required": true,
+    "never_infer_unseen_appearance_as_canon": true
+  }
+}
