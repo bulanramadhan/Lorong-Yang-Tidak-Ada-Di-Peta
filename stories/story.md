@@ -1,7 +1,7 @@
 # LORONG YANG TIDAK ADA DI PETA — STORY.MD (VERSI ADAPTASI VIRAL)
 
 **Format:** Serial Horor Aturan (Voice Over / Storytelling)  
-**Gaya Bahasa:** Sudut pandang orang kedua ("Kamu"), kalimat pendek, dingin, *pacing* cepat, aturan bernomor, *cliffhanger* interaktif (A/B + Absen).  
+**Gaya Bahasa:** Hook dan transisi memakai sudut pandang orang kedua ("kamu"); aksi adegan memakai blocking orang ketiga yang konsisten. Jangan berganti sudut pandang di tengah paragraf. Kalimat pendek, dingin, *pacing* cepat, aturan bernomor, *cliffhanger* interaktif (A/B + Absen).  
 **Total:** Prolog + 12 Episode Lengkap (penutup dua tahap: lolos dari desa, lalu memutus rekaman)  
 **Catatan format:** Pilihan A/B adalah pemantik komentar penonton, bukan cabang cerita. Alur kanon tetap sama untuk semua penonton.  
 **Karakter Utama:**  
@@ -389,7 +389,7 @@ Retakan itu semakin lebar, mengundang kalian masuk.
 > **ATURAN NOMOR 10: SUARA YANG PALING KAMU RINDUKAN ADALAH UMPAN PALING BERBAHAYA.**
 
 **[TELEPON DARI RUMAH — 00:25]**
-Malam ketiga. Telepon rumah tiba-tiba berdering.
+Malam ketiga sejak kalian memasuki Karangweni. Telepon rumah tiba-tiba berdering.
 Clara mengangkatnya.
 Di seberang sana, terdengar suara ayahnya: *“Pulang, Nak. Ibu menunggu.”*
 Clara membeku. Ayahnya ada di kota, dan ibunya sudah lama nggak tinggal bersamanya.
