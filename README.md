@@ -44,4 +44,16 @@ An AI-assisted horror storytelling and video production studio. This repository 
 - [Prompt library conventions](prompts/README.md)
 - [Asset storage conventions](assets/README.md)
 
-- [Python-only Google Colab character build runner](scripts/characters/run_colab_character_build.py)
+- [Python-only Google Colab character build runner](scripts/characters/blender_character_prototypes.sh + scripts/characters/run_character_prototypes_colab.py)
+
+
+### Colab execution convention
+
+The production workflow follows the repository's established two-part convention: run `scripts/characters/blender_character_prototypes.sh` from Termux; it manages the named Colab session, requires and verifies an NVIDIA Tesla T4 (no CPU fallback), checks Drive, and submits `scripts/characters/run_character_prototypes_colab.py`. The Colab-side Python runner mounts Drive, installs Blender if absent, checks the T4 again, clones this feature branch, and invokes the Blender-native generator `scripts/characters/build_character_prototypes.py`. No notebook and no single-file replacement runner are used.
+
+From the repository root after updating the branch:
+
+```bash
+git pull --ff-only origin feature/cinematic-location-environments
+bash scripts/characters/blender_character_prototypes.sh
+```
