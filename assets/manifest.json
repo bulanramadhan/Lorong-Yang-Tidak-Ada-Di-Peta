@@ -134,12 +134,12 @@
       "asset_id": "VID-KRL-001",
       "path": "reference/KRL TERAKHIR - 01.mp4",
       "media_type": "video/mp4",
-      "category": "external_style_reference",
+      "category": "style_reference",
       "character_id": null,
       "episode_ids": [],
       "story_scope": "unassigned",
       "purpose": "Video reference titled KRL TERAKHIR; no direct story-episode relationship inferred from filename alone",
-      "review_status": "lfs_pointer_verified_binary_probe_pending_visual_review_pending_episode_scene_mapping_pending",
+      "review_status": "reference_role_confirmed_binary_probe_pending_visual_review_pending",
       "lfs": {
         "oid": "baa23b6e5f2785334b390cefe3b612b1d83618df42bb9ef379cdfebb34b2d2c7",
         "size_bytes": 4410363
@@ -152,18 +152,20 @@
         "frame_rate": null,
         "video_codec": null,
         "audio_codecs": []
-      }
+      },
+      "scope": "global",
+      "relationship": "visual_style_reference_only"
     },
     {
       "asset_id": "VID-KRL-002",
       "path": "reference/KRL TERAKHIR - 02.mp4",
       "media_type": "video/mp4",
-      "category": "external_style_reference",
+      "category": "style_reference",
       "character_id": null,
       "episode_ids": [],
       "story_scope": "unassigned",
       "purpose": "Video reference titled KRL TERAKHIR; no direct story-episode relationship inferred from filename alone",
-      "review_status": "lfs_pointer_verified_binary_probe_pending_visual_review_pending_episode_scene_mapping_pending",
+      "review_status": "reference_role_confirmed_binary_probe_pending_visual_review_pending",
       "lfs": {
         "oid": "da525c9255fb06710121f700e91e1e72e460e07d71acf83ac19c8e53b85eff2b",
         "size_bytes": 6116458
@@ -176,18 +178,20 @@
         "frame_rate": null,
         "video_codec": null,
         "audio_codecs": []
-      }
+      },
+      "scope": "global",
+      "relationship": "visual_style_reference_only"
     },
     {
       "asset_id": "VID-KRL-003",
       "path": "reference/KRL TERAKHIR - 03.mp4",
       "media_type": "video/mp4",
-      "category": "external_style_reference",
+      "category": "style_reference",
       "character_id": null,
       "episode_ids": [],
       "story_scope": "unassigned",
       "purpose": "Video reference titled KRL TERAKHIR; no direct story-episode relationship inferred from filename alone",
-      "review_status": "lfs_pointer_verified_binary_probe_pending_visual_review_pending_episode_scene_mapping_pending",
+      "review_status": "reference_role_confirmed_binary_probe_pending_visual_review_pending",
       "lfs": {
         "oid": "e7684946d1952d6f38004f0966fcfa3eb0ddd8729ef8e79ee6f22c4dd2d8fbc5",
         "size_bytes": 6521513
@@ -200,18 +204,20 @@
         "frame_rate": null,
         "video_codec": null,
         "audio_codecs": []
-      }
+      },
+      "scope": "global",
+      "relationship": "visual_style_reference_only"
     },
     {
       "asset_id": "VID-KRL-004",
       "path": "reference/KRL TERAKHIR - 04.mp4",
       "media_type": "video/mp4",
-      "category": "external_style_reference",
+      "category": "style_reference",
       "character_id": null,
       "episode_ids": [],
       "story_scope": "unassigned",
       "purpose": "Video reference titled KRL TERAKHIR; no direct story-episode relationship inferred from filename alone",
-      "review_status": "lfs_pointer_verified_binary_probe_pending_visual_review_pending_episode_scene_mapping_pending",
+      "review_status": "reference_role_confirmed_binary_probe_pending_visual_review_pending",
       "lfs": {
         "oid": "ac85006aab2516d4496b803dbedc8eae05f2718eda437b38700453f01c22d8bc",
         "size_bytes": 6471558
@@ -224,18 +230,20 @@
         "frame_rate": null,
         "video_codec": null,
         "audio_codecs": []
-      }
+      },
+      "scope": "global",
+      "relationship": "visual_style_reference_only"
     },
     {
       "asset_id": "VID-KRL-005",
       "path": "reference/KRL TERAKHIR - 05.mp4",
       "media_type": "video/mp4",
-      "category": "external_style_reference",
+      "category": "style_reference",
       "character_id": null,
       "episode_ids": [],
       "story_scope": "unassigned",
       "purpose": "Video reference titled KRL TERAKHIR; no direct story-episode relationship inferred from filename alone",
-      "review_status": "lfs_pointer_verified_binary_probe_pending_visual_review_pending_episode_scene_mapping_pending",
+      "review_status": "reference_role_confirmed_binary_probe_pending_visual_review_pending",
       "lfs": {
         "oid": "14c4c097b7811ab0edd47c54a2a5b02731bcb621060d0d55f62533488514f07b",
         "size_bytes": 6360291
@@ -248,18 +256,20 @@
         "frame_rate": null,
         "video_codec": null,
         "audio_codecs": []
-      }
+      },
+      "scope": "global",
+      "relationship": "visual_style_reference_only"
     },
     {
       "asset_id": "VID-KRL-006",
       "path": "reference/KRL TERAKHIR - 06.mp4",
       "media_type": "video/mp4",
-      "category": "external_style_reference",
+      "category": "style_reference",
       "character_id": null,
       "episode_ids": [],
       "story_scope": "unassigned",
       "purpose": "Video reference titled KRL TERAKHIR; no direct story-episode relationship inferred from filename alone",
-      "review_status": "lfs_pointer_verified_binary_probe_pending_visual_review_pending_episode_scene_mapping_pending",
+      "review_status": "reference_role_confirmed_binary_probe_pending_visual_review_pending",
       "lfs": {
         "oid": "6cf07b2a8de6b0f720b1cd688a45548b03b16605d654c03616e9b42cc6bc5d9c",
         "size_bytes": 7131096
@@ -272,18 +282,20 @@
         "frame_rate": null,
         "video_codec": null,
         "audio_codecs": []
-      }
+      },
+      "scope": "global",
+      "relationship": "visual_style_reference_only"
     },
     {
       "asset_id": "VID-KRL-007",
       "path": "reference/KRL TERAKHIR - 07.mp4",
       "media_type": "video/mp4",
-      "category": "external_style_reference",
+      "category": "style_reference",
       "character_id": null,
       "episode_ids": [],
       "story_scope": "unassigned",
       "purpose": "Video reference titled KRL TERAKHIR; no direct story-episode relationship inferred from filename alone",
-      "review_status": "lfs_pointer_verified_binary_probe_pending_visual_review_pending_episode_scene_mapping_pending",
+      "review_status": "reference_role_confirmed_binary_probe_pending_visual_review_pending",
       "lfs": {
         "oid": "c773f56c79345eef42e5494e7843e050a521c8b0ad5ff74914a3b8ae78334f74",
         "size_bytes": 6243417
@@ -296,18 +308,20 @@
         "frame_rate": null,
         "video_codec": null,
         "audio_codecs": []
-      }
+      },
+      "scope": "global",
+      "relationship": "visual_style_reference_only"
     },
     {
       "asset_id": "VID-KRL-008",
       "path": "reference/KRL TERAKHIR - 08.mp4",
       "media_type": "video/mp4",
-      "category": "external_style_reference",
+      "category": "style_reference",
       "character_id": null,
       "episode_ids": [],
       "story_scope": "unassigned",
       "purpose": "Video reference titled KRL TERAKHIR; no direct story-episode relationship inferred from filename alone",
-      "review_status": "lfs_pointer_verified_binary_probe_pending_visual_review_pending_episode_scene_mapping_pending",
+      "review_status": "reference_role_confirmed_binary_probe_pending_visual_review_pending",
       "lfs": {
         "oid": "3aae1040956e0127ae65996792100710c6dc6b9c1c3ff7d1f74c3870cb9655f5",
         "size_bytes": 3985119
@@ -320,18 +334,20 @@
         "frame_rate": null,
         "video_codec": null,
         "audio_codecs": []
-      }
+      },
+      "scope": "global",
+      "relationship": "visual_style_reference_only"
     },
     {
       "asset_id": "VID-KRL-009",
       "path": "reference/KRL TERAKHIR - 09.mp4",
       "media_type": "video/mp4",
-      "category": "external_style_reference",
+      "category": "style_reference",
       "character_id": null,
       "episode_ids": [],
       "story_scope": "unassigned",
       "purpose": "Video reference titled KRL TERAKHIR; no direct story-episode relationship inferred from filename alone",
-      "review_status": "lfs_pointer_verified_binary_probe_pending_visual_review_pending_episode_scene_mapping_pending",
+      "review_status": "reference_role_confirmed_binary_probe_pending_visual_review_pending",
       "lfs": {
         "oid": "27bcc4c4307d476d67d5795c150f2f4feb2892ee38c1a34752416399b1abeabc",
         "size_bytes": 12121116
@@ -344,18 +360,20 @@
         "frame_rate": null,
         "video_codec": null,
         "audio_codecs": []
-      }
+      },
+      "scope": "global",
+      "relationship": "visual_style_reference_only"
     },
     {
       "asset_id": "VID-KRL-010",
       "path": "reference/KRL TERAKHIR - 10.mp4",
       "media_type": "video/mp4",
-      "category": "external_style_reference",
+      "category": "style_reference",
       "character_id": null,
       "episode_ids": [],
       "story_scope": "unassigned",
       "purpose": "Video reference titled KRL TERAKHIR; no direct story-episode relationship inferred from filename alone",
-      "review_status": "lfs_pointer_verified_binary_probe_pending_visual_review_pending_episode_scene_mapping_pending",
+      "review_status": "reference_role_confirmed_binary_probe_pending_visual_review_pending",
       "lfs": {
         "oid": "1eb218ae7b9e778f13e3fdd03f4f93dbe63e845622eb5fac68e5381c1b8c28b4",
         "size_bytes": 27549941
@@ -368,7 +386,9 @@
         "frame_rate": null,
         "video_codec": null,
         "audio_codecs": []
-      }
+      },
+      "scope": "global",
+      "relationship": "visual_style_reference_only"
     }
   ],
   "notes": [
@@ -376,6 +396,7 @@
     "image1.png and image3.png are intentionally unassigned until visual inspection.",
     "KRL TERAKHIR clips are not assumed to depict Lorong Yang Tidak Ada Di Peta; episode links remain empty until reviewed.",
     "LFS OIDs and sizes were read from the GitHub commit's LFS pointer patches. A pointer's presence does not prove the binary object is downloadable or visually valid.",
-    "Each asset now reserves scene_ids and technical_metadata fields. Null values are deliberate: do not infer metadata or episode relationships from filenames or LFS pointer sizes."
+    "Each asset now reserves scene_ids and technical_metadata fields. Null values are deliberate: do not infer metadata or episode relationships from filenames or LFS pointer sizes.",
+    "User confirmed all ten KRL TERAKHIR MP4 files are examples/style references only. They are global references and must not be assigned to story episodes/scenes as in-world footage."
   ]
 }
