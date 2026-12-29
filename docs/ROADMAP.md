@@ -29,9 +29,13 @@ Status: NOT STARTED, IN PROGRESS, BLOCKED, DONE.
 - [x] Create episode-level audio cue sheet and audio delivery manifest template.
 - [ ] Complete line-by-line dialogue breakdown with stable audio IDs and approved pronunciation notes.
 - [ ] Complete exact episode chronology and scene/shot breakdown.
-- [ ] Complete visual media review and approve visual canon.
+- [x] Define semi-3D visual direction and canonical character locks from the owner-supplied four-character sheet (see `docs/production/semi-3d-visual-bible.md` and `prompts/visual/character-consistency.md`).
+- [ ] Complete binary visual media audit and approve final 3D character models/visual canon; turnarounds and model approval remain pending.
 - [ ] Approve screenplay, voice references, and production direction.
-- [ ] Define storyboard schema, prompt versioning, and human review gates.
+- [x] Define initial storyboard shot specification, JSON schema, reusable scene prompt template, and human review gates (see `docs/production/storyboard-shot-spec.md`, `schemas/storyboard-shot.schema.json`, and `prompts/visual/scene-shot-template.md`).
+- [x] Define visual prompt versioning, candidate traceability, and approval manifest (see `prompts/visual/prompt-versioning.md` and `production/visual/manifest.template.json`).
+- [x] Draft episode-by-episode shotlists for the Prologue and Episodes 1–12 (see `docs/production/shotlists/`).
+- [ ] Review screenplay anchors line-by-line, resolve any timing/continuity issues in animatic, and obtain owner approval before generating final scenes.
 
 ## Phase 3 — AI provider integrations
 - [ ] Text/story provider adapter.
@@ -50,7 +54,9 @@ Status: NOT STARTED, IN PROGRESS, BLOCKED, DONE.
 - [ ] Asset provenance and external storage adapter for large audio/video deliverables.
 
 ## Phase 5 — Editing and export
-- [ ] Evaluate Raea compatibility with the selected Google Colab runtime and GPU.
+- [x] Audit Raea's upstream engine, Linux target, GPU/Vulkan requirements, release ABI, and license boundary (see `docs/production/raea-compatibility-audit.md`).
+- [x] Prepare a pinned Raea v0.2.0 Colab smoke notebook and minimal 2D/3D test compositions (execution remains pending).
+- [ ] Run the smoke notebook in the actual Colab GPU runtime; prove Vulkan, 3D still, MP4, and Drive persistence before approving Raea.
 - [ ] Define FFmpeg processing, mixing, and encoding profiles.
 - [ ] Define Whisper transcription and subtitle workflow.
 - [ ] Timeline and scene assembly model.
