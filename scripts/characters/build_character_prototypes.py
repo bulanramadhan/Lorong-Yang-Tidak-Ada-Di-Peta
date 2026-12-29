@@ -240,13 +240,25 @@ def make_character(spec, root, x_offset):
         obj["prototype_status"] = "BLOCKING_PENDING_REFERENCE_LIKENESS_REVIEW"
     return coll
 
+def choose_render_engine(scene):
+    """Prefer Eevee Next, but remain compatible with Blender 4.0 Eevee."""
+    available = {item.identifier for item in scene.render.bl_rna.properties["engine"].enum_items}
+    for candidate in ("BLENDER_EEVEE_NEXT", "BLENDER_EEVEE"):
+        if candidate in available:
+            scene.render.engine = candidate
+            return candidate
+    raise RuntimeError(
+        "Blender tidak menyediakan Eevee. Engine tersedia: " + ", ".join(sorted(available))
+    )
+
+
 def setup_stage(scene, target, output, resolution):
     world=bpy.data.worlds.new("Character studio world")
     world.use_nodes=True
     world.node_tree.nodes["Background"].inputs["Color"].default_value=(0.025,0.03,0.045,1)
     world.node_tree.nodes["Background"].inputs["Strength"].default_value=0.35
     scene.world=world
-    scene.render.engine="BLENDER_EEVEE_NEXT"
+    choose_render_engine(scene)
     scene.render.resolution_x=resolution
     scene.render.resolution_y=resolution
     scene.render.resolution_percentage=100
@@ -290,7 +302,7 @@ def main():
             "render_file":f'{spec["id"].lower()}-prototype.png'
         })
     scene=bpy.context.scene
-    scene.render.engine="BLENDER_EEVEE_NEXT"
+    choose_render_engine(scene)
     scene.render.resolution_x=1600; scene.render.resolution_y=1000; scene.render.resolution_percentage=100
     # Overview camera frames all four for a quick lineup.
     target=(0,0,1.0)
