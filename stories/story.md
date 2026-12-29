@@ -516,7 +516,7 @@ Saat menoleh, wajahnya benar-benar wajah ibu Kira—tapi matanya seperti dua lub
 Pintu depan tertutup. Kunci berputar sendiri.
 *Tok.*
 Semua jam berhenti di **02.17**.
-*Tok. Tok.*
+*Tok.*
 Dari balik pintu terdengar suara kalian masing-masing—menangis, berteriak, berdoa, memohon untuk dibuka.
 
 Kira akhirnya sadar: *“Dia nggak bisa masuk kalau kita nggak menjawab. Tapi dia juga nggak bisa pergi kalau kita terus mengingatnya.”*
@@ -626,7 +626,7 @@ Lalu suaranya berubah menjadi suara **Xandria sendiri**—ketakutan, seperti ana
 
 *Tok.*
 Ketukan pertama datang dari sisi dalam pintu teras.
-*Tok. Tok.*
+*Tok.*
 Lampu teras padam. Bau melati dan tanah basah menyerbu masuk.
 
 **[MELEPASKAN RATRI — 01:15]**
