@@ -9,6 +9,8 @@ PY_FILE="$SCRIPT_DIR/run_character_prototypes_colab.py"
 TMP_DIR="$(mktemp -d "${TMPDIR:-$PREFIX/tmp}/character-prototypes.XXXXXX")"
 GPU_CHECK="$TMP_DIR/check_t4.py"
 GPU_LOG="$TMP_DIR/check_t4.log"
+DRIVE_CHECK="$TMP_DIR/check_drive.py"
+DRIVE_LOG="$TMP_DIR/check_drive.log"
 cleanup() { [[ -d "$TMP_DIR" ]] && rm -rf "$TMP_DIR"; }
 trap cleanup EXIT
 
@@ -61,7 +63,12 @@ cat "$GPU_LOG"
 grep -q "GPU_T4_VERIFIED=1" "$GPU_LOG" || { echo "[ERROR] GPU bukan Tesla T4."; exit 1; }
 
 echo "[INFO] Memastikan Google Drive ter-mount..."
-if ! colab exec -s "$SESSION_NAME" -c 'import os; print("DRIVE_MOUNTED=" + str(int(os.path.isdir("/content/drive/MyDrive"))))' 2>&1 | grep -q "DRIVE_MOUNTED=1"; then
+cat > "$DRIVE_CHECK" <<'PY'
+import os
+print("DRIVE_MOUNTED=" + str(int(os.path.isdir("/content/drive/MyDrive"))))
+PY
+if ! colab exec -s "$SESSION_NAME" -f "$DRIVE_CHECK" >"$DRIVE_LOG" 2>&1 || ! grep -q "DRIVE_MOUNTED=1" "$DRIVE_LOG"; then
+  cat "$DRIVE_LOG" || true
   colab drivemount -s "$SESSION_NAME"
 fi
 
