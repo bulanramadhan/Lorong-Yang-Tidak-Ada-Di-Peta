@@ -27,6 +27,14 @@ Status: NOT STARTED, IN PROGRESS, BLOCKED, DONE.
 - [x] Apply identified screenplay continuity corrections; exact elapsed-hour timeline and final editorial approval remain pending.
 - [x] Define initial audio voice bible, sound palette, and Gemini handoff prompt.
 - [x] Create episode-level audio cue sheet and audio delivery manifest template.
+- [x] Define character-first production order and canonical 3D character acceptance gates.
+- [x] Add machine-readable 3D character production manifest for Clara, Xandria, Nana, and Kira.
+- [x] Add Blender reference-workspace preparation script (requires actual Git LFS binaries).
+- [ ] Retrieve and visually inspect all four canonical character sheets.
+- [ ] Approve full visual turnarounds and resolve unseen/ambiguous design details.
+- [ ] Build and approve one production-quality 3D character benchmark.
+- [ ] Complete remaining three character models to the same quality bar.
+- [ ] Complete body rig, facial controls, deformation tests, and export round-trip tests.
 - [ ] Complete line-by-line dialogue breakdown with stable audio IDs and approved pronunciation notes.
 - [ ] Complete exact episode chronology and scene/shot breakdown.
 - [ ] Complete visual media review and approve visual canon.
@@ -65,6 +73,12 @@ Status: NOT STARTED, IN PROGRESS, BLOCKED, DONE.
 - [ ] Job monitor and failure diagnostics.
 - [ ] Deployment and backup procedures.
 
+## Phase 7 — Detailed location production
+- [ ] Reconcile the earlier location blockout work against current `develop` before porting any code.
+- [ ] Build detailed environments using the approved character visual style and scale.
+- [ ] Create cinematic lighting, camera, and render profiles.
+- [ ] Review all seven location assets and approve visual canon.
+
 ## Completion policy
 
-A phase is DONE only after implementation, relevant automated tests, and documented evidence pass. Manual verification gaps must be listed separately. A prepared prompt or design document is not evidence that external audio generation, rendering, or device/runtime execution has succeeded.
+A phase is DONE only after implementation, relevant automated tests, and documented evidence pass. Manual verification gaps must be listed separately. A prepared prompt, reference workspace, or successful file export is not evidence that a finished character model, rig, external audio generation, or final render has succeeded.
