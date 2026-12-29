@@ -1,0 +1,254 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "lorong-yang-tidak-ada-di-peta",
+  "generated_from_commit": "612bb3a50925cc7c80739746913e95b7ca4fd9b2",
+  "audit_scope": "Repository metadata and Git LFS pointers; visual/audio inspection pending",
+  "assets": [
+    {
+      "asset_id": "CHR-CLARA-001",
+      "path": "assets/character-sheet-clara.png",
+      "media_type": "image/png",
+      "category": "character_sheet",
+      "character_id": "CHAR-CLARA",
+      "episode_ids": [],
+      "story_scope": "global",
+      "purpose": "Canonical character reference for Clara",
+      "review_status": "metadata_verified_visual_review_pending",
+      "lfs": {
+        "oid": "sha256:4cbfad4f424b86697b1f24f079150053e56a0b2d1a96d71c2dc2f32ef7173431",
+        "size_bytes": 635857
+      }
+    },
+    {
+      "asset_id": "CHR-KIRA-001",
+      "path": "assets/character-sheet-kira.png",
+      "media_type": "image/png",
+      "category": "character_sheet",
+      "character_id": "CHAR-KIRA",
+      "episode_ids": [],
+      "story_scope": "global",
+      "purpose": "Canonical character reference for Kira",
+      "review_status": "metadata_verified_visual_review_pending",
+      "lfs": {
+        "oid": "sha256:2185fec5fcbf25733b97000d4ac81308b5b066ace536c0812bd2d54f263a15fd",
+        "size_bytes": 604218
+      }
+    },
+    {
+      "asset_id": "CHR-NANA-001",
+      "path": "assets/character-sheet-nana.png",
+      "media_type": "image/png",
+      "category": "character_sheet",
+      "character_id": "CHAR-NANA",
+      "episode_ids": [],
+      "story_scope": "global",
+      "purpose": "Canonical character reference for Nana",
+      "review_status": "metadata_verified_visual_review_pending",
+      "lfs": {
+        "oid": "sha256:96b713d8c2fd9f1d2666ec2890d8bba30319010a3d41d14e5ff1604c2fb02650",
+        "size_bytes": 508443
+      }
+    },
+    {
+      "asset_id": "CHR-XANDRIA-001",
+      "path": "assets/character-sheet-xandria.png",
+      "media_type": "image/png",
+      "category": "character_sheet",
+      "character_id": "CHAR-XANDRIA",
+      "episode_ids": [],
+      "story_scope": "global",
+      "purpose": "Canonical character reference for Xandria",
+      "review_status": "metadata_verified_visual_review_pending",
+      "lfs": {
+        "oid": "sha256:b0bc53c48219bb3dd45e2ae4bf582a03f4efe5de1631cae18ff4d38b57a15ffa",
+        "size_bytes": 618957
+      }
+    },
+    {
+      "asset_id": "IMG-UNKNOWN-001",
+      "path": "assets/image1.png",
+      "media_type": "image/png",
+      "category": "unclassified_reference",
+      "character_id": null,
+      "episode_ids": [],
+      "story_scope": "unassigned",
+      "purpose": "Unclassified image; identify subject and episode after visual review",
+      "review_status": "needs_visual_classification",
+      "lfs": {
+        "oid": "sha256:e888d5cf26a93ac4239a0c8d45115ead5e001362c174a7ae8b5714926956aab2",
+        "size_bytes": 3170720
+      }
+    },
+    {
+      "asset_id": "IMG-UNKNOWN-002",
+      "path": "assets/image3.png",
+      "media_type": "image/png",
+      "category": "unclassified_reference",
+      "character_id": null,
+      "episode_ids": [],
+      "story_scope": "unassigned",
+      "purpose": "Unclassified image; identify subject and episode after visual review",
+      "review_status": "needs_visual_classification",
+      "lfs": {
+        "oid": "sha256:a84d11efec3d40dec859a436a69c66fe9487fcff953314d58381fe6e40fe528e",
+        "size_bytes": 2681692
+      }
+    },
+    {
+      "asset_id": "VID-KRL-001",
+      "path": "reference/KRL TERAKHIR - 01.mp4",
+      "media_type": "video/mp4",
+      "category": "external_style_reference",
+      "character_id": null,
+      "episode_ids": [],
+      "story_scope": "unassigned",
+      "purpose": "Video reference titled KRL TERAKHIR; no direct story-episode relationship inferred from filename alone",
+      "review_status": "metadata_verified_content_and_episode_mapping_pending",
+      "lfs": {
+        "oid": "baa23b6e5f2785334b390cefe3b612b1d83618df42bb9ef379cdfebb34b2d2c7",
+        "size_bytes": 4410363
+      }
+    },
+    {
+      "asset_id": "VID-KRL-002",
+      "path": "reference/KRL TERAKHIR - 02.mp4",
+      "media_type": "video/mp4",
+      "category": "external_style_reference",
+      "character_id": null,
+      "episode_ids": [],
+      "story_scope": "unassigned",
+      "purpose": "Video reference titled KRL TERAKHIR; no direct story-episode relationship inferred from filename alone",
+      "review_status": "metadata_verified_content_and_episode_mapping_pending",
+      "lfs": {
+        "oid": "da525c9255fb06710121f700e91e1e72e460e07d71acf83ac19c8e53b85eff2b",
+        "size_bytes": 6116458
+      }
+    },
+    {
+      "asset_id": "VID-KRL-003",
+      "path": "reference/KRL TERAKHIR - 03.mp4",
+      "media_type": "video/mp4",
+      "category": "external_style_reference",
+      "character_id": null,
+      "episode_ids": [],
+      "story_scope": "unassigned",
+      "purpose": "Video reference titled KRL TERAKHIR; no direct story-episode relationship inferred from filename alone",
+      "review_status": "metadata_verified_content_and_episode_mapping_pending",
+      "lfs": {
+        "oid": "e7684946d1952d6f38004f0966fcfa3eb0ddd8729ef8e79ee6f22c4dd2d8fbc5",
+        "size_bytes": 6521513
+      }
+    },
+    {
+      "asset_id": "VID-KRL-004",
+      "path": "reference/KRL TERAKHIR - 04.mp4",
+      "media_type": "video/mp4",
+      "category": "external_style_reference",
+      "character_id": null,
+      "episode_ids": [],
+      "story_scope": "unassigned",
+      "purpose": "Video reference titled KRL TERAKHIR; no direct story-episode relationship inferred from filename alone",
+      "review_status": "metadata_verified_content_and_episode_mapping_pending",
+      "lfs": {
+        "oid": "ac85006aab2516d4496b803dbedc8eae05f2718eda437b38700453f01c22d8bc",
+        "size_bytes": 6471558
+      }
+    },
+    {
+      "asset_id": "VID-KRL-005",
+      "path": "reference/KRL TERAKHIR - 05.mp4",
+      "media_type": "video/mp4",
+      "category": "external_style_reference",
+      "character_id": null,
+      "episode_ids": [],
+      "story_scope": "unassigned",
+      "purpose": "Video reference titled KRL TERAKHIR; no direct story-episode relationship inferred from filename alone",
+      "review_status": "metadata_verified_content_and_episode_mapping_pending",
+      "lfs": {
+        "oid": "14c4c097b7811ab0edd47c54a2a5b02731bcb621060d0d55f62533488514f07b",
+        "size_bytes": 6360291
+      }
+    },
+    {
+      "asset_id": "VID-KRL-006",
+      "path": "reference/KRL TERAKHIR - 06.mp4",
+      "media_type": "video/mp4",
+      "category": "external_style_reference",
+      "character_id": null,
+      "episode_ids": [],
+      "story_scope": "unassigned",
+      "purpose": "Video reference titled KRL TERAKHIR; no direct story-episode relationship inferred from filename alone",
+      "review_status": "metadata_verified_content_and_episode_mapping_pending",
+      "lfs": {
+        "oid": "6cf07b2a8de6b0f720b1cd688a45548b03b16605d654c03616e9b42cc6bc5d9c",
+        "size_bytes": 7131096
+      }
+    },
+    {
+      "asset_id": "VID-KRL-007",
+      "path": "reference/KRL TERAKHIR - 07.mp4",
+      "media_type": "video/mp4",
+      "category": "external_style_reference",
+      "character_id": null,
+      "episode_ids": [],
+      "story_scope": "unassigned",
+      "purpose": "Video reference titled KRL TERAKHIR; no direct story-episode relationship inferred from filename alone",
+      "review_status": "metadata_verified_content_and_episode_mapping_pending",
+      "lfs": {
+        "oid": "c773f56c79345eef42e5494e7843e050a521c8b0ad5ff74914a3b8ae78334f74",
+        "size_bytes": 6243417
+      }
+    },
+    {
+      "asset_id": "VID-KRL-008",
+      "path": "reference/KRL TERAKHIR - 08.mp4",
+      "media_type": "video/mp4",
+      "category": "external_style_reference",
+      "character_id": null,
+      "episode_ids": [],
+      "story_scope": "unassigned",
+      "purpose": "Video reference titled KRL TERAKHIR; no direct story-episode relationship inferred from filename alone",
+      "review_status": "metadata_verified_content_and_episode_mapping_pending",
+      "lfs": {
+        "oid": "3aae1040956e0127ae65996792100710c6dc6b9c1c3ff7d1f74c3870cb9655f5",
+        "size_bytes": 3985119
+      }
+    },
+    {
+      "asset_id": "VID-KRL-009",
+      "path": "reference/KRL TERAKHIR - 09.mp4",
+      "media_type": "video/mp4",
+      "category": "external_style_reference",
+      "character_id": null,
+      "episode_ids": [],
+      "story_scope": "unassigned",
+      "purpose": "Video reference titled KRL TERAKHIR; no direct story-episode relationship inferred from filename alone",
+      "review_status": "metadata_verified_content_and_episode_mapping_pending",
+      "lfs": {
+        "oid": "27bcc4c4307d476d67d5795c150f2f4feb2892ee38c1a34752416399b1abeabc",
+        "size_bytes": 12121116
+      }
+    },
+    {
+      "asset_id": "VID-KRL-010",
+      "path": "reference/KRL TERAKHIR - 10.mp4",
+      "media_type": "video/mp4",
+      "category": "external_style_reference",
+      "character_id": null,
+      "episode_ids": [],
+      "story_scope": "unassigned",
+      "purpose": "Video reference titled KRL TERAKHIR; no direct story-episode relationship inferred from filename alone",
+      "review_status": "metadata_verified_content_and_episode_mapping_pending",
+      "lfs": {
+        "oid": "1eb218ae7b9e778f13e3fdd03f4f93dbe63e845622eb5fac68e5381c1b8c28b4",
+        "size_bytes": 27549941
+      }
+    }
+  ],
+  "notes": [
+    "Character sheets are globally scoped, not episode-bound; each episode should reference the canonical character IDs it uses.",
+    "image1.png and image3.png are intentionally unassigned until visual inspection.",
+    "KRL TERAKHIR clips are not assumed to depict Lorong Yang Tidak Ada Di Peta; episode links remain empty until reviewed.",
+    "LFS OIDs and sizes were read from the GitHub commit's LFS pointer patches. A pointer's presence does not prove the binary object is downloadable or visually valid."
+  ]
+}
