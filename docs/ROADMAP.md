@@ -83,3 +83,15 @@ Status: NOT STARTED, IN PROGRESS, BLOCKED, DONE.
 ## Completion policy
 
 A phase is DONE only after implementation, relevant automated tests, and documented evidence pass. Manual verification gaps must be listed separately. A prepared prompt, reference workspace, or successful file export is not evidence that a finished character model, rig, external audio generation, or final render has succeeded.
+
+
+### Colab execution convention
+
+The production workflow follows the repository's established two-part convention: run `scripts/characters/blender_character_prototypes.sh` from Termux; it manages the named Colab session, requires and verifies an NVIDIA Tesla T4 (no CPU fallback), checks Drive, and submits `scripts/characters/run_character_prototypes_colab.py`. The Colab-side Python runner mounts Drive, installs Blender if absent, checks the T4 again, clones this feature branch, and invokes the Blender-native generator `scripts/characters/build_character_prototypes.py`. No notebook and no single-file replacement runner are used.
+
+From the repository root after updating the branch:
+
+```bash
+git pull --ff-only origin feature/cinematic-location-environments
+bash scripts/characters/blender_character_prototypes.sh
+```
