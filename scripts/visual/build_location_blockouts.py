@@ -24,6 +24,7 @@ def args_after_separator():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default="artifacts/location-blockouts")
     parser.add_argument("--resolution", type=int, default=960)
+    parser.add_argument("--engine", choices=["BLENDER_WORKBENCH", "BLENDER_EEVEE_NEXT"], default="BLENDER_WORKBENCH", help="Workbench is recommended for headless Colab graybox previews; EEVEE requires a working GPU context.")
     return parser.parse_args(raw)
 
 
@@ -241,7 +242,15 @@ def main():
     output = Path(options.output).expanduser().resolve()
     output.mkdir(parents=True, exist_ok=True)
     scene = bpy.context.scene
-    scene.render.engine = "BLENDER_EEVEE_NEXT"
+    scene.render.engine = options.engine
+    if options.engine == "BLENDER_WORKBENCH":
+        scene.display.shading.light = "STUDIO"
+        scene.display.shading.color_type = "MATERIAL"
+        scene.display.shading.show_cavity = True
+        scene.display.shading.cavity_type = "BOTH"
+        scene.display.shading.curvature_ridge_factor = 1.25
+        scene.display.shading.curvature_valley_factor = 1.0
+        scene.display.shading.background_type = "WORLD"
     scene.render.resolution_x = options.resolution
     scene.render.resolution_y = int(options.resolution * 9 / 16)
     scene.render.resolution_percentage = 100
