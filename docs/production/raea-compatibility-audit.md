@@ -149,7 +149,11 @@ Run only after mounting Google Drive and checking that enough free disk and GPU 
 
 **Pass condition:** all gates A–D pass in a real Colab GPU runtime. Until then the status remains CONDITIONAL CANDIDATE, not COLAB-VERIFIED.
 
-## 8. Current decision and next action
+## 8. Reproducible smoke-test assets
+
+The repository now contains an isolated Colab smoke-test notebook at `notebooks/raea-colab-smoke.ipynb` and minimal 2D/3D compositions under `production/visual/raea-smoke/`. The notebook pins Raea v0.2.0 by SHA-256, checks runtime prerequisites before downloading the large binary, renders a 2D still, a 3D still, and a short MP4, then writes a JSON report to Google Drive. The notebook has been structurally reviewed and its JSON is valid; it has **not** been executed in a real Colab runtime. The compatibility status therefore remains conditional.
+
+## 9. Current decision and next action
 
 **Decision:** Keep Raea as the preferred candidate for a controlled Colab rendering experiment. Do not make it a hard dependency of the production workflow until Gate A–D pass.
 
