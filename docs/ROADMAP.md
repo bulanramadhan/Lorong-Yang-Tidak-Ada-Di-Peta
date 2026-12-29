@@ -32,7 +32,8 @@ Status: NOT STARTED, IN PROGRESS, BLOCKED, DONE.
 - [x] Define semi-3D visual direction and canonical character locks from the owner-supplied four-character sheet (see `docs/production/semi-3d-visual-bible.md` and `prompts/visual/character-consistency.md`).
 - [ ] Complete binary visual media audit and approve final 3D character models/visual canon; turnarounds and model approval remain pending.
 - [ ] Approve screenplay, voice references, and production direction.
-- [ ] Define storyboard schema, prompt versioning, and human review gates.
+- [x] Define initial storyboard shot specification, JSON schema, reusable scene prompt template, and human review gates (see `docs/production/storyboard-shot-spec.md`, `schemas/storyboard-shot.schema.json`, and `prompts/visual/scene-shot-template.md`).
+- [ ] Define prompt versioning implementation and complete the episode-by-episode scene/shot breakdown.
 
 ## Phase 3 — AI provider integrations
 - [ ] Text/story provider adapter.
