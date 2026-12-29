@@ -54,7 +54,9 @@ Status: NOT STARTED, IN PROGRESS, BLOCKED, DONE.
 - [ ] Asset provenance and external storage adapter for large audio/video deliverables.
 
 ## Phase 5 — Editing and export
-- [ ] Evaluate Raea compatibility with the selected Google Colab runtime and GPU.
+- [x] Audit Raea's upstream engine, Linux target, GPU/Vulkan requirements, release ABI, and license boundary (see `docs/production/raea-compatibility-audit.md`).
+- [x] Prepare a pinned Raea v0.2.0 Colab smoke notebook and minimal 2D/3D test compositions (execution remains pending).
+- [ ] Run the smoke notebook in the actual Colab GPU runtime; prove Vulkan, 3D still, MP4, and Drive persistence before approving Raea.
 - [ ] Define FFmpeg processing, mixing, and encoding profiles.
 - [ ] Define Whisper transcription and subtitle workflow.
 - [ ] Timeline and scene assembly model.
