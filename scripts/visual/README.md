@@ -23,7 +23,7 @@ Use the Python runner and Termux launcher (the notebook workflow has been replac
 bash scripts/visual/blender_location_blockout.sh
 ```
 
-The launcher checks/creates the `blender-blockout` Colab session, checks Google Drive, mounts it when needed, injects the local configuration into the Python runner, and executes with unlimited timeout. The Python runner caches the official Blender archive in Drive, checks runtime libraries, generates all seven locations, validates GLB/PNG signatures, creates SHA-256 records, and backs up each run into a unique Drive folder with a ZIP archive.
+The launcher checks/creates the `blender-blockout` Colab session using `colab new -s blender-blockout --gpu T4`. It verifies the actual GPU with `nvidia-smi`; an existing non-T4 session is stopped and recreated as T4. If T4 cannot be allocated or verified, execution stops without CPU fallback. The Python runner independently enforces the T4 requirement and records the GPU model in `run-report.json`. The launcher then checks Google Drive, mounts it when needed, injects the local configuration into the Python runner, and executes with unlimited timeout. The Python runner caches the official Blender archive in Drive, checks runtime libraries, generates all seven locations, validates GLB/PNG signatures, creates SHA-256 records, and backs up each run into a unique Drive folder with a ZIP archive.
 
 Default Drive output:
 `/content/drive/MyDrive/Lorong-Yang-Tidak-Ada-Di-Peta/production-output/location-blockouts`
