@@ -43,3 +43,5 @@ An AI-assisted horror storytelling and video production studio. This repository 
 - [Audio asset manifest template](production/audio/manifest.template.json)
 - [Prompt library conventions](prompts/README.md)
 - [Asset storage conventions](assets/README.md)
+
+- [Python-only Google Colab character build runner](scripts/characters/run_colab_character_build.py)
