@@ -1,6 +1,6 @@
 # Story & Character Continuity Audit
 
-**Source reviewed:** `stories/story.md` after continuity corrections (commit `0c83e7b`)  
+**Source reviewed:** `stories/story.md` after continuity corrections (commit `c5dff82`)  
 **Audit type:** Textual continuity and canon audit  
 **Status:** Editorial corrections applied to the screenplay; remaining findings are documented below.
 
