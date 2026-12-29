@@ -60,9 +60,21 @@ def require_blender():
         raise SystemExit("Run this script with Blender's bundled Python.") from exc
 
 
+def choose_render_engine(scene) -> str:
+    """Select the best Eevee engine supported by the installed Blender version."""
+    available = {item.identifier for item in scene.render.bl_rna.properties["engine"].enum_items}
+    for candidate in ("BLENDER_EEVEE_NEXT", "BLENDER_EEVEE"):
+        if candidate in available:
+            scene.render.engine = candidate
+            return candidate
+    raise RuntimeError(
+        "Blender tidak menyediakan Eevee. Engine tersedia: " + ", ".join(sorted(available))
+    )
+
+
 def build_scene(bpy, character_id: str, name: str, image_path: Path):
     scene = bpy.data.scenes.new(f"{character_id} | {name}")
-    scene.render.engine = "BLENDER_EEVEE_NEXT"
+    choose_render_engine(scene)
     scene.render.resolution_x = 1600
     scene.render.resolution_y = 1200
     scene.render.resolution_percentage = 100
