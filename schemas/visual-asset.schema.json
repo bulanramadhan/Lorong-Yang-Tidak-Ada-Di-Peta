@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bulanramadhan/Lorong-Yang-Tidak-Ada-Di-Peta/blob/develop/schemas/visual-asset.schema.json",
+  "title": "Visual Asset Manifest Entry",
+  "type": "object",
+  "required": [
+    "asset_id",
+    "asset_type",
+    "status",
+    "source_refs",
+    "version"
+  ],
+  "properties": {
+    "asset_id": {
+      "type": "string",
+      "pattern": "^(CHR|LOC|PROP|CAM|MAT)-[A-Z0-9-]+$"
+    },
+    "asset_type": {
+      "enum": [
+        "character",
+        "location",
+        "prop",
+        "camera",
+        "material",
+        "environment"
+      ]
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "proxy_not_approved",
+        "candidate",
+        "approved",
+        "rejected",
+        "deprecated"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^v[0-9]+\\.[0-9]+(\\.[0-9]+)?$"
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "source_sheet_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "dimensions_m": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      }
+    },
+    "scale_policy": {
+      "enum": [
+        "measured",
+        "provisional",
+        "not_applicable"
+      ]
+    },
+    "blender_version": {
+      "type": "string"
+    },
+    "model_file": {
+      "type": "string"
+    },
+    "gltf_file": {
+      "type": "string"
+    },
+    "preview_files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rig_version": {
+      "type": "string"
+    },
+    "animation_clips": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "continuity_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "reviewer": {
+          "type": "string"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "decision": {
+          "enum": [
+            "pending",
+            "approved",
+            "changes_requested",
+            "rejected"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
