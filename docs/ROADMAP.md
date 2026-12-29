@@ -6,6 +6,10 @@ Status: `NOT STARTED`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 - [x] Establish project purpose and scope.
 - [x] Define initial modular architecture.
 - [x] Add repository hygiene and media tracking rules.
+- [x] Create initial canonical story bible and character continuity baseline.
+- [x] Inventory media paths, record Git LFS pointer metadata, and create asset manifest.
+- [ ] Pull LFS binaries, complete visual/audio inspection, probe video metadata, and confirm media-to-episode/scene mapping (runbook and script ready; execution pending).
+- [x] Apply screenplay continuity corrections and record editorial decisions (see story audit).
 - [ ] Decide providers, platform, and output profiles.
 - [ ] Define contribution and release conventions.
 
@@ -19,7 +23,8 @@ Status: `NOT STARTED`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 - [ ] Add unit and integration tests.
 
 ## Phase 2 — Creative pre-production
-- [ ] Story bible and continuity records.
+- [x] Establish initial story bible and character canon (draft; see audit findings).
+- [ ] Resolve story continuity findings and approve screenplay canon.
 - [ ] Screenplay and dialogue workflow.
 - [ ] Scene/shot breakdown and storyboard schema.
 - [ ] Prompt templates and versioning.

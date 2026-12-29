@@ -1,8 +1,9 @@
 # LORONG YANG TIDAK ADA DI PETA — STORY.MD (VERSI ADAPTASI VIRAL)
 
 **Format:** Serial Horor Aturan (Voice Over / Storytelling)  
-**Gaya Bahasa:** Sudut pandang orang kedua ("Kamu"), kalimat pendek, dingin, *pacing* cepat, aturan bernomor, *cliffhanger* interaktif (A/B + Absen).  
-**Total:** Prolog + 12 Episode Lengkap (Sampai Selamat)  
+**Gaya Bahasa:** Hook dan transisi memakai sudut pandang orang kedua ("kamu"); aksi adegan memakai blocking orang ketiga yang konsisten. Jangan berganti sudut pandang di tengah paragraf. Kalimat pendek, dingin, *pacing* cepat, aturan bernomor, *cliffhanger* interaktif (A/B + Absen).  
+**Total:** Prolog + 12 Episode Lengkap (penutup dua tahap: lolos dari desa, lalu memutus rekaman)  
+**Catatan format:** Pilihan A/B adalah pemantik komentar penonton, bukan cabang cerita. Alur kanon tetap sama untuk semua penonton.  
 **Karakter Utama:**  
 - **Clara** — Pemberani, sarkastik, skeptis. *Kebiasaan kecil:* mengetuk-ngetuk kulit setir / meja saat berpikir atau cemas.  
 - **Xandria** — Cemas, penakut, suka melucu/menggombal sebagai tameng. *Kebiasaan kecil:* nadanya sedikit pecah di ujung kalimat saat gugup.  
@@ -12,10 +13,10 @@
 ---
 
 ## DAFTAR ATURAN BERTAHAN HIDUP (KARANGWENI)
-1. **Jangan pulang setelah magrib.**
+1. **Jangan mencoba meninggalkan Karangweni setelah magrib.** Kalian boleh tiba di tempat berlindung setelah magrib; larangan berlaku pada usaha keluar dari desa.
 2. **Hafalkan kebiasaan kecil mereka** — tiruan bisa meniru suara, tapi tidak kebiasaan kecil.
-3. **Jangan jawab ketukan ketiga** (bahkan pertanyaan spontan dianggap undangan).
-4. **Jangan biarkan dia mendengar namanya (Ratri) tiga kali.**
+3. **Jangan memberi respons verbal pada ketukan ketiga.** Pertanyaan spontan seperti “siapa itu?” tetap dihitung sebagai jawaban; diam berarti tidak mengeluarkan suara kepada pengetuk.
+4. **Jangan ucapkan nama Ratri tiga kali di hadapan sosok yang menirunya.** Hitungan hanya berlaku untuk ucapan manusia yang masih hidup; pengulangan nama oleh entitas tidak menambah hitungan.
 5. **Jangan biarkan dia tahu siapa yang paling takut.**
 6. **Jangan lihat ke bawah sumur.**
 7. **Jika burung berhenti berkicau, berhenti sebut nama.**
@@ -25,7 +26,7 @@
 11. **Tiruan selalu satu detik terlambat.**
 12. **Pulang hanya dengan membawa yang benar-benar milikmu.**
 13. **Tulis nama kalian sendiri sebelum desa menghapusnya.**
-14. **Aturan Penutup:** *Kamu tidak bisa lari dari rumah yang sudah mencatat suaramu. Jika ketukan ketiga datang di luar desa, jangan hanya diam—panggil nama asli pemilik suara itu sebelum rekaman selesai.*
+14. **Aturan Penutup:** *Kamu tidak bisa lari dari rumah yang sudah mencatat suaramu. Jika ketukan ketiga datang di luar desa, jangan hanya diam—tiga orang yang mengenal pemilik suara harus memanggil nama aslinya sebelum rekaman selesai; pemilik suara harus mengakui dirinya sendiri.*
 
 ---
 
@@ -47,7 +48,7 @@ Suara perempuan keluar dari speaker. Suara Sulastri, yang sudah dimakamkan tujuh
 
 *Tok.*
 Pintu depan bergetar.
-*Tok. Tok.*
+*Tok.*
 *“Pak… aku pulang.”*
 
 Bau melati berubah menjadi bau kuburan yang baru dibuka. Kunci pintu berputar pelan, meski nggak ada tangan di gagangnya.
@@ -109,7 +110,7 @@ Ujung desa cuma punya satu rumah. Dua lantai. Cat putih mengelupas. Pohon kamboj
 Rumah keluarga Kira.
 
 Udara dingin langsung keluar begitu pintu dibuka, membawa bau melati yang terlalu pekat.
-Jam dinding menunjukkan **18.05**, tapi di luar jendela… langit sudah hitam pekat seperti tengah malam.
+Jam dinding menunjukkan **18.05**, tapi di luar jendela… langit sudah hitam pekat seperti tengah malam. Kalian tiba sebelum magrib, tetapi anomali waktu membuat rumah menunjukkan jam yang lebih lambat; Aturan 1 melarang usaha meninggalkan desa setelah magrib, bukan kedatangan ke rumah.
 
 Di lemari kaca ada foto keluarga Kira. Kira kecil berdiri di samping adiknya—**Ratri**. Adiknya yang hilang.
 Lalu Kira berdiri di depan tangga dan menatap kalian dengan serius:
@@ -179,7 +180,9 @@ Cermin dipenuhi embun, dan di tengahnya tertulis dengan jelas:
 **SATU SUDAH MENJAWAB.**
 
 Clara menoleh tajam ke arah Xandria.
-*“Gue cuma nanya siapa yang di kamar mandi,”* bisik Xandria. Suaranya pecah.
+*“Gue refleks nanya siapa yang di kamar mandi setelah suara itu minta disisir. Gue tahu harusnya diam,”* bisik Xandria. Suaranya pecah.
+
+Di halaman buku, ada catatan kecil: *“Jawaban tidak harus berupa kata yang diminta. Pertanyaan, panggilan, atau gumaman kepada pengetuk tetap membuka jejak suara.”*
 Kira menutup buku catatan. *“Dia nggak butuh jawaban lengkap. Dia cuma butuh tahu suara kalian.”*
 
 **[LORONG DI BALIK LEMARI — 01:55]**
@@ -190,7 +193,7 @@ Nana menemukan foto Ratri terselip di bawah buku. Di belakangnya tertulis:
 
 > **ATURAN NOMOR 4: JANGAN BIARKAN DIA MENDENGAR NAMANYA TIGA KALI.**
 
-Dari dalam lemari, suara itu berbisik: *“Ratri… Ratri… Ratri…”*
+Dari dalam lemari, suara itu berbisik: *“Ratri… Ratri… Ratri…”* Tak seorang pun dari kalian mengucapkan nama itu lagi. Kira menutup mulutnya rapat-rapat; suara yang mengulang nama itu bukan suara manusia yang hidup, jadi hitungan aturan belum bertambah.
 Pintu lemari terbuka sedikit. Di balik pakaian, nggak ada dinding.
 Yang ada cuma lorong sempit menurun, gelap, dan berbau tanah kuburan yang baru dibuka.
 
@@ -268,7 +271,7 @@ Sumur tua itu dikelilingi batu berlumut.
 > **ATURAN NOMOR 7: JIKA BURUNG BERHENTI BERKICAU, BERHENTI SEBUT NAMA.**
 
 Dari dalam sumur, terdengar suara **Clara** sendiri: *“Lihat ke bawah.”*
-Clara mundur. Suara itu tertawa, lalu memanggil nama Nana, Xandria, dan Kira satu per satu—seperti orang yang sedang tenggelam.
+Clara mundur. Suara itu tertawa, lalu memanggil nama Nana, Xandria, dan Kira satu per satu—seperti orang yang sedang tenggelam. Burung-burung yang tadi berkicau mendadak senyap. Tak satu pun dari kalian membalas atau menyebut nama siapa pun sampai suara itu lenyap.
 
 **[POCONG DI TEPI SUMUR — 01:15]**
 Tangan pucat meraih bibir sumur. Tangan kedua menyusul.
@@ -386,7 +389,7 @@ Retakan itu semakin lebar, mengundang kalian masuk.
 > **ATURAN NOMOR 10: SUARA YANG PALING KAMU RINDUKAN ADALAH UMPAN PALING BERBAHAYA.**
 
 **[TELEPON DARI RUMAH — 00:25]**
-Malam ketiga. Telepon rumah tiba-tiba berdering.
+Malam ketiga sejak kalian memasuki Karangweni. Telepon rumah tiba-tiba berdering.
 Clara mengangkatnya.
 Di seberang sana, terdengar suara ayahnya: *“Pulang, Nak. Ibu menunggu.”*
 Clara membeku. Ayahnya ada di kota, dan ibunya sudah lama nggak tinggal bersamanya.
@@ -445,7 +448,7 @@ Di ujung lorong berdiri satu pintu tanpa pegangan. Di atasnya tertulis:
 
 Nana memejamkan mata dan berdoa pelan. Jeritan di lorong seketika berhenti.
 Kira menatap foto Ratri di tangannya. Dia sadar dia nggak bisa membawa pulang sosok yang memanggil dari lorong.
-Dengan berat hati, Kira meletakkan foto itu di lantai.
+Dengan berat hati, Kira meletakkan foto itu di lantai, tepat di sisi dalam ambang pintu. Setelah pintu terbuka dan mereka melewati ambang, Kira berbalik sekali, mengambil foto itu—bukan sosok yang menyerupai Ratri—lalu menyimpannya kembali ke saku.
 *“Aku nggak bisa membawa dia pulang.”*
 
 Pintu terbuka. Di baliknya terdengar suara hujan dari dunia nyata.
@@ -482,7 +485,7 @@ Dan di papan pengumuman desa, nama **Clara** sudah tertulis di daftar orang hila
 Kalian berlari ke arah gerbang. Tapi jalan keluar berubah menjadi lorong bambu yang berulang. Di setiap tikungan, papan namanya tetap sama: **KARANGWENI**.
 
 Clara berhenti. *“Kita nggak bisa lari dari tempat yang nggak mau mengingat kita.”*
-Kira menggenggam foto adiknya di saku. *“Kalau begitu kita harus membuatnya ingat.”*
+Kira meraba foto adiknya di saku, memastikan foto itu masih ada. *“Kalau begitu kita harus membuatnya ingat.”*
 
 Dari hutan, suara ketukan terdengar tiga kali.
 Kali ini datang dari dalam tanah… tepat di bawah kaki kalian.
@@ -513,7 +516,7 @@ Saat menoleh, wajahnya benar-benar wajah ibu Kira—tapi matanya seperti dua lub
 Pintu depan tertutup. Kunci berputar sendiri.
 *Tok.*
 Semua jam berhenti di **02.17**.
-*Tok. Tok.*
+*Tok.*
 Dari balik pintu terdengar suara kalian masing-masing—menangis, berteriak, berdoa, memohon untuk dibuka.
 
 Kira akhirnya sadar: *“Dia nggak bisa masuk kalau kita nggak menjawab. Tapi dia juga nggak bisa pergi kalau kita terus mengingatnya.”*
@@ -535,14 +538,17 @@ Kalian memejamkan mata, saling menggenggam tangan, mengingat kebiasaan kecil mas
 Pintu terbuka. Kalian jatuh ke jalan aspal basah di luar desa. Saat menoleh, rumah itu sudah hilang.
 
 **[PESAN 02.17 — 02:50]**
-Beberapa minggu kemudian, kalian ditemukan warga dan kembali hidup normal.
-Tapi malam itu, pukul **02.17**, ponsel Clara bergetar.
+Beberapa minggu kemudian, kalian ditemukan warga dan kembali hidup normal. Foto Ratri tetap bersama Kira; yang mereka tinggalkan di Karangweni adalah tiruan yang memanggil dari lorong.
+
+Pada malam yang sama ketika mereka mulai percaya semuanya selesai, tepat pukul **02.17**, ponsel Clara bergetar.
 Pesan dari nomor tak dikenal:
 **KALIAN SUDAH PULANG. TAPI ADA SATU YANG TERTINGGAL.**
 
 Clara langsung menelepon Nana. Dari ujung telepon terdengar ketukan.
 *Tok. Tok.*
 Lalu suara Nana berbisik: *“Jangan jawab ketukan ketiga.”*
+
+Panggilan terputus sebelum ketukan berikutnya. Clara tidak membuka pintu. Ia mengirim pesan ke grup, tetapi hanya menerima satu balasan kosong—sebuah file audio berdurasi beberapa detik. Di balik desisnya terdengar suara Xandria, lalu bisikan: *“Jika ketukan itu datang di luar desa, sebut nama pemilik suara sebelum rekaman selesai.”* Itu petunjuk yang belum lengkap, bukan aturan baru yang sudah mereka pahami.
 Clara menatap pintu kamarnya.
 *Tok.*
 
@@ -582,14 +588,14 @@ Kira menyentuh foto Ratri di sakunya.
 
 Mereka asli.
 
-Kira meletakkan kotak kardus berbalut kain hitam di teras. Dari dalamnya, terdengar desis pelan:
+Xandria mengangkat kotak kardus berbalut kain hitam yang ia temukan di depan rumahnya sebelum datang. Ia membawanya ke teras Clara karena desis di dalamnya menyebut namanya. Kira membantu meletakkannya. Dari dalam kotak terdengar desis pelan:
 *KRSSSSHHH…*
 Lampu merah kecil menembus kain.
 
-> **ATURAN PENUTUP (NOMOR 14): KAMU TIDAK BISA LARI DARI RUMAH YANG SUDAH MENCATAT SUARAMU. JIKA KETUKAN KETIGA DATANG DI LUAR DESA, PANGGIL NAMA ASLI PEMILIK SUARA ITU SEBELUM REKAMAN SELESAI.**
+> **ATURAN PENUTUP (NOMOR 14): KAMU TIDAK BISA LARI DARI RUMAH YANG SUDAH MENCATAT SUARAMU. JIKA KETUKAN KETIGA DATANG DI LUAR DESA, TIGA ORANG YANG MENGENAL PEMILIK SUARA HARUS MEMANGGIL NAMA ASLINYA SEBELUM REKAMAN SELESAI. PEMILIK SUARA HARUS MENGAKUI DIRINYA SENDIRI.**
 
 Semua mata tertuju pada **Xandria**.
-Wajah Xandria mengeras. Untuk pertama kalinya, ia nggak melucu.
+Clara teringat file audio singkat yang masuk ke ponselnya: rekaman itu mengikuti suara yang pernah menjawab di kamar mandi. Wajah Xandria mengeras. Untuk pertama kalinya, ia nggak melucu.
 *“Waktu gue nanya siapa di kamar mandi,”* bisiknya, *“suara gue kepegang sama tempat itu. Makanya ketukannya masih ngikutin kita ke sini.”*
 
 Jam di ponsel mereka berempat serentak berhenti lagi di **02.17**.
@@ -620,7 +626,7 @@ Lalu suaranya berubah menjadi suara **Xandria sendiri**—ketakutan, seperti ana
 
 *Tok.*
 Ketukan pertama datang dari sisi dalam pintu teras.
-*Tok. Tok.*
+*Tok.*
 Lampu teras padam. Bau melati dan tanah basah menyerbu masuk.
 
 **[MELEPASKAN RATRI — 01:15]**
@@ -637,7 +643,9 @@ Ketukan ketiga jatuh.
 
 Di saat yang sama, **Clara, Nana, dan Kira** nggak menunggu. Mereka menjalankan **Aturan Nomor 14**—bukan menghadap ke pintu, melainkan menatap tepat ke arah Xandria yang berdiri di tengah lingkaran mereka.
 
-*“**Xandria.**”*
+Clara memanggil lebih dulu: *“Xandria.”*
+Nana menyusul, setelah menghitung napasnya dalam tiga hitungan: *“Xandria.”*
+Terakhir, Kira menyebut namanya sambil menatap langsung ke matanya: *“Xandria.”*
 
 Xandria membuka mata. Ia nggak menjawab pintu. Ia nggak menoleh ke radio. Ia hanya menatap tiga sahabatnya yang benar-benar nyata.
 *“Gue di sini. Gue nggak di gudang itu lagi. Gue nggak di Karangweni.”*
