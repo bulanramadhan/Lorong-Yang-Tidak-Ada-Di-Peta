@@ -22,7 +22,7 @@ An AI-assisted horror storytelling and video production studio. This repository 
 
 ## Current status
 
-**Foundation and screenplay continuity baseline are in develop.** The first audio-production handoff package is being prepared on a feature branch. Gemini audio generation, binary visual-media inspection, runtime compatibility tests, and the automated rendering pipeline are not yet complete.
+**Foundation and screenplay continuity baseline are in develop.** Character-first 3D production planning and a Blender reference-workspace preparation tool are now being implemented on a feature branch. The four canonical character sheets are tracked as Git LFS assets, but their binary contents still require retrieval and visual review before likeness modeling can begin. No finished 3D character model or rig is claimed yet.
 
 - [Architecture](docs/architecture/overview.md)
 - [Implementation roadmap](docs/ROADMAP.md)
@@ -32,6 +32,9 @@ An AI-assisted horror storytelling and video production studio. This repository 
 - [Asset manifest](assets/manifest.json)
 - [Media asset audit and runbook](docs/audits/asset-audit.md)
 - [Media probe tool](scripts/audit_media.py)
+- [Character production plan](docs/production/character-production-plan.md)
+- [3D character manifest](production/characters/manifest.json)
+- [Blender reference workspace tool](scripts/characters/prepare_reference_workspace.py)
 - [Audio production plan](docs/production/audio-production-plan.md)
 - [Episode audio cue sheet](docs/production/episode-audio-cue-sheet.md)
 - [Gemini audio handoff](docs/production/GEMINI-AUDIO-HANDOFF.md)
