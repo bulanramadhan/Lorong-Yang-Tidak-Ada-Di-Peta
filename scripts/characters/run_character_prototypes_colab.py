@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -16,9 +17,9 @@ CHARACTER_IDS = {"CHAR-CLARA", "CHAR-XANDRIA", "CHAR-NANA", "CHAR-KIRA"}
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
-def run(command: list[str], *, cwd: Path | None = None) -> None:
+def run(command: list[str], *, cwd: Path | None = None, env: dict | None = None) -> None:
     print("\n$ " + " ".join(map(str, command)), flush=True)
-    subprocess.run(command, cwd=cwd, check=True, text=True)
+    subprocess.run(command, cwd=cwd, check=True, text=True, env=env)
 
 
 def require_t4() -> None:
@@ -94,8 +95,9 @@ def main() -> None:
 
     if WORKDIR.exists():
         shutil.rmtree(WORKDIR)
-    run(["git", "clone", "--depth", "1", "--single-branch", "--branch", BRANCH, REPOSITORY, str(WORKDIR)])
-    run(["git", "lfs", "pull"], cwd=WORKDIR)
+    run(["git", "clone", "--depth", "1", "--single-branch", "--branch", BRANCH, REPOSITORY, str(WORKDIR)], env={**os.environ, "GIT_LFS_SKIP_SMUDGE": "1"})
+    run(["git", "lfs", "fetch", "origin", BRANCH, "--include=assets/character-sheet-*.png"], cwd=WORKDIR)
+    run(["git", "lfs", "checkout", "assets/character-sheet-clara.png", "assets/character-sheet-xandria.png", "assets/character-sheet-nana.png", "assets/character-sheet-kira.png"], cwd=WORKDIR)
     revision = subprocess.check_output(
         ["git", "-C", str(WORKDIR), "rev-parse", "HEAD"], text=True
     ).strip()
