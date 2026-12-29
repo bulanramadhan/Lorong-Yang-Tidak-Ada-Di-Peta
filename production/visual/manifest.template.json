@@ -1,0 +1,49 @@
+{
+  "$schema": "urn:lorong-yang-tidak-ada-di-peta:schemas:visual-asset-manifest:1.0",
+  "project": "Lorong Yang Tidak Ada Di Peta",
+  "manifest_version": "1.0.0",
+  "assets": [
+    {
+      "asset_id": "VIS-E01-SC001-SH001-CAND-001",
+      "shot_id": "E01-SC001-SH001",
+      "episode_id": "E01",
+      "prompt_id": "VIS-E01-SC001-SH001-P1.0.0",
+      "candidate_parent_id": null,
+      "asset_role": "storyboard_candidate",
+      "status": "planned",
+      "source_anchor": "Exact screenplay heading/action/dialogue anchor",
+      "character_reference_ids": ["CHR-CLARA-001"],
+      "character_reference_sha256": [],
+      "prompt_file": "prompts/visual/scene-shot-template.md",
+      "prompt_sha256": null,
+      "provider": null,
+      "model": null,
+      "model_version": null,
+      "generated_at": null,
+      "generation_settings": {
+        "width": null,
+        "height": null,
+        "aspect_ratio": "16:9",
+        "seed": null,
+        "notes": null
+      },
+      "output": {
+        "path": null,
+        "mime_type": null,
+        "size_bytes": null,
+        "sha256": null
+      },
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "story_gate": "not_reviewed",
+        "identity_gate": "not_reviewed",
+        "continuity_gate": "not_reviewed",
+        "visual_quality_gate": "not_reviewed",
+        "technical_gate": "not_reviewed",
+        "decision": "pending",
+        "notes": []
+      }
+    }
+  ]
+}
