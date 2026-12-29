@@ -14,11 +14,11 @@ BLENDER_VERSION="4.2.0"
 RESOLUTION="960"
 RENDER_ENGINE="BLENDER_WORKBENCH"
 
-SCRIPT_DIR="$(cd "$(dirname "\${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 PY_FILE="$SCRIPT_DIR/blender_location_blockout.py"
 
-TMP_DIR="$(mktemp -d "\${TMPDIR:-$PREFIX/tmp}/blender-blockout.XXXXXX")"
+TMP_DIR="$(mktemp -d "${TMPDIR:-$PREFIX/tmp}/blender-blockout.XXXXXX")"
 CONFIG_FILE="$TMP_DIR/config.json"
 CHECK_FILE="$TMP_DIR/check_drive.py"
 CHECK_OUTPUT_FILE="$TMP_DIR/check_output.txt"
@@ -27,7 +27,7 @@ VERIFY_OUTPUT_FILE="$TMP_DIR/verify_output.txt"
 WRAPPER_FILE="$TMP_DIR/blender_location_blockout_wrapper.py"
 
 cleanup() {
-    if [[ -n "\${TMP_DIR:-}" && -d "$TMP_DIR" ]]; then
+    if [[ -n "${TMP_DIR:-}" && -d "$TMP_DIR" ]]; then
         rm -rf "$TMP_DIR"
     fi
 }
@@ -67,11 +67,11 @@ echo "[INFO] Branch: $BRANCH"
 
 echo
 read -r -p "Folder output Google Drive [$DEFAULT_FOLDER]: " FOLDER_TUJUAN
-FOLDER_TUJUAN="\${FOLDER_TUJUAN:-$DEFAULT_FOLDER}"
+FOLDER_TUJUAN="${FOLDER_TUJUAN:-$DEFAULT_FOLDER}"
 
 echo
 read -r -p "Resolusi preview [$RESOLUTION]: " INPUT_RESOLUTION
-RESOLUTION="\${INPUT_RESOLUTION:-$RESOLUTION}"
+RESOLUTION="${INPUT_RESOLUTION:-$RESOLUTION}"
 
 if ! [[ "$RESOLUTION" =~ ^[0-9]+$ ]] || (( RESOLUTION < 320 || RESOLUTION > 4096 )); then
     echo "[ERROR] Resolusi harus angka 320–4096."
