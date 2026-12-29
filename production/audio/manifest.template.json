@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "lorong-yang-tidak-ada-di-peta",
+  "manifest_type": "generated_audio_delivery",
+  "status": "template",
+  "canonical_sources": [
+    "stories/story.md",
+    "docs/story-bible.md",
+    "docs/production/audio-production-plan.md",
+    "docs/production/episode-audio-cue-sheet.md"
+  ],
+  "audio_preferences": {
+    "preferred_container": "wav",
+    "preferred_codec": "pcm_s24le",
+    "preferred_sample_rate_hz": 48000,
+    "preferred_voice_channels": 1,
+    "preferred_ambience_sfx_channels": 2,
+    "loudness_target_lufs": null,
+    "true_peak_limit_dbtp": null
+  },
+  "assets": [
+    {
+      "asset_id": "AUD-E01-DIA-001",
+      "path": "audio/episode-01/example_take01.wav",
+      "episode_id": "EP-01",
+      "scene_id": null,
+      "shot_id": null,
+      "track_type": "dialogue",
+      "speaker_id": "VO-CLARA",
+      "source_text_ref": "stories/story.md#episode-1",
+      "source_text": null,
+      "prompt_id": "PROMPT-GEMINI-AUDIO-001",
+      "prompt_version": "1.0",
+      "provider": "Google Gemini",
+      "model_or_feature": null,
+      "generation_parameters": {},
+      "take": 1,
+      "mime_type": "audio/wav",
+      "codec": null,
+      "sample_rate_hz": null,
+      "bit_depth": null,
+      "channels": null,
+      "duration_seconds": null,
+      "sha256": null,
+      "file_size_bytes": null,
+      "processing": "clean",
+      "parent_asset_ids": [],
+      "license_provenance": "generated_by_project_owner_using_Gemini",
+      "generated_at": null,
+      "review_status": "pending",
+      "review_notes": []
+    }
+  ],
+  "delivery_notes": [
+    "Keep original Gemini exports unchanged; create converted working copies separately.",
+    "Never overwrite an approved take; increment take number.",
+    "Do not claim codec, sample rate, bit depth, or channel count without probing the actual file.",
+    "Keep dialogue, ambience, SFX, and music as separate tracks/stems.",
+    "Do not put credentials, private API keys, or account data in this manifest."
+  ]
+}
