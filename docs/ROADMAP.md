@@ -30,6 +30,7 @@ Status: NOT STARTED, IN PROGRESS, BLOCKED, DONE.
 - [x] Define character-first production order and canonical 3D character acceptance gates.
 - [x] Add machine-readable 3D character production manifest for Clara, Xandria, Nana, and Kira.
 - [x] Add Blender reference-workspace preparation script (requires actual Git LFS binaries).
+- [x] Add procedural first-pass Blender character prototype generator for all four cast members (execution and visual review pending).
 - [ ] Retrieve and visually inspect all four canonical character sheets.
 - [ ] Approve full visual turnarounds and resolve unseen/ambiguous design details.
 - [ ] Build and approve one production-quality 3D character benchmark.
