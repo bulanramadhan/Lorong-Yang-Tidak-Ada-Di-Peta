@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/schemas/visual-asset.schema.json",
+  "$id": "https://github.com/bulanramadhan/Lorong-Yang-Tidak-Ada-Di-Peta/blob/develop/schemas/visual-asset.schema.json",
   "title": "Visual Asset Manifest Entry",
   "type": "object",
   "required": [
