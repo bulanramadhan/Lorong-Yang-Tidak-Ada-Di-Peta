@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/storyboard-shot.schema.json",
+  "title": "Storyboard Shot",
+  "description": "A production shot record for Lorong Yang Tidak Ada Di Peta. Screenplay and story-bible sources remain authoritative.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "shot_id",
+    "episode_id",
+    "scene_id",
+    "screenplay_anchor",
+    "story_beat",
+    "characters",
+    "location",
+    "shot_size",
+    "camera",
+    "blocking",
+    "props_and_continuity",
+    "visual_prompt",
+    "negative_prompt",
+    "status"
+  ],
+  "properties": {
+    "shot_id": { "type": "string", "pattern": "^(PROLOGUE|E(0[1-9]|1[0-2]))-SC[0-9]{3}-SH[0-9]{3}$" },
+    "episode_id": { "enum": ["PROLOGUE", "E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E10", "E11", "E12"] },
+    "scene_id": { "type": "string", "pattern": "^(PROLOGUE|E(0[1-9]|1[0-2]))-SC[0-9]{3}$" },
+    "screenplay_anchor": { "type": "string", "minLength": 1 },
+    "story_beat": { "type": "string", "minLength": 1 },
+    "characters": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["CHAR-CLARA", "CHAR-XANDRIA", "CHAR-NANA", "CHAR-KIRA", "CHAR-RATRI", "CHAR-PAK-WIRYO", "CHAR-SULASTRI"] }
+    },
+    "location": { "type": "string", "minLength": 1 },
+    "time_and_weather": { "type": ["string", "null"] },
+    "shot_size": { "enum": ["establishing", "wide", "medium", "close_up", "extreme_close_up", "insert"] },
+    "camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["angle", "lens_intent", "movement", "screen_direction"],
+      "properties": {
+        "angle": { "type": "string" },
+        "lens_intent": { "type": "string" },
+        "movement": { "type": "string" },
+        "screen_direction": { "type": "string" }
+      }
+    },
+    "blocking": { "type": "string", "minLength": 1 },
+    "performance": { "type": ["string", "null"] },
+    "props_and_continuity": { "type": "string", "minLength": 1 },
+    "visual_prompt": { "type": "string", "minLength": 1 },
+    "negative_prompt": { "type": "string", "minLength": 1 },
+    "audio_refs": { "type": "array", "items": { "type": "string" } },
+    "duration_seconds": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+    "aspect_ratio": { "type": "string", "default": "16:9" },
+    "status": { "enum": ["planned", "prompt_ready", "generated", "review", "approved", "rejected", "cancelled"] },
+    "review_notes": { "type": "array", "items": { "type": "string" } }
+  }
+}
