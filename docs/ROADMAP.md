@@ -29,7 +29,8 @@ Status: NOT STARTED, IN PROGRESS, BLOCKED, DONE.
 - [x] Create episode-level audio cue sheet and audio delivery manifest template.
 - [ ] Complete line-by-line dialogue breakdown with stable audio IDs and approved pronunciation notes.
 - [ ] Complete exact episode chronology and scene/shot breakdown.
-- [ ] Complete visual media review and approve visual canon.
+- [x] Define semi-3D visual direction and canonical character locks from the owner-supplied four-character sheet (see `docs/production/semi-3d-visual-bible.md` and `prompts/visual/character-consistency.md`).
+- [ ] Complete binary visual media audit and approve final 3D character models/visual canon; turnarounds and model approval remain pending.
 - [ ] Approve screenplay, voice references, and production direction.
 - [ ] Define storyboard schema, prompt versioning, and human review gates.
 
