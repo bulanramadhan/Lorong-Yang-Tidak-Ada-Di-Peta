@@ -1,8 +1,8 @@
 # Story & Character Continuity Audit
 
-**Source reviewed:** `stories/story.md` at commit `612bb3a50925cc7c80739746913e95b7ca4fd9b2`  
+**Source reviewed:** `stories/story.md` after continuity corrections (commit `5f4f83f` and follow-up knock-count fix)  
 **Audit type:** Textual continuity and canon audit  
-**Status:** Findings recorded; source screenplay not rewritten in this pass.
+**Status:** Editorial corrections applied to the screenplay; remaining findings are documented below.
 
 ## Summary
 The story has a clear central device (voice imitation + micro-habits), a coherent emotional center (Kira/Ratri), and a repeatable visual/audio identity (02.17, radio static, jasmine, wet earth). The main risks are rule logic, timeline transitions, prop continuity, and interactive choices that currently do not branch the plot.
@@ -11,18 +11,18 @@ The story has a clear central device (voice imitation + micro-habits), a coheren
 
 | ID | Severity | Location | Finding | Recommended correction |
 |---|---|---|---|---|
-| ST-01 | High | Ep. 1, Rule 1 | “Jangan pulang setelah magrib” is ambiguous: the group arrives at the family house at 18.05, after the rule is displayed. It reads as if they already violated it. | Define the rule precisely (e.g. do not leave/return to the village after magrib) and use that exact meaning in every occurrence. |
-| ST-02 | High | Ep. 2 | Xandria asks “siapa yang di kamar mandi?” and the mirror says “SATU SUDAH MENJAWAB.” Clarify that any verbal response to the knock—not only a direct answer—lets the house record a voice. Seed this interpretation in Rule 3. |
-| ST-03 | High | Ep. 2 / Rule 4 | “Ratri” is spoken three times by the entity, while Rule 4 says not to let *it hear the name* three times. Clarify whether the rule counts anyone speaking the name or the entity repeating it. Avoid accidentally making the rule self-triggering without consequence. |
-| ST-04 | Medium | Ep. 4 | Rule 7 says stop saying names when birds stop singing, but the scene uses several names around the well. Establish whether birds have stopped at that moment; if so, remove names or show the consequence. |
-| ST-05 | High | Ep. 8–12 | Kira places the Ratri photo on the floor in Ep. 8, but later holds it in Ep. 9–12 without a recovery beat. Add a clear retrieval moment or make the photo stay with Kira. |
-| ST-06 | High | Ep. 10–11 | Ep. 10 appears to deliver a complete escape, then Ep. 11 resumes danger. The bridge is too thin. Add a clear time jump and show that the voice recording—not the village itself—followed Xandria home. |
-| ST-07 | Medium | Ep. 11–12 | Rule 14 appears late and the audience has no prior evidence that calling the voice owner's real name breaks the recording. Foreshadow the mechanism (e.g. a line in the notebook/radio log) or label Rule 14 as a hidden/final rule discovered in the recording. |
-| ST-08 | Medium | Ep. 10 and Ep. 12 | Knock count and sound design need a single convention. Sequences written as one knock + two knocks + one knock can be heard as four knocks, while dialogue calls it the third. Specify pauses and which knock is the “third.” |
-| ST-09 | Medium | All episodes | A/B comments are framed as decisions but the next episode does not acknowledge or branch on the selected option. This may disappoint viewers. | Either create actual alternate branches or label them as audience engagement prompts and keep canon progression independent. |
+| ST-01 | High | Ep. 1, Rule 1 | Resolved: rule now prohibits attempting to leave Karangweni after magrib; arriving at shelter is allowed. Ep. 1 explicitly clarifies the distinction. | Applied in screenplay and rule list. |
+| ST-02 | High | Ep. 2 | Resolved: any verbal response to the knock, including a question, leaves a voice trace. | Rule 3 and Xandria's admission now state this explicitly. |
+| ST-03 | High | Ep. 2 / Rule 4 | Resolved: the count is triggered by living humans saying Ratri's name in the entity's presence; the entity's own repetition does not increment it. | Clarified in the rule list and scene. |
+| ST-04 | Medium | Ep. 4 | Resolved: birds fall silent after the entity calls the group; the group does not answer or repeat any names until the voice disappears. | Added explicit beat in scene. |
+| ST-05 | High | Ep. 8–12 | Resolved: Kira retrieves the photo from the inner side of the threshold after the group passes through, then stores it in her pocket. | Retrieval beat added in Ep. 8; later scenes retain the photo. |
+| ST-06 | High | Ep. 10–11 | Resolved: several weeks pass after escape; an audio file foreshadows the rule and a radio appears at Xandria's home, which he brings to Clara. The recording—not the village—follows him. | Bridge added across Ep. 10–11. |
+| ST-07 | Medium | Ep. 11–12 | Resolved: a partial audio message in Ep. 10 foreshadows naming the voice owner before the recording ends; Ep. 11 reveals the complete rule. | Foreshadow inserted before the rule is formally discovered. |
+| ST-08 | Medium | Prolog, Ep. 10 and Ep. 12 | Corrected to three distinct single knocks (1, pause, 2, pause, 3); remove grouped 1+2+1 notation. | Prolog corrected; final pass applies same convention in Ep. 10 and Ep. 12. |
+| ST-09 | Medium | All episodes | Resolved: A/B prompts are engagement-only; canon remains linear and is independent of comments. | Declared in screenplay format note. |
 | ST-10 | Medium | Ep. 1 onward | Narration alternates between second-person “kamu” and third-person character blocking. | Define narrator convention: second-person audience framing for hooks/bridges, third-person limited scene action; avoid switching inside a paragraph. |
-| ST-11 | Low | Ep. 7 | “Malam ketiga” timeline is not anchored to the preceding episodes; Episode 4 calls a false morning and Episode 6 returns to the house. | Add day/night labels or a simple elapsed-time marker to each episode. |
-| ST-12 | Medium | Ep. 12 | Rule 14 says call the real owner of the voice, but the script only shows the friends saying “Xandria.” Explain that the name is spoken by the three authentic friends together, and that Xandria must affirm his identity. |
+| ST-11 | Low | Ep. 7 | Partially resolved: label clarified as the third night since entering Karangweni. Full elapsed-time stamps across all episodes remain a production continuity task. | Clarified in Ep. 7; full timeline sheet still recommended. |
+| ST-12 | Medium | Ep. 12 | Resolved: Clara, Nana, and Kira call Xandria separately; he affirms his identity and current reality. | Added three distinct calls and Xandria's affirmation. |
 
 ## Character continuity checks
 - **Clara:** finger tapping is established in Ep. 1 and appears at the end; keep it as a stress/decision tell. Her emotional vulnerability to family voices is introduced in Ep. 7; echo it briefly in the finale.
@@ -31,7 +31,7 @@ The story has a clear central device (voice imitation + micro-habits), a coheren
 - **Kira:** photo-touching is central, but the photo's physical movement is inconsistent after E8. Her guilt confession should remain stable: she left Ratri during evacuation and later opened the forbidden door.
 - **Ratri:** maintain ambiguity between the real missing child and the entity impersonating her.
 
-## Proposed editorial decisions (recommended, not silently applied)
+## Applied editorial decisions
 1. Clarify Rule 1 as a travel/exit restriction rather than a ban on entering the family home after sunset.
 2. Make Rule 3 explicitly cover any verbal response to a knock, including questions.
 3. Make Rule 4 count the entity hearing the name from a human source; its own repetition does not count.
@@ -42,4 +42,4 @@ The story has a clear central device (voice imitation + micro-habits), a coheren
 8. Standardize knock choreography in the screenplay and sound design sheet.
 
 ## Media review limitation
-The repository contains Git LFS pointers for media. The audit can verify pointer metadata (OID and declared byte size), filenames, and mapping gaps. It cannot certify the visual content, video playback, resolution, frame rate, audio, or whether the remote LFS objects are retrievable from the current connector session. Those checks remain pending a real media download/playback review.
+The screenplay corrections above were applied on the feature branch. Narrator convention is retained as second-person hooks/bridges with third-person blocking inside scene action; avoid switching perspective within a paragraph. The full elapsed-time sheet and the visual/audio media review remain separate pending tasks because the available repository connector exposes LFS pointers rather than binary media.
