@@ -65,7 +65,7 @@ Status: NOT STARTED, IN PROGRESS, BLOCKED, DONE.
 - [ ] Timeline and scene assembly model.
 - [ ] Voice, dialogue, ambience, music, and subtitle tracks.
 - [ ] Preview rendering and final render validation.
-- [ ] Colab notebook for reproducible setup, resume, render, and artifact backup.
+- [ ] Python-based Colab runner for reproducible setup, resume, render, and artifact backup (paired with the repository shell entry point; no notebook).
 
 ## Phase 6 — User interface and operations
 - [ ] Production dashboard.
