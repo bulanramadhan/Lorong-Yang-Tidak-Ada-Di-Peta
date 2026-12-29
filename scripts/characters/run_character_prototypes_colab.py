@@ -13,11 +13,11 @@ BRANCH = "feature/cinematic-location-environments"
 WORKDIR = Path("/content/Lorong-Yang-Tidak-Ada-Di-Peta")
 OUTPUT = Path("/content/drive/MyDrive/Lorong-Yang-Tidak-Ada-Di-Peta/character-prototypes")
 CHARACTER_IDS = {"CHAR-CLARA", "CHAR-XANDRIA", "CHAR-NANA", "CHAR-KIRA"}
-PNG_SIGNATURE = b"\\x89PNG\\r\\n\\x1a\\n"
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
 def run(command: list[str], *, cwd: Path | None = None) -> None:
-    print("\\n$ " + " ".join(map(str, command)), flush=True)
+    print("\n$ " + " ".join(map(str, command)), flush=True)
     subprocess.run(command, cwd=cwd, check=True, text=True)
 
 
