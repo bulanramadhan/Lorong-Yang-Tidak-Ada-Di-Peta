@@ -7,8 +7,6 @@ results in a unique Google Drive run directory.
 
 The generated environments are provisional grayboxes, not approved canon.
 """
-from __future__ import annotations
-
 import hashlib
 import json
 import os
