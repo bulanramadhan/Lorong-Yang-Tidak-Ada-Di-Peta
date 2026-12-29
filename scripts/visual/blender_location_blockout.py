@@ -70,7 +70,7 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def require_environment() -> None:
+def require_environment() -> list[str]:
     heading("VALIDASI LINGKUNGAN")
     if not CONTENT_ROOT.is_dir():
         raise RuntimeError("Script ini harus dijalankan di Google Colab (/content tidak ditemukan).")
@@ -101,6 +101,7 @@ def require_environment() -> None:
     log(f"[OK] Drive: {DRIVE_ROOT / 'MyDrive'}")
     log(f"[OK] Output: {DRIVE_OUTPUT}")
     log(f"[OK] Branch: {BRANCH}")
+    return gpu_names
 
 
 def install_runtime_libraries() -> None:
@@ -159,7 +160,7 @@ def prepare_blender() -> None:
                 target = (CONTENT_ROOT / member.name).resolve()
                 if target != root and root not in target.parents:
                     raise RuntimeError(f"Path arsip tidak aman: {member.name}")
-            archive.extractall(CONTENT_ROOT)
+            archive.extractall(CONTENT_ROOT, filter="data")
 
     if not BLENDER_BIN.is_file():
         raise FileNotFoundError(f"Blender binary tidak ditemukan: {BLENDER_BIN}")
@@ -193,7 +194,7 @@ def generate(generator: Path, local_output: Path) -> None:
     run(command, "BLENDER GENERATOR")
 
 
-def validate_outputs(local_output: Path, revision: str, started: str) -> dict:
+def validate_outputs(local_output: Path, revision: str, started: str, gpu_names: list[str]) -> dict:
     heading("VALIDASI DAN CHECKSUM")
     manifest_path = local_output / "blockout-manifest.json"
     if not manifest_path.is_file():
@@ -283,7 +284,7 @@ def main() -> None:
     start_time = time.monotonic()
     heading("BLENDER LOCATION BLOCKOUT — COLAB")
     log(f"Run ID: {run_id}")
-    require_environment()
+    gpu_names = require_environment()
     install_runtime_libraries()
     generator = checkout_source()
     revision = subprocess.check_output(
@@ -292,7 +293,7 @@ def main() -> None:
     prepare_blender()
     local_output = LOCAL_RUN / run_id / "assets"
     generate(generator, local_output)
-    report = validate_outputs(local_output, revision, started)
+    report = validate_outputs(local_output, revision, started, gpu_names)
     drive_destination = backup_to_drive(local_output, report, run_id)
 
     heading("SELESAI")
