@@ -82,3 +82,17 @@ The next technical action is to retrieve the LFS objects in a Blender-capable en
 ## 8. Relationship to location production
 
 Detailed environment production is intentionally sequenced after the character benchmark. The existing location branch/work is not discarded; it remains separate and must be reconciled against current `develop` before integration. Character and location pipelines should share the same visual style, scale convention, lighting/render profile, asset registry, and approval policy.
+
+
+## 9. First procedural prototype pass
+
+A first-pass Blender generator is available at `scripts/characters/build_character_prototypes.py`. It creates separate character collections and GLB exports for all four cast members, with a shared editable Blender scene. It includes initial silhouettes, neutral facial features, costume blocks, and the documented signature accessories (Clara's loose tie/backpack, Xandria's hoodie, Nana's hijab/long dress/crossbody bag/beads, and Kira's glasses/red hoodie motif/backpack).
+
+Run after installing Blender and retrieving any required canonical reference binaries:
+
+```bash
+blender --background --python scripts/characters/build_character_prototypes.py -- \
+  --output-dir production/characters/generated --render
+```
+
+The generated geometry is explicitly a **prototype/blocking pass**. It does not yet include likeness-matched facial sculpting, clean production topology, skinning, facial blendshapes, animation controls, or visual approval. The script has been committed but has not been executed in Blender in this session; output files are therefore not claimed to exist yet. Compare every result with the original character sheets before promoting any model.
