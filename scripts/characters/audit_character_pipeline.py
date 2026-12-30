@@ -156,7 +156,7 @@ def main() -> int:
         fail("Character render manifest must only declare front images when rendering is enabled.")
     rig_builder = ROOT / "scripts/characters/build_character_rigs.py"
     rig_source = rig_builder.read_text(encoding="utf-8")
-    for required in ("root", "spine", "chest", "clavicle.L", "head", "upper_arm.L", "finger_1.L", "toe.R", "thigh.R", "idle-breathing-smoke", "head-turn-smoke", "limb-joint-smoke", "nla_tracks.new()", "export_nla_strips=True", "export_current_frame=False", "ALL_MESH_VERTICES_NORMALIZED_TO_ONE", "vertex_weight_sum_min", "converted_curve_objects", "bpy.ops.object.convert(target=\"MESH\")"):
+    for required in ("root", "spine", "chest", "clavicle.L", "head", "upper_arm.L", "finger_1.L", "toe.R", "thigh.R", "idle-breathing-smoke", "head-turn-smoke", "limb-joint-smoke", "nla_tracks.new()", "export_nla_strips=True", "export_current_frame=False", "ALL_MESH_VERTICES_NORMALIZED_TO_ONE", "vertex_weight_sum_min", "converted_curve_objects", "bpy.ops.object.convert(target=\"MESH\")", "bpy.ops.uv.smart_project(island_margin=0.02)"):
         if required not in rig_source:
             fail(f"Blocking rig builder is missing required element: {required}")
     checks.append("Generator, rig builder, and runner output contract")
