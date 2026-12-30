@@ -109,6 +109,6 @@ The production workflow follows the repository's established two-part convention
 From the repository root after updating the branch:
 
 ```bash
-git pull --ff-only origin feature/cinematic-location-environments
+git pull --ff-only origin feature/character-pipeline-batch-completion
 bash scripts/characters/blender_character_prototypes.sh
 ```
