@@ -107,6 +107,18 @@ def main() -> int:
         fail("Generator does not render the per-character review images.")
     checks.append("Generator-to-runner output contract")
 
+    spec_path = ROOT / "docs/production/character-modeling-spec.md"
+    if not spec_path.is_file():
+        fail("Detailed character modeling specification is missing.")
+    spec = spec_path.read_text(encoding="utf-8")
+    for name in EXPECTED.values():
+        if f"### {name}" not in spec:
+            fail(f"Detailed modeling brief is missing for {name}.")
+    for gate in ("REF", "BLOCK", "HIGH", "RETOPO", "LOOK", "RIG", "ANIM", "EXPORT", "APPROVED"):
+        if f"| {gate} |" not in spec:
+            fail(f"Modeling specification is missing production stage {gate}.")
+    checks.append("Detailed per-character briefs and production acceptance gates")
+
     print("[OK] Character pipeline static audit passed.")
     for item in checks:
         print("[OK]", item)
