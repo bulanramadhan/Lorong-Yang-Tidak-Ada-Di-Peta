@@ -185,3 +185,8 @@ The review set now includes six images per character: front, side, back, three-q
 ## 13. UV and expanded blocking skeleton
 
 Every mesh object in each character collection now receives a deterministic Smart UV Project unwrap with a named UVMap. This provides a usable interchange baseline for material/texture authoring, but seams, texel density, overlaps, and texture painting still require review. The blocking skeleton now includes pelvis/spine/chest/neck/head, clavicles, upper/lower arms, hands, simple finger/thumb chains, thighs, shins, feet, and toe bones. It remains a provisional hierarchy with distance-based weights; no production deformation approval is implied.
+
+
+## 14. Canonical reference comparison artifacts
+
+The Colab runner now creates one comparison board per character by placing the complete canonical sheet beside the uncropped generated front render. It does not assume or crop individual views from the reference sheet. The comparison filename and pending human-review state are written into review-metadata.json and are included in the run checksum/Drive backup. These boards are intended for a human to inspect likeness and silhouette; they do not automatically approve a character.
