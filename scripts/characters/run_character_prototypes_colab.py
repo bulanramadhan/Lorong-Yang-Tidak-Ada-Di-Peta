@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Colab orchestration for canonical character references and Blender outputs."""
+"""Reproducible Colab orchestration for canonical character prototype production.
+
+The runner pins Blender 4.0.2, caches its official archive on Drive, verifies all
+canonical LFS references, generates a fresh run directory, validates every
+artifact, and creates a portable ZIP backup. It does not claim final likeness,
+rigging, or visual approval.
+"""
 from __future__ import annotations
 
 import hashlib
@@ -7,19 +13,41 @@ import json
 import os
 import shutil
 import subprocess
+import tarfile
+import urllib.request
+import zipfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 REPOSITORY = "https://github.com/bulanramadhan/Lorong-Yang-Tidak-Ada-Di-Peta.git"
 BRANCH = "feature/cinematic-location-environments"
 WORKDIR = Path("/content/Lorong-Yang-Tidak-Ada-Di-Peta")
-OUTPUT = Path("/content/drive/MyDrive/Lorong-Yang-Tidak-Ada-Di-Peta/character-prototypes")
+DRIVE_ROOT = Path("/content/drive/MyDrive/Lorong-Yang-Tidak-Ada-Di-Peta")
+OUTPUT_ROOT = DRIVE_ROOT / "character-prototypes"
+DRIVE_TOOLCHAIN = DRIVE_ROOT / "toolchains"
+BLENDER_VERSION = "4.0.2"
+BLENDER_ARCHIVE_NAME = f"blender-{BLENDER_VERSION}-linux-x64.tar.xz"
+BLENDER_URL = f"https://download.blender.org/release/Blender4.0/{BLENDER_ARCHIVE_NAME}"
+BLENDER_CACHE = DRIVE_TOOLCHAIN / BLENDER_ARCHIVE_NAME
+BLENDER_HOME = Path("/content/colab-toolchains") / f"blender-{BLENDER_VERSION}-linux-x64"
+BLENDER_BIN = BLENDER_HOME / "blender"
 CHARACTER_IDS = {"CHAR-CLARA", "CHAR-XANDRIA", "CHAR-NANA", "CHAR-KIRA"}
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+GLB_SIGNATURE = b"glTF"
+BLEND_SIGNATURE = b"BLENDER"
 
 
 def run(command: list[str], *, cwd: Path | None = None, env: dict | None = None) -> None:
     print("\n$ " + " ".join(map(str, command)), flush=True)
     subprocess.run(command, cwd=cwd, check=True, text=True, env=env)
+
+
+def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def require_t4() -> None:
@@ -33,6 +61,43 @@ def require_t4() -> None:
         raise RuntimeError("GPU NVIDIA Tesla T4 wajib tersedia. Tidak ada fallback CPU.")
 
 
+def ensure_blender() -> Path:
+    DRIVE_TOOLCHAIN.mkdir(parents=True, exist_ok=True)
+    BLENDER_HOME.parent.mkdir(parents=True, exist_ok=True)
+
+    if not BLENDER_CACHE.is_file() or BLENDER_CACHE.stat().st_size < 100_000_000:
+        partial = BLENDER_CACHE.with_suffix(BLENDER_CACHE.suffix + ".part")
+        partial.unlink(missing_ok=True)
+        print("[BLENDER] Mengunduh arsip resmi Blender", BLENDER_VERSION, flush=True)
+        request = urllib.request.Request(
+            BLENDER_URL, headers={"User-Agent": "LorongCharacterPipeline/1.0"}
+        )
+        with urllib.request.urlopen(request, timeout=120) as response, partial.open("wb") as out:
+            shutil.copyfileobj(response, out)
+        if partial.stat().st_size < 100_000_000:
+            partial.unlink(missing_ok=True)
+            raise RuntimeError("Arsip Blender terlalu kecil; unduhan dianggap tidak valid.")
+        partial.replace(BLENDER_CACHE)
+    else:
+        print("[BLENDER] Menggunakan arsip Drive yang sudah tersedia.", flush=True)
+
+    if not BLENDER_BIN.is_file():
+        if BLENDER_HOME.exists():
+            shutil.rmtree(BLENDER_HOME)
+        with tarfile.open(BLENDER_CACHE, "r:xz") as archive:
+            archive.extractall(BLENDER_HOME.parent)
+
+    if not BLENDER_BIN.is_file():
+        raise RuntimeError(f"Binary Blender tidak ditemukan: {BLENDER_BIN}")
+    version = subprocess.run(
+        [str(BLENDER_BIN), "--version"], check=True, capture_output=True, text=True
+    ).stdout.splitlines()[0]
+    print("[BLENDER_VERSION]", version, flush=True)
+    if BLENDER_VERSION not in version:
+        raise RuntimeError(f"Versi Blender harus {BLENDER_VERSION}; terdeteksi: {version}")
+    return BLENDER_BIN
+
+
 def verify_character_references(repo: Path) -> list[dict]:
     manifest_path = repo / "assets/manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -44,7 +109,10 @@ def verify_character_references(repo: Path) -> list[dict]:
     by_id = {item["character_id"]: item for item in entries}
     missing_ids = sorted(CHARACTER_IDS - by_id.keys())
     if missing_ids:
-        raise RuntimeError("Character sheet tidak terdaftar di assets/manifest.json: " + ", ".join(missing_ids))
+        raise RuntimeError(
+            "Character sheet tidak terdaftar di assets/manifest.json: "
+            + ", ".join(missing_ids)
+        )
 
     verified = []
     for character_id in sorted(CHARACTER_IDS):
@@ -59,7 +127,7 @@ def verify_character_references(repo: Path) -> list[dict]:
                 f"{item['path']} bukan PNG asli (kemungkinan Git LFS pointer). "
                 "Periksa instalasi Git LFS dan akses objek."
             )
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        digest = sha256(path)
         expected = item.get("lfs", {}).get("oid", "").removeprefix("sha256:")
         expected_size = item.get("lfs", {}).get("size_bytes")
         actual_size = path.stat().st_size
@@ -78,6 +146,49 @@ def verify_character_references(repo: Path) -> list[dict]:
     return verified
 
 
+def validate_outputs(output: Path) -> dict:
+    expected = {
+        "canonical-character-references.blend": BLEND_SIGNATURE,
+        "canonical-character-references.report.json": None,
+        "reference-validation.json": None,
+        "four-character-prototypes.blend": BLEND_SIGNATURE,
+        "character-lineup.png": PNG_SIGNATURE,
+        "manifest.json": None,
+        "char-clara-prototype.glb": GLB_SIGNATURE,
+        "char-xandria-prototype.glb": GLB_SIGNATURE,
+        "char-nana-prototype.glb": GLB_SIGNATURE,
+        "char-kira-prototype.glb": GLB_SIGNATURE,
+        "char-clara-prototype.png": PNG_SIGNATURE,
+        "char-xandria-prototype.png": PNG_SIGNATURE,
+        "char-nana-prototype.png": PNG_SIGNATURE,
+        "char-kira-prototype.png": PNG_SIGNATURE,
+    }
+    missing = [name for name in expected if not (output / name).is_file()]
+    if missing:
+        raise RuntimeError("Output tidak lengkap: " + ", ".join(missing))
+
+    checksums = {}
+    for name, signature in expected.items():
+        path = output / name
+        with path.open("rb") as handle:
+            header = handle.read(8)
+        if signature and not header.startswith(signature):
+            raise RuntimeError(f"Signature file tidak valid: {name}")
+        if path.stat().st_size == 0:
+            raise RuntimeError(f"Output kosong: {name}")
+        checksums[name] = {
+            "size_bytes": path.stat().st_size,
+            "sha256": sha256(path),
+        }
+        print(f"[OUTPUT_OK] {name} | {path.stat().st_size:,} bytes", flush=True)
+
+    manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
+    generated_ids = {item.get("character_id") for item in manifest.get("characters", [])}
+    if generated_ids != CHARACTER_IDS:
+        raise RuntimeError(f"Daftar karakter hasil tidak lengkap: {sorted(generated_ids)}")
+    return checksums
+
+
 def main() -> None:
     require_t4()
     try:
@@ -86,37 +197,50 @@ def main() -> None:
         raise RuntimeError("Runner ini harus dijalankan di Google Colab.") from exc
 
     drive.mount("/content/drive")
-    OUTPUT.mkdir(parents=True, exist_ok=True)
+    OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
 
-    # Install tools first; fetch only the four canonical character-sheet LFS objects.
+    run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    output = OUTPUT_ROOT / f"run-{run_id}"
+    output.mkdir(parents=True, exist_ok=False)
+    print("[RUN_ID]", run_id, flush=True)
+
     run(["apt-get", "update", "-qq"])
-    run(["apt-get", "install", "-y", "blender", "git-lfs"])
+    run(["apt-get", "install", "-y", "git-lfs"])
     run(["git", "lfs", "install", "--skip-repo"])
+    blender = ensure_blender()
 
     if WORKDIR.exists():
         shutil.rmtree(WORKDIR)
-    run(["git", "clone", "--depth", "1", "--single-branch", "--branch", BRANCH, REPOSITORY, str(WORKDIR)], env={**os.environ, "GIT_LFS_SKIP_SMUDGE": "1"})
-    run(["git", "lfs", "fetch", "origin", BRANCH, "--include=assets/character-sheet-*.png"], cwd=WORKDIR)
-    run(["git", "lfs", "checkout", "assets/character-sheet-clara.png", "assets/character-sheet-xandria.png", "assets/character-sheet-nana.png", "assets/character-sheet-kira.png"], cwd=WORKDIR)
+    run(
+        ["git", "clone", "--depth", "1", "--single-branch", "--branch", BRANCH,
+         REPOSITORY, str(WORKDIR)],
+        env={**os.environ, "GIT_LFS_SKIP_SMUDGE": "1"},
+    )
+    run(
+        ["git", "lfs", "fetch", "origin", BRANCH, "--include=assets/character-sheet-*.png"],
+        cwd=WORKDIR,
+    )
+    run(
+        ["git", "lfs", "checkout", "assets/character-sheet-clara.png",
+         "assets/character-sheet-xandria.png", "assets/character-sheet-nana.png",
+         "assets/character-sheet-kira.png"],
+        cwd=WORKDIR,
+    )
     revision = subprocess.check_output(
         ["git", "-C", str(WORKDIR), "rev-parse", "HEAD"], text=True
     ).strip()
     print("[SOURCE_REVISION]", revision, flush=True)
 
     verified = verify_character_references(WORKDIR)
-    (OUTPUT / "reference-validation.json").write_text(
+    (output / "reference-validation.json").write_text(
         json.dumps({"source_revision": revision, "characters": verified}, indent=2),
         encoding="utf-8",
     )
 
-    blender = shutil.which("blender")
-    if not blender:
-        raise RuntimeError("Blender tidak ditemukan setelah instalasi.")
-
     reference_builder = WORKDIR / "scripts/characters/prepare_reference_workspace.py"
-    reference_output = OUTPUT / "canonical-character-references.blend"
+    reference_output = output / "canonical-character-references.blend"
     command = [
-        blender, "--background", "--python", str(reference_builder), "--",
+        str(blender), "--background", "--python", str(reference_builder), "--",
         "--project-root", str(WORKDIR), "--output", str(reference_output),
     ]
     result = subprocess.run(
@@ -129,11 +253,10 @@ def main() -> None:
     if not reference_output.is_file():
         raise RuntimeError("File canonical-character-references.blend tidak terbentuk.")
 
-    # The procedural generator remains a clearly labelled blocking pass, not final likeness.
     generator = WORKDIR / "scripts/characters/build_character_prototypes.py"
     command = [
-        blender, "--background", "--python", str(generator), "--",
-        "--output-dir", str(OUTPUT), "--render",
+        str(blender), "--background", "--python", str(generator), "--",
+        "--output-dir", str(output), "--render",
     ]
     result = subprocess.run(
         command, cwd=WORKDIR, text=True, stdout=subprocess.PIPE,
@@ -143,36 +266,38 @@ def main() -> None:
     if result.returncode:
         raise RuntimeError(f"Blender prototype generator gagal (exit {result.returncode}).")
 
-    expected = [
-        "canonical-character-references.blend",
-        "canonical-character-references.report.json",
-        "reference-validation.json",
-        "four-character-prototypes.blend",
-        "character-lineup.png",
-        "manifest.json",
-        "char-clara-prototype.glb",
-        "char-xandria-prototype.glb",
-        "char-nana-prototype.glb",
-        "char-kira-prototype.glb",
-    ]
-    missing = [name for name in expected if not (OUTPUT / name).is_file()]
-    if missing:
-        raise RuntimeError("Output tidak lengkap: " + ", ".join(missing))
-
-    checksums = {}
-    for name in expected:
-        path = OUTPUT / name
-        checksums[name] = {
-            "size_bytes": path.stat().st_size,
-            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-        }
-        print(f"[OUTPUT_OK] {name} | {path.stat().st_size:,} bytes", flush=True)
-    (OUTPUT / "checksums.json").write_text(
-        json.dumps({"source_revision": revision, "files": checksums}, indent=2),
+    checksums = validate_outputs(output)
+    (output / "checksums.json").write_text(
+        json.dumps({"source_revision": revision, "blender_version": BLENDER_VERSION,
+                    "run_id": run_id, "files": checksums}, indent=2),
         encoding="utf-8",
     )
-    print("[DRIVE_OUTPUT]", OUTPUT, flush=True)
-    print("[STATUS] Prototype/blocking only; visual likeness and production approval remain pending.", flush=True)
+    (output / "run-summary.json").write_text(
+        json.dumps({
+            "run_id": run_id,
+            "source_revision": revision,
+            "blender_version": BLENDER_VERSION,
+            "gpu": "NVIDIA Tesla T4",
+            "status": "PROTOTYPE_OUTPUTS_VALIDATED_PENDING_VISUAL_REVIEW",
+            "character_count": len(CHARACTER_IDS),
+            "approval": "NOT_APPROVED",
+        }, indent=2),
+        encoding="utf-8",
+    )
+
+    backup_dir = OUTPUT_ROOT / "backups"
+    backup_dir.mkdir(parents=True, exist_ok=True)
+    backup = backup_dir / f"character-prototypes-{run_id}.zip"
+    with zipfile.ZipFile(backup, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
+        for path in sorted(output.rglob("*")):
+            if path.is_file():
+                archive.write(path, path.relative_to(output))
+    (OUTPUT_ROOT / "latest-run.txt").write_text(
+        f"{run_id}\n{output.as_posix()}\n{backup.as_posix()}\n", encoding="utf-8"
+    )
+    print("[DRIVE_OUTPUT]", output, flush=True)
+    print("[DRIVE_BACKUP]", backup, flush=True)
+    print("[STATUS] Prototype/blocking only; likeness, rigging, and visual approval remain pending.", flush=True)
 
 
 if __name__ == "__main__":
