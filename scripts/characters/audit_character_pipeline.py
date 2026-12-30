@@ -49,24 +49,28 @@ REQUIRED_OUTPUTS = {
     "char-clara-three-quarter.png",
     "char-clara-face.png",
     "char-clara-accessory.png",
+    "char-clara-reference-comparison.png",
     "char-xandria-front.png",
     "char-xandria-side.png",
     "char-xandria-back.png",
     "char-xandria-three-quarter.png",
     "char-xandria-face.png",
     "char-xandria-accessory.png",
+    "char-xandria-reference-comparison.png",
     "char-nana-front.png",
     "char-nana-side.png",
     "char-nana-back.png",
     "char-nana-three-quarter.png",
     "char-nana-face.png",
     "char-nana-accessory.png",
+    "char-nana-reference-comparison.png",
     "char-kira-front.png",
     "char-kira-side.png",
     "char-kira-back.png",
     "char-kira-three-quarter.png",
     "char-kira-face.png",
     "char-kira-accessory.png",
+    "char-kira-reference-comparison.png",
 }
 
 
@@ -127,6 +131,8 @@ def main() -> int:
         fail("Colab runner must clone the exact feature branch containing this batch.")
     if "build_character_rigs.py" not in runner:
         fail("Colab runner does not invoke the blocking rig builder.")
+    if "create_reference_comparisons" not in runner or "FULL_CANONICAL_SHEET_AND_UNCROPPED_FRONT_RENDER_SIDE_BY_SIDE" not in runner:
+        fail("Colab runner does not create canonical-sheet comparison boards.")
     for filename in REQUIRED_OUTPUTS:
         if filename not in runner:
             fail(f"Colab validation list is missing expected output: {filename}")
