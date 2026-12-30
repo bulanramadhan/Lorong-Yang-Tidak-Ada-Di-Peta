@@ -350,26 +350,31 @@ def make_character(spec, root, x_offset):
         for xx in (-0.125,0.125):
             E("bob side lock",(xx,0.005,1.79),(0.055,0.12,0.17),hair)
         E("fringe",(0,-0.12,1.91),(0.13,0.045,0.06),hair)
-    else:
+    elif kind == "xandria":
         E("hair cap",(0,0.025,1.92),(0.16,0.15,0.13),hair)
-        # Irregular sculptural locks for a tousled silhouette.
-        random.seed(SEED + (1 if kind=="xandria" else 2))
+        # Messy, irregular locks are a confirmed Xandria silhouette cue.
+        random.seed(SEED + 1)
         for i in range(9):
             xx=random.uniform(-0.13,0.13)
             yy=random.uniform(-0.07,0.08)
             zz=random.uniform(1.94,2.02)
             E(f"hair lock {i+1}",(xx,yy,zz),(0.045,0.055,0.105),hair,(random.uniform(-0.3,0.3),random.uniform(-0.4,0.4),random.uniform(-0.4,0.4)))
-        if kind == "kira":
-            # Eyeglass rims and bridge.
-            for xx in (-0.052,0.052):
-                bpy.ops.mesh.primitive_torus_add(major_radius=0.038*s,minor_radius=0.006*s,major_segments=24,minor_segments=8,location=at((xx,-0.158,1.825*s)))
-                rim=bpy.context.object; rim.name=f"{name} | glasses rim"
-                for c in list(rim.users_collection): c.objects.unlink(rim)
-                coll.objects.link(rim); finish(rim,metal)
-                temple_start = (xx + (-0.034 if xx < 0 else 0.034), -0.155, 1.825*s)
-                temple_end = (xx + (-0.145 if xx < 0 else 0.145), 0.018, 1.80*s)
-                curve_line(f"{name} | glasses temple", [at(temple_start), at(temple_end)], 0.006, metal, coll)
-            curve_line(f"{name} | glasses bridge",[at((-0.014,-0.16,1.825*s)),at((0,-0.165,1.827*s)),at((0.014,-0.16,1.825*s))],0.005,metal,coll)
+    elif kind == "kira":
+        # Black hair is confirmed; exact hairstyle remains a neutral placeholder
+        # until the canonical sheet is visually inspected.
+        hair_cap = E("neutral hair cap - silhouette pending reference", (0,0.025,1.92), (0.16,0.15,0.13), hair)
+        hair_cap["hairstyle_status"] = "NEUTRAL_PLACEHOLDER_REFERENCE_SHAPE_PENDING"
+    if kind == "kira":
+        # Glasses are a confirmed identity cue; frame profile remains provisional.
+        for xx in (-0.052,0.052):
+            bpy.ops.mesh.primitive_torus_add(major_radius=0.038*s,minor_radius=0.006*s,major_segments=24,minor_segments=8,location=at((xx,-0.158,1.825*s)))
+            rim=bpy.context.object; rim.name=f"{name} | glasses rim"
+            for c in list(rim.users_collection): c.objects.unlink(rim)
+            coll.objects.link(rim); finish(rim,metal)
+            temple_start = (xx + (-0.034 if xx < 0 else 0.034), -0.155, 1.825*s)
+            temple_end = (xx + (-0.145 if xx < 0 else 0.145), 0.018, 1.80*s)
+            curve_line(f"{name} | glasses temple", [at(temple_start), at(temple_end)], 0.006, metal, coll)
+        curve_line(f"{name} | glasses bridge",[at((-0.014,-0.16,1.825*s)),at((0,-0.165,1.827*s)),at((0.014,-0.16,1.825*s))],0.005,metal,coll)
     # Character-specific clothing and accessories.
     if kind == "clara":
         C("shirt collar L",(-0.055,-0.13,1.49),(0.09,0.035,0.07),white if False else top,0.008, (0,0,-0.25))
