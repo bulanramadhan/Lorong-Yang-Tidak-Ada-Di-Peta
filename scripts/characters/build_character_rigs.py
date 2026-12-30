@@ -226,7 +226,7 @@ def main():
     bpy.ops.wm.save_as_mainfile(filepath=str(rigged_blend))
     report["blend_file"] = rigged_blend.name
     report["limitations"] = [
-        "Blocking meshes are disconnected primitives, not production retopology.",
+        "The base anatomy remains a collection of disconnected blockout primitives with provisional garment shells, not production retopology.",
         "Distance weights are an initial technical binding and require joint deformation review.",
         "Finger/thumb bones are blocking placeholders only; no detailed finger controls, facial controls, IK/FK controls, corrective shapes, or final acting animation are claimed.",
         "Canonical reference likeness and human approval remain mandatory.",
