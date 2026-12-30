@@ -180,3 +180,8 @@ The blocking generator now adds separate tailored garment shells over the neutra
 These are structured geometry passes, not final cloth simulation or production topology. Kira's exact hairstyle is intentionally left as a neutral cap placeholder until the canonical sheet is inspected; Xandria's messy hair silhouette remains distinct. Unconfirmed footwear and accessory palette values are explicitly marked provisional rather than canon.
 
 The review set now includes six images per character: front, side, back, three-quarter, face, and signature accessory. review-metadata.json records Blender/model version, render engine, resolution, color-management transform, review state, and image paths. Rig smoke actions are stored in NLA tracks and the runner inspects the rigged GLB JSON chunk for skins and both animation clips before accepting the output.
+
+
+## 13. UV and expanded blocking skeleton
+
+Every mesh object in each character collection now receives a deterministic Smart UV Project unwrap with a named UVMap. This provides a usable interchange baseline for material/texture authoring, but seams, texel density, overlaps, and texture painting still require review. The blocking skeleton now includes pelvis/spine/chest/neck/head, clavicles, upper/lower arms, hands, simple finger/thumb chains, thighs, shins, feet, and toe bones. It remains a provisional hierarchy with distance-based weights; no production deformation approval is implied.
