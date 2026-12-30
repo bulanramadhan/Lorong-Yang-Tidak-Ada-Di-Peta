@@ -134,6 +134,9 @@ def add_smoke_actions(arm, name):
             spine.keyframe_insert(data_path="rotation_euler", frame=frame, group="spine")
     action["clip_type"] = "TECHNICAL_SMOKE_TEST_NOT_FINAL_PERFORMANCE"
     action["review_status"] = "PENDING"
+    breathing_track = arm.animation_data.nla_tracks.new()
+    breathing_track.name = "TECHNICAL | idle breathing"
+    breathing_track.strips.new(action.name, 1, action)
     arm.animation_data.action = None
 
     turn = bpy.data.actions.new(f"{name} | head-turn-smoke")
@@ -146,6 +149,9 @@ def add_smoke_actions(arm, name):
             head.keyframe_insert(data_path="rotation_euler", frame=frame, group="head")
     turn["clip_type"] = "TECHNICAL_SMOKE_TEST_NOT_FINAL_PERFORMANCE"
     turn["review_status"] = "PENDING"
+    turn_track = arm.animation_data.nla_tracks.new()
+    turn_track.name = "TECHNICAL | head turn"
+    turn_track.strips.new(turn.name, 1, turn)
     arm.animation_data.action = None
     return [action.name, turn.name]
 
@@ -174,6 +180,7 @@ def main():
         bpy.ops.export_scene.gltf(
             filepath=str(out / glb_name), export_format="GLB",
             use_selection=True, export_skins=True, export_animations=True,
+            export_nla_strips=True, export_current_frame=False,
         )
         report["characters"].append({
             "character_id": character_id, "rig": rig.name,
