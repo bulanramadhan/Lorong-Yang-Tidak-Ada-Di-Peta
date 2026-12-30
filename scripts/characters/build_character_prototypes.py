@@ -261,6 +261,17 @@ def make_character(spec, root, x_offset):
         E(f"{side} upper sleeve",(xx+sign*0.035,0,1.32),(0.085,0.09,0.22),top, (0,sign*0.10,sign*0.10))
         E(f"{side} forearm",(xx+sign*0.065,-0.005,1.08),(0.067,0.07,0.22),skin, (0,sign*0.05,sign*0.08))
         E(f"{side} hand",(xx+sign*0.075,-0.012,0.88),(0.065,0.055,0.085),skin)
+        hand_x = xx + sign * 0.075
+        for finger_index, spread in enumerate((-0.027, -0.009, 0.009, 0.027)):
+            E(f"{side} finger {finger_index+1} proximal",
+              (hand_x + spread, -0.025, 0.825),
+              (0.012, 0.014, 0.038), skin, (0.08, 0.0, -sign * 0.06))
+            E(f"{side} finger {finger_index+1} tip",
+              (hand_x + spread * 1.08, -0.028, 0.785),
+              (0.010, 0.012, 0.025), skin)
+        E(f"{side} thumb",
+          (hand_x + sign * 0.055, -0.018, 0.855),
+          (0.018, 0.018, 0.045), skin, (0.0, sign * 0.25, sign * 0.55))
     # Structured garment shells sit over the neutral anatomy blockout.
     # Their silhouettes are intentionally provisional until the canonical sheets
     # are measured and compared in Blender.
@@ -495,13 +506,14 @@ def main():
             "back": (0.0, 4.2, 1.05, 2.45),
             "three-quarter": (3.0, -3.5, 1.05, 2.45),
             "face": (0.0, -3.2, 1.78, 0.82),
+            "accessory": (0.0, -3.2, 1.15, 1.35),
         }
         for idx, entry in enumerate(manifest["characters"]):
             center_x = (idx - 1.5) * 1.15
             target = Vector((center_x, 0.0, 1.03))
             entry["render_files"] = {}
             for view_name, (ox, oy, oz, ortho_scale) in review_views.items():
-                view_target = Vector((center_x, 0.0, 1.78 if view_name == "face" else 1.03))
+                view_target = Vector((center_x, 0.0, 1.78 if view_name == "face" else (1.15 if view_name == "accessory" else 1.03)))
                 camera.location = (center_x + ox, oy, oz)
                 camera.rotation_euler = (view_target - camera.location).to_track_quat("-Z", "Y").to_euler()
                 camera.data.ortho_scale = ortho_scale
@@ -528,7 +540,7 @@ def main():
         "blend": blend.name,
         "lineup_render": "character-lineup.png" if a.render else None,
         "individual_renders": [filename for item in manifest["characters"] for filename in item.get("render_files", {}).values()] if a.render else [],
-        "review_views_per_character": ["front", "side", "back", "three-quarter", "face"] if a.render else [],
+        "review_views_per_character": ["front", "side", "back", "three-quarter", "face", "accessory"] if a.render else [],
     }
     manifest["note"]="Procedural first-pass geometry only. Not a final likeness, facial rig, or animation-ready asset. Compare against canonical sheets before approval."
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")
