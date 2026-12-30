@@ -318,6 +318,7 @@ def validate_outputs(output: Path) -> dict:
         expected_animations = {
             f"{character_id.removeprefix('CHAR-').title()} | idle-breathing-smoke",
             f"{character_id.removeprefix('CHAR-').title()} | head-turn-smoke",
+            f"{character_id.removeprefix('CHAR-').title()} | limb-joint-smoke",
         }
         if not expected_animations.issubset(animation_names):
             raise RuntimeError(f"Smoke actions hilang dari GLB {glb_path.name}: {sorted(animation_names)}")
