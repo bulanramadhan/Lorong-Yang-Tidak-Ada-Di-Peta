@@ -67,3 +67,5 @@ The latest character batch also adds structured garment shells, hand/finger bloc
 The current source batch also creates provisional UV maps for all character mesh objects and expands the blocking skeleton with chest/clavicle, finger/thumb, and toe bones. UV quality and skin weights remain subject to Blender review.
 
 The runner also generates a full-sheet-versus-front-render comparison board for each character and records the pending human review state in review-metadata.json. These boards support review but do not constitute approval.
+
+Curve-based accessories are converted to mesh geometry before skinning, and the rig report/runner validate normalized per-vertex weights plus the named idle/head-turn clips in each rigged GLB.
