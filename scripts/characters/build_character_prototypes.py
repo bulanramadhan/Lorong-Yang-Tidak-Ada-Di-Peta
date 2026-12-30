@@ -132,6 +132,99 @@ def curve_line(name, points, bevel, mat, coll, cyclic=False):
     coll.objects.link(ob)
     return finish(ob, mat)
 
+def garment_loft(name, rings, mat, coll, x_offset=0.0, segments=32, thickness=0.012):
+    """Create a closed, softly shaded tailored garment shell from elliptical Z rings.
+
+    Each ring is (z, center_x, radius_x, radius_y). This produces actual garment
+    volume/silhouette rather than relying solely on colored body primitives.
+    """
+    vertices = []
+    faces = []
+    for z, center_x, radius_x, radius_y in rings:
+        for index in range(segments):
+            angle = 2.0 * math.pi * index / segments
+            vertices.append((
+                x_offset + center_x + math.cos(angle) * radius_x,
+                math.sin(angle) * radius_y,
+                z,
+            ))
+    for ring_index in range(len(rings) - 1):
+        base = ring_index * segments
+        next_base = (ring_index + 1) * segments
+        for index in range(segments):
+            nxt = (index + 1) % segments
+            faces.append((base + index, base + nxt, next_base + nxt, next_base + index))
+    faces.append(tuple(reversed(range(segments))))
+    last = (len(rings) - 1) * segments
+    faces.append(tuple(last + index for index in range(segments)))
+    mesh = bpy.data.meshes.new(f"{name} | garment mesh")
+    mesh.from_pydata(vertices, [], faces)
+    mesh.materials.append(mat)
+    mesh.update()
+    obj = bpy.data.objects.new(name, mesh)
+    coll.objects.link(obj)
+    for polygon in mesh.polygons:
+        polygon.use_smooth = True
+    solidify = obj.modifiers.new("Fabric thickness", "SOLIDIFY")
+    solidify.thickness = thickness
+    solidify.offset = 0.0
+    bevel = obj.modifiers.new("Soft fabric edges", "BEVEL")
+    bevel.width = 0.006
+    bevel.segments = 2
+    obj["construction"] = "PROCEDURAL_TAILORED_GARMENT_SHELL"
+    return obj
+
+
+def garment_sleeve(name, start, end, start_radius, end_radius, mat, coll, segments=20):
+    """Build a tapered sleeve around an arm segment with a stable local frame."""
+    start_v = Vector(start)
+    end_v = Vector(end)
+    axis = (end_v - start_v).normalized()
+    reference = Vector((0.0, 1.0, 0.0))
+    side = axis.cross(reference).normalized()
+    if side.length < 1e-6:
+        side = axis.cross(Vector((1.0, 0.0, 0.0))).normalized()
+    depth = axis.cross(side).normalized()
+    vertices = []
+    faces = []
+    for center, radius in ((start_v, start_radius), (start_v.lerp(end_v, 0.33), start_radius * 0.94),
+                           (start_v.lerp(end_v, 0.72), end_radius * 1.04), (end_v, end_radius)):
+        for index in range(segments):
+            angle = 2.0 * math.pi * index / segments
+            point = center + side * (math.cos(angle) * radius) + depth * (math.sin(angle) * radius * 0.92)
+            vertices.append(tuple(point))
+    for ring_index in range(3):
+        base, next_base = ring_index * segments, (ring_index + 1) * segments
+        for index in range(segments):
+            nxt = (index + 1) % segments
+            faces.append((base + index, base + nxt, next_base + nxt, next_base + index))
+    faces.extend((tuple(reversed(range(segments))),
+                  tuple(3 * segments + index for index in range(segments))))
+    mesh = bpy.data.meshes.new(f"{name} | sleeve mesh")
+    mesh.from_pydata(vertices, [], faces)
+    mesh.materials.append(mat)
+    mesh.update()
+    obj = bpy.data.objects.new(name, mesh)
+    coll.objects.link(obj)
+    for polygon in mesh.polygons:
+        polygon.use_smooth = True
+    solidify = obj.modifiers.new("Sleeve fabric thickness", "SOLIDIFY")
+    solidify.thickness = 0.01
+    obj["construction"] = "TAPERED_SLEEVE_SHELL"
+    return obj
+
+
+def add_tailoring_details(name, center_x, top_z, bottom_z, mat, coll, x_offset):
+    """Subtle seam/fold guides; these remain review geometry, not final stitching."""
+    for side in (-1, 1):
+        points = [
+            (x_offset + center_x + side * 0.12, -0.118, top_z),
+            (x_offset + center_x + side * 0.13, -0.132, (top_z + bottom_z) * 0.5),
+            (x_offset + center_x + side * 0.105, -0.12, bottom_z),
+        ]
+        curve_line(f"{name} | temporary seam guide {side}", points, 0.0025, mat, coll)
+
+
 def make_character(spec, root, x_offset):
     kind, name = spec["kind"], spec["name"]
     coll = bpy.data.collections.new(f'{spec["id"]} | {name}')
@@ -168,6 +261,62 @@ def make_character(spec, root, x_offset):
         E(f"{side} upper sleeve",(xx+sign*0.035,0,1.32),(0.085,0.09,0.22),top, (0,sign*0.10,sign*0.10))
         E(f"{side} forearm",(xx+sign*0.065,-0.005,1.08),(0.067,0.07,0.22),skin, (0,sign*0.05,sign*0.08))
         E(f"{side} hand",(xx+sign*0.075,-0.012,0.88),(0.065,0.055,0.085),skin)
+    # Structured garment shells sit over the neutral anatomy blockout.
+    # Their silhouettes are intentionally provisional until the canonical sheets
+    # are measured and compared in Blender.
+    if kind == "clara":
+        garment_loft(
+            f"{name} | tailored shirt shell",
+            [(1.02, 0.0, 0.185, 0.105), (1.12, 0.0, 0.205, 0.122),
+             (1.34, 0.0, 0.225, 0.13), (1.49, 0.0, 0.19, 0.11),
+             (1.54, 0.0, 0.105, 0.085)],
+            top, coll, x_offset,
+        )
+    elif kind in ("xandria", "kira"):
+        garment_loft(
+            f"{name} | hoodie torso shell",
+            [(1.00, 0.0, 0.19, 0.12), (1.10, 0.0, 0.22, 0.14),
+             (1.34, 0.0, 0.245, 0.15), (1.49, 0.0, 0.205, 0.13),
+             (1.56, 0.0, 0.13, 0.105)],
+            top, coll, x_offset,
+        )
+    for side, xx, sign in (("L", -0.30, -1), ("R", 0.30, 1)):
+        if kind in ("clara", "xandria", "kira"):
+            garment_sleeve(
+                f"{name} | {side} tailored sleeve",
+                (x_offset + xx, 0.0, 1.48),
+                (x_offset + xx + sign * 0.09, -0.005, 1.105),
+                0.105 if kind != "clara" else 0.098,
+                0.072, top, coll,
+            )
+    # Separate trouser legs create a more readable garment silhouette than skin-colored limbs.
+    if kind in ("clara", "xandria", "kira"):
+        leg_radius = 0.105 if kind == "xandria" else 0.086
+        for side, xx in (("L", -0.105), ("R", 0.105)):
+            garment_sleeve(
+                f"{name} | {side} trouser leg",
+                (x_offset + xx * 0.92, 0.0, 0.96),
+                (x_offset + xx, -0.005, 0.12),
+                leg_radius, 0.075 if kind == "xandria" else 0.063,
+                bottom, coll, segments=24,
+            )
+    else:
+        garment_loft(
+            f"{name} | long dress outer shell",
+            [(0.16, 0.0, 0.15, 0.12), (0.34, 0.0, 0.205, 0.14),
+             (0.62, 0.0, 0.235, 0.15), (0.88, 0.0, 0.225, 0.14),
+             (1.08, 0.0, 0.205, 0.13)],
+            bottom, coll, x_offset, segments=40, thickness=0.018,
+        )
+    if kind in ("xandria", "kira"):
+        # Hood volume is retained as a separate adjustable garment component.
+        garment_loft(
+            f"{name} | hood collar shell",
+            [(1.42, 0.0, 0.16, 0.105), (1.50, 0.0, 0.19, 0.12),
+             (1.61, 0.0, 0.15, 0.105)],
+            accent, coll, x_offset, segments=28,
+        )
+
     # Head and facial planes; deliberately neutral, ready for likeness refinement.
     E("head",(0,-0.012,1.78),(0.145,0.14,0.205),skin)
     E("jaw",(0,-0.025,1.68),(0.112,0.12,0.095),skin)
