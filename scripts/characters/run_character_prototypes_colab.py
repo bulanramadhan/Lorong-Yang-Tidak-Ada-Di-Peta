@@ -284,6 +284,8 @@ def validate_outputs(output: Path) -> dict:
         high = float(rig_character.get("vertex_weight_sum_max", 0.0))
         if abs(low - 1.0) > 1e-5 or abs(high - 1.0) > 1e-5:
             raise RuntimeError(f"Vertex weights tidak ternormalisasi: {rig_character.get('character_id')} [{low}, {high}]")
+        if int(rig_character.get("converted_curve_objects", 0)) < 1:
+            raise RuntimeError(f"Accessory curves tidak dikonversi untuk rig: {rig_character.get('character_id')}")
 
     def read_glb_document(path: Path) -> dict:
         data = path.read_bytes()
@@ -302,8 +304,13 @@ def validate_outputs(output: Path) -> dict:
         document = read_glb_document(glb_path)
         if not document.get("skins"):
             raise RuntimeError(f"Rigged GLB tidak memiliki skin/armature: {glb_path.name}")
-        if len(document.get("animations", [])) < 2:
-            raise RuntimeError(f"Rigged GLB tidak membawa dua smoke actions: {glb_path.name}")
+        animation_names = {item.get("name", "") for item in document.get("animations", [])}
+        expected_animations = {
+            f"{character_id.removeprefix('CHAR-').title()} | idle-breathing-smoke",
+            f"{character_id.removeprefix('CHAR-').title()} | head-turn-smoke",
+        }
+        if not expected_animations.issubset(animation_names):
+            raise RuntimeError(f"Smoke actions hilang dari GLB {glb_path.name}: {sorted(animation_names)}")
 
     return checksums
 
