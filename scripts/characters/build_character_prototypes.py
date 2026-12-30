@@ -323,27 +323,48 @@ def main():
         scene.render.filepath=str(out/"character-lineup.png")
         bpy.ops.render.render(write_still=True)
 
-        # Render one clean portrait per character; keep all four outputs deterministic.
+        # Produce a repeatable review set: front, side, back, three-quarter, and face close-up.
         camera = scene.camera
         studio_lights = [obj for obj in scene.objects if obj.type == "LIGHT"]
+        review_views = {
+            "front": (0.0, -4.2, 1.05, 2.45),
+            "side": (4.2, 0.0, 1.05, 2.45),
+            "back": (0.0, 4.2, 1.05, 2.45),
+            "three-quarter": (3.0, -3.5, 1.05, 2.45),
+            "face": (0.0, -3.2, 1.78, 0.82),
+        }
         for idx, entry in enumerate(manifest["characters"]):
             center_x = (idx - 1.5) * 1.15
             target = Vector((center_x, 0.0, 1.03))
-            camera.location = (center_x, -4.2, 1.08)
-            camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
-            camera.data.ortho_scale = 2.45
-            for light_idx, light in enumerate(studio_lights):
-                offsets = ((-1.25, -2.5, 2.5), (1.35, -1.8, 1.9), (0.0, 1.7, 2.2))
-                ox, oy, oz = offsets[light_idx % len(offsets)]
-                light.location = (center_x + ox, oy, oz)
-                light.rotation_euler = (target - light.location).to_track_quat("-Z", "Y").to_euler()
-            scene.render.filepath = str(out / entry["render_file"])
-            bpy.ops.render.render(write_still=True)
+            entry["render_files"] = {}
+            for view_name, (ox, oy, oz, ortho_scale) in review_views.items():
+                camera.location = (center_x + ox, oy, oz)
+                camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
+                camera.data.ortho_scale = ortho_scale
+                view_direction = (camera.location - target).normalized()
+                world_up = Vector((0.0, 0.0, 1.0))
+                right = view_direction.cross(world_up).normalized()
+                light_targets = (
+                    (target - right * 1.6 + view_direction * 2.0 + world_up * 2.0, 900, 3.0),
+                    (target + right * 1.8 + view_direction * 1.4 + world_up * 1.0, 450, 3.5),
+                    (target - view_direction * 1.8 + world_up * 2.0, 750, 2.5),
+                )
+                for light, (position, energy, size) in zip(studio_lights, light_targets):
+                    light.location = position
+                    light.data.energy = energy
+                    light.data.size = size
+                    light.rotation_euler = (target - light.location).to_track_quat("-Z", "Y").to_euler()
+                stem = entry["character_id"].lower()
+                filename = f"{stem}-{view_name}.png"
+                scene.render.filepath = str(out / filename)
+                bpy.ops.render.render(write_still=True)
+                entry["render_files"][view_name] = filename
 
     manifest["files"]={
         "blend": blend.name,
         "lineup_render": "character-lineup.png" if a.render else None,
-        "individual_renders": [item["render_file"] for item in manifest["characters"]] if a.render else [],
+        "individual_renders": [filename for item in manifest["characters"] for filename in item.get("render_files", {}).values()] if a.render else [],
+        "review_views_per_character": ["front", "side", "back", "three-quarter", "face"] if a.render else [],
     }
     manifest["note"]="Procedural first-pass geometry only. Not a final likeness, facial rig, or animation-ready asset. Compare against canonical sheets before approval."
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")
