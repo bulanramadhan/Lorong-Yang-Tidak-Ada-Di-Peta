@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PY_FILES = (
     ROOT / "scripts/characters/prepare_reference_workspace.py",
     ROOT / "scripts/characters/build_character_prototypes.py",
+    ROOT / "scripts/characters/build_character_rigs.py",
     ROOT / "scripts/characters/run_character_prototypes_colab.py",
     ROOT / "scripts/characters/audit_character_pipeline.py",
 )
@@ -29,6 +30,8 @@ REQUIRED_OUTPUTS = {
     "canonical-character-references.report.json",
     "reference-validation.json",
     "four-character-prototypes.blend",
+    "four-character-rigged-blocking.blend",
+    "rigging-report.json",
     "character-lineup.png",
     "manifest.json",
     "char-clara-prototype.glb",
@@ -111,6 +114,10 @@ def main() -> int:
     version = re.search(r'^BLENDER_VERSION\s*=\s*"([^"]+)"', runner, re.M)
     if not version or version.group(1) != "4.0.2":
         fail("Colab runner must pin Blender 4.0.2.")
+    if 'BRANCH = "feature/character-pipeline-batch-completion"' not in runner:
+        fail("Colab runner must clone the exact feature branch containing this batch.")
+    if "build_character_rigs.py" not in runner:
+        fail("Colab runner does not invoke the blocking rig builder.")
     for filename in REQUIRED_OUTPUTS:
         if filename not in runner:
             fail(f"Colab validation list is missing expected output: {filename}")
@@ -126,7 +133,12 @@ def main() -> int:
         fail("Generator does not render the per-character review images.")
     if '"render_file":f\'{spec["id"].lower()}-front.png\'' not in generator:
         fail("Character manifest does not point to the generated front review image.")
-    checks.append("Generator-to-runner output contract")
+    rig_builder = ROOT / "scripts/characters/build_character_rigs.py"
+    rig_source = rig_builder.read_text(encoding="utf-8")
+    for required in ("root", "spine", "head", "upper_arm.L", "thigh.R", "idle-breathing-smoke", "head-turn-smoke"):
+        if required not in rig_source:
+            fail(f"Blocking rig builder is missing required element: {required}")
+    checks.append("Generator, rig builder, and runner output contract")
 
     spec_path = ROOT / "docs/production/character-modeling-spec.md"
     if not spec_path.is_file():
