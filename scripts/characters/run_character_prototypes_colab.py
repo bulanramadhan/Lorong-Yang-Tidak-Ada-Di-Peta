@@ -206,7 +206,7 @@ def main() -> None:
     print("[RUN_ID]", run_id, flush=True)
 
     run(["apt-get", "update", "-qq"])
-    run(["apt-get", "install", "-y", "git-lfs"])
+    run(["apt-get", "install", "-y", "git-lfs", "libx11-6", "libxi6", "libxrender1", "libxxf86vm1", "libxfixes3", "libxkbcommon0", "libsm6", "libice6", "libgl1", "libegl1", "libglib2.0-0", "libdbus-1-3", "libfontconfig1", "libfreetype6", "libxext6", "libxrandr2", "libxinerama1", "libxcursor1", "libxcomposite1"])
     run(["git", "lfs", "install", "--skip-repo"])
     blender = ensure_blender()
 
