@@ -31,6 +31,9 @@ Status: NOT STARTED, IN PROGRESS, BLOCKED, DONE.
 - [x] Add machine-readable 3D character production manifest for Clara, Xandria, Nana, and Kira.
 - [x] Add Blender reference-workspace preparation script (requires actual Git LFS binaries).
 - [x] Add procedural first-pass Blender character prototype generator for all four cast members (execution and visual review pending).
+- [x] Pin the Colab Blender runtime to 4.0.2 and cache its official archive in Drive.
+- [x] Add per-character review renders, output signature checks, SHA-256 reports, unique run folders, and ZIP backups.
+- [x] Add a Blender-independent static audit for Python syntax, manifests, LFS metadata, and the runner output contract (execution pending).
 - [ ] Retrieve and visually inspect all four canonical character sheets.
 - [ ] Approve full visual turnarounds and resolve unseen/ambiguous design details.
 - [ ] Build and approve one production-quality 3D character benchmark.
