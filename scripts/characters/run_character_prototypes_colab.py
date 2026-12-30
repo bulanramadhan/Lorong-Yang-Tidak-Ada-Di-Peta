@@ -272,6 +272,8 @@ def validate_outputs(output: Path) -> dict:
     for character in review_metadata.get("characters", []):
         if set(character.get("images", {})) != {"front", "side", "back", "three-quarter", "face", "accessory"}:
             raise RuntimeError(f"Metadata gambar review tidak lengkap: {character.get('character_id')}")
+        if not character.get("comparison_image") or character.get("comparison_status") != "PENDING_HUMAN_VISUAL_REVIEW":
+            raise RuntimeError(f"Reference comparison belum direkam: {character.get('character_id')}")
 
     rig_report = json.loads((output / "rigging-report.json").read_text(encoding="utf-8"))
     rig_ids = {item.get("character_id") for item in rig_report.get("characters", [])}
