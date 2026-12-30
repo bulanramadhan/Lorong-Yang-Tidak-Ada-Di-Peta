@@ -60,7 +60,14 @@ class TeeStream:
 
 def run(command: list[str], *, cwd: Path | None = None, env: dict | None = None) -> None:
     print("\n$ " + " ".join(map(str, command)), flush=True)
-    subprocess.run(command, cwd=cwd, check=True, text=True, env=env)
+    result = subprocess.run(
+        command, cwd=cwd, check=False, text=True, env=env,
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    )
+    if result.stdout:
+        print(result.stdout, end="" if result.stdout.endswith("\n") else "\n", flush=True)
+    if result.returncode:
+        raise subprocess.CalledProcessError(result.returncode, command, output=result.stdout)
 
 
 def sha256(path: Path) -> str:
@@ -172,7 +179,7 @@ def create_reference_comparisons(repo: Path, output: Path, source_revision: str,
     try:
         from PIL import Image, ImageDraw, ImageOps
     except ImportError:
-        subprocess.run([sys.executable, "-m", "pip", "install", "Pillow"], check=True)
+        run([sys.executable, "-m", "pip", "install", "Pillow"])
         from PIL import Image, ImageDraw, ImageOps
 
     labels = {
