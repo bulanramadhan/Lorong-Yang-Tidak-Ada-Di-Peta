@@ -218,7 +218,7 @@ def create_reference_comparisons(repo: Path, output: Path, source_revision: str,
     metadata_path.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
 
 
-def validate_outputs(output: Path) -> dict:
+def validate_outputs(output: Path, revision: str) -> dict:
     expected = {
         "canonical-character-references.blend": BLEND_SIGNATURE,
         "canonical-character-references.report.json": None,
@@ -453,7 +453,7 @@ def main() -> None:
     if rig_result.returncode:
         raise RuntimeError(f"Blocking rig builder gagal (exit {rig_result.returncode}).")
 
-    checksums = validate_outputs(output)
+    checksums = validate_outputs(output, revision)
     (output / "checksums.json").write_text(
         json.dumps({"source_revision": revision, "blender_version": BLENDER_VERSION,
                     "run_id": run_id, "files": checksums}, indent=2),
