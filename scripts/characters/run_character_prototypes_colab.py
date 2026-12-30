@@ -272,6 +272,10 @@ def validate_outputs(output: Path) -> dict:
     review_metadata = json.loads((output / "review-metadata.json").read_text(encoding="utf-8"))
     if review_metadata.get("blender_version", "").find(BLENDER_VERSION) < 0:
         raise RuntimeError("Review metadata tidak mencatat versi Blender yang dipin.")
+    if review_metadata.get("source_revision") != revision:
+        raise RuntimeError("Review metadata tidak cocok dengan source revision aktif.")
+    if review_metadata.get("run_id") != output.name.removeprefix("run-"):
+        raise RuntimeError("Review metadata tidak cocok dengan run ID aktif.")
     review_ids = {item.get("character_id") for item in review_metadata.get("characters", [])}
     if review_ids != CHARACTER_IDS:
         raise RuntimeError(f"Review metadata tidak lengkap: {sorted(review_ids)}")
