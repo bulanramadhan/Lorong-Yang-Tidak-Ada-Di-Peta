@@ -13,6 +13,7 @@ PY_FILES = (
     ROOT / "scripts/characters/prepare_reference_workspace.py",
     ROOT / "scripts/characters/build_character_prototypes.py",
     ROOT / "scripts/characters/run_character_prototypes_colab.py",
+    ROOT / "scripts/characters/audit_character_pipeline.py",
 )
 SHELL_FILE = ROOT / "scripts/characters/blender_character_prototypes.sh"
 ASSET_MANIFEST = ROOT / "assets/manifest.json"
