@@ -322,7 +322,29 @@ def main():
     if a.render:
         scene.render.filepath=str(out/"character-lineup.png")
         bpy.ops.render.render(write_still=True)
-    manifest["files"]={"blend":blend.name,"lineup_render":"character-lineup.png"}
+
+        # Render one clean portrait per character; keep all four outputs deterministic.
+        camera = scene.camera
+        studio_lights = [obj for obj in scene.objects if obj.type == "LIGHT"]
+        for idx, entry in enumerate(manifest["characters"]):
+            center_x = (idx - 1.5) * 1.15
+            target = Vector((center_x, 0.0, 1.03))
+            camera.location = (center_x, -4.2, 1.08)
+            camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
+            camera.data.ortho_scale = 2.45
+            for light_idx, light in enumerate(studio_lights):
+                offsets = ((-1.25, -2.5, 2.5), (1.35, -1.8, 1.9), (0.0, 1.7, 2.2))
+                ox, oy, oz = offsets[light_idx % len(offsets)]
+                light.location = (center_x + ox, oy, oz)
+                light.rotation_euler = (target - light.location).to_track_quat("-Z", "Y").to_euler()
+            scene.render.filepath = str(out / entry["render_file"])
+            bpy.ops.render.render(write_still=True)
+
+    manifest["files"]={
+        "blend": blend.name,
+        "lineup_render": "character-lineup.png" if a.render else None,
+        "individual_renders": [item["render_file"] for item in manifest["characters"]] if a.render else [],
+    }
     manifest["note"]="Procedural first-pass geometry only. Not a final likeness, facial rig, or animation-ready asset. Compare against canonical sheets before approval."
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")
     print(json.dumps(manifest,indent=2))
