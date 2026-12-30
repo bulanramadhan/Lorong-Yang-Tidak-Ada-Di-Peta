@@ -1,7 +1,7 @@
 # Character Production Plan
 
 **Project:** Lorong Yang Tidak Ada Di Peta  
-**Status:** PRE-PRODUCTION — canonical reference retrieval and visual review pending  
+**Status:** PIPELINE IMPLEMENTED — Colab runtime and visual review pending  
 **Priority:** Character production before detailed location production  
 **Style target:** Stylized semi-realistic 3D, cinematic animated horror
 
@@ -77,7 +77,7 @@ Planned deliverables per approved character: editable Blender source, interchang
 
 The repository confirms four canonical PNG paths and their LFS pointer OIDs/sizes. The current GitHub file connector returns pointer text rather than the binary images. Therefore the sheets have not been visually inspected in this work session. Do not generate final likeness models from filenames or story descriptions alone.
 
-The next technical action is to retrieve the LFS objects in a Blender-capable environment, verify their checksums, and create a reference workspace. The modeling benchmark begins only after the reference review is possible.
+The implementation batch now pins Blender 4.0.2 (instead of relying on the variable Ubuntu apt Blender version), caches the official archive in Drive, preserves each run in a unique output folder, verifies LFS objects, validates .blend/GLB/PNG signatures, records checksums, and creates a ZIP backup. The generator also emits an individual review render for each character. A Blender-independent static audit is available at `scripts/characters/audit_character_pipeline.py`. These are code-level capabilities only; Colab execution and visual review remain pending.
 
 ## 8. Relationship to location production
 
