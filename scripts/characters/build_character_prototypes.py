@@ -553,7 +553,28 @@ def main():
         "individual_renders": [filename for item in manifest["characters"] for filename in item.get("render_files", {}).values()] if a.render else [],
         "review_views_per_character": ["front", "side", "back", "three-quarter", "face", "accessory"] if a.render else [],
     }
+    manifest["files"]["review_metadata"] = "review-metadata.json"
     manifest["note"]="Procedural first-pass geometry only. Not a final likeness, facial rig, or animation-ready asset. Compare against canonical sheets before approval."
+    review_metadata = {
+        "schema_version": "1.0.0",
+        "blender_version": bpy.app.version_string,
+        "model_version": "blocking-v0.2",
+        "render_profile": {
+            "engine": scene.render.engine,
+            "resolution": [scene.render.resolution_x, scene.render.resolution_y],
+            "color_management": scene.view_settings.view_transform,
+            "review_views": ["front", "side", "back", "three-quarter", "face", "accessory"],
+        },
+        "characters": [
+            {
+                "character_id": item["character_id"],
+                "review_status": "PENDING_CANONICAL_REFERENCE_COMPARISON",
+                "images": item.get("render_files", {}),
+            }
+            for item in manifest["characters"]
+        ],
+    }
+    (out/"review-metadata.json").write_text(json.dumps(review_metadata, indent=2), encoding="utf-8")
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")
     print(json.dumps(manifest,indent=2))
 
