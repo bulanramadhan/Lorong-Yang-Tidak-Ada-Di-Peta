@@ -150,7 +150,11 @@ def verify_character_references(repo: Path) -> list[dict]:
 
 def create_reference_comparisons(repo: Path, output: Path) -> None:
     """Create honest side-by-side boards using the full canonical sheet and front render."""
-    from PIL import Image, ImageDraw, ImageOps
+    try:
+        from PIL import Image, ImageDraw, ImageOps
+    except ImportError:
+        subprocess.run([sys.executable, "-m", "pip", "install", "Pillow"], check=True)
+        from PIL import Image, ImageDraw, ImageOps
 
     labels = {
         "CHAR-CLARA": "Clara",
