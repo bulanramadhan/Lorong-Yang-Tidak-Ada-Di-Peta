@@ -27,6 +27,15 @@ Status: NOT STARTED, IN PROGRESS, BLOCKED, DONE.
 - [x] Apply identified screenplay continuity corrections; exact elapsed-hour timeline and final editorial approval remain pending.
 - [x] Define initial audio voice bible, sound palette, and Gemini handoff prompt.
 - [x] Create episode-level audio cue sheet and audio delivery manifest template.
+- [x] Define character-first production order and canonical 3D character acceptance gates.
+- [x] Add machine-readable 3D character production manifest for Clara, Xandria, Nana, and Kira.
+- [x] Add Blender reference-workspace preparation script (requires actual Git LFS binaries).
+- [x] Add procedural first-pass Blender character prototype generator for all four cast members (execution and visual review pending).
+- [ ] Retrieve and visually inspect all four canonical character sheets.
+- [ ] Approve full visual turnarounds and resolve unseen/ambiguous design details.
+- [ ] Build and approve one production-quality 3D character benchmark.
+- [ ] Complete remaining three character models to the same quality bar.
+- [ ] Complete body rig, facial controls, deformation tests, and export round-trip tests.
 - [ ] Complete line-by-line dialogue breakdown with stable audio IDs and approved pronunciation notes.
 - [ ] Complete exact episode chronology and scene/shot breakdown.
 - [ ] Complete visual media review and approve visual canon.
@@ -56,7 +65,7 @@ Status: NOT STARTED, IN PROGRESS, BLOCKED, DONE.
 - [ ] Timeline and scene assembly model.
 - [ ] Voice, dialogue, ambience, music, and subtitle tracks.
 - [ ] Preview rendering and final render validation.
-- [ ] Colab notebook for reproducible setup, resume, render, and artifact backup.
+- [ ] Python-based Colab runner for reproducible setup, resume, render, and artifact backup (paired with the repository shell entry point; no notebook).
 
 ## Phase 6 — User interface and operations
 - [ ] Production dashboard.
@@ -65,6 +74,24 @@ Status: NOT STARTED, IN PROGRESS, BLOCKED, DONE.
 - [ ] Job monitor and failure diagnostics.
 - [ ] Deployment and backup procedures.
 
+## Phase 7 — Detailed location production
+- [ ] Reconcile the earlier location blockout work against current `develop` before porting any code.
+- [ ] Build detailed environments using the approved character visual style and scale.
+- [ ] Create cinematic lighting, camera, and render profiles.
+- [ ] Review all seven location assets and approve visual canon.
+
 ## Completion policy
 
-A phase is DONE only after implementation, relevant automated tests, and documented evidence pass. Manual verification gaps must be listed separately. A prepared prompt or design document is not evidence that external audio generation, rendering, or device/runtime execution has succeeded.
+A phase is DONE only after implementation, relevant automated tests, and documented evidence pass. Manual verification gaps must be listed separately. A prepared prompt, reference workspace, or successful file export is not evidence that a finished character model, rig, external audio generation, or final render has succeeded.
+
+
+### Colab execution convention
+
+The production workflow follows the repository's established two-part convention: run `scripts/characters/blender_character_prototypes.sh` from Termux; it manages the named Colab session, requires and verifies an NVIDIA Tesla T4 (no CPU fallback), checks Drive, and submits `scripts/characters/run_character_prototypes_colab.py`. The Colab-side Python runner mounts Drive, installs Blender if absent, checks the T4 again, clones this feature branch, and invokes the Blender-native generator `scripts/characters/build_character_prototypes.py`. No notebook and no single-file replacement runner are used.
+
+From the repository root after updating the branch:
+
+```bash
+git pull --ff-only origin feature/cinematic-location-environments
+bash scripts/characters/blender_character_prototypes.sh
+```
