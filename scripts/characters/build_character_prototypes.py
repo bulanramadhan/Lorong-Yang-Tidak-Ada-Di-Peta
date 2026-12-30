@@ -225,6 +225,27 @@ def add_tailoring_details(name, center_x, top_z, bottom_z, mat, coll, x_offset):
         curve_line(f"{name} | temporary seam guide {side}", points, 0.0025, mat, coll)
 
 
+def unwrap_character_meshes(collection):
+    """Create deterministic UV maps for every mesh object in a character collection."""
+    unwrapped = 0
+    for obj in list(collection.objects):
+        if obj.type != "MESH" or not obj.data.polygons:
+            continue
+        bpy.ops.object.select_all(action="DESELECT")
+        obj.select_set(True)
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.uv.smart_project(island_margin=0.02)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        if obj.data.uv_layers.active:
+            obj.data.uv_layers.active.name = "UVMap"
+        obj["uv_status"] = "SMART_PROJECTED_BLOCKING_UV_REQUIRES_TEXEL_AND_SEAM_REVIEW"
+        unwrapped += 1
+    bpy.ops.object.select_all(action="DESELECT")
+    return unwrapped
+
+
 def make_character(spec, root, x_offset):
     kind, name = spec["kind"], spec["name"]
     coll = bpy.data.collections.new(f'{spec["id"]} | {name}')
@@ -478,11 +499,14 @@ def main():
     for idx,spec in enumerate(CHARACTERS):
         x=(idx-1.5)*1.15
         coll=make_character(spec,root,x)
+        uv_mesh_count = unwrap_character_meshes(coll)
         manifest["characters"].append({
             "character_id":spec["id"],"name":spec["name"],
             "status":"BLOCKING_PENDING_REFERENCE_LIKENESS_REVIEW",
             "proportions_status":"TEMPORARY_BLOCKOUT_SCALE_NOT_REFERENCE_MEASURED",
             "collection":coll.name,
+            "uv_unwrapped_mesh_objects":uv_mesh_count,
+            "uv_status":"SMART_PROJECTED_BLOCKING_UV_REQUIRES_REVIEW",
             "model_file":f'{spec["id"].lower()}-prototype.glb',
             "render_file":f'{spec["id"].lower()}-front.png' if a.render else None
         })
