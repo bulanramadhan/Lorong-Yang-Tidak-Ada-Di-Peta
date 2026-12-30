@@ -148,7 +148,7 @@ def verify_character_references(repo: Path) -> list[dict]:
     return verified
 
 
-def create_reference_comparisons(repo: Path, output: Path) -> None:
+def create_reference_comparisons(repo: Path, output: Path, source_revision: str, run_id: str) -> None:
     """Create honest side-by-side boards using the full canonical sheet and front render."""
     try:
         from PIL import Image, ImageDraw, ImageOps
@@ -186,6 +186,8 @@ def create_reference_comparisons(repo: Path, output: Path) -> None:
         canvas.save(output / filename, format="PNG", optimize=True)
         by_id[character_id]["comparison_image"] = filename
         by_id[character_id]["comparison_status"] = "PENDING_HUMAN_VISUAL_REVIEW"
+    metadata["source_revision"] = source_revision
+    metadata["run_id"] = run_id
     metadata["comparison_method"] = "FULL_CANONICAL_SHEET_AND_UNCROPPED_FRONT_RENDER_SIDE_BY_SIDE"
     metadata_path.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
 
@@ -329,7 +331,7 @@ def main() -> None:
     drive.mount("/content/drive")
     OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
 
-    run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     output = OUTPUT_ROOT / f"run-{run_id}"
     output.mkdir(parents=True, exist_ok=False)
     print("[RUN_ID]", run_id, flush=True)
@@ -399,7 +401,7 @@ def main() -> None:
     if result.returncode:
         raise RuntimeError(f"Blender prototype generator gagal (exit {result.returncode}).")
 
-    create_reference_comparisons(WORKDIR, output)
+    create_reference_comparisons(WORKDIR, output, revision, run_id)
 
     rig_builder = WORKDIR / "scripts/characters/build_character_rigs.py"
     rig_command = [
