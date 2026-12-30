@@ -63,3 +63,5 @@ bash scripts/characters/blender_character_prototypes.sh
 
 
 The latest character batch also adds structured garment shells, hand/finger blockouts, signature-accessory geometry refinements, six-view review images, render metadata, and NLA-preserved rig smoke actions. These remain provisional blocking assets pending canonical visual comparison and deformation review.
+
+The current source batch also creates provisional UV maps for all character mesh objects and expands the blocking skeleton with chest/clavicle, finger/thumb, and toe bones. UV quality and skin weights remain subject to Blender review.
