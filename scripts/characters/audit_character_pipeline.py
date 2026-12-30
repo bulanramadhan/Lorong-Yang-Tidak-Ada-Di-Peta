@@ -135,6 +135,10 @@ def main() -> int:
     generator = (ROOT / "scripts/characters/build_character_prototypes.py").read_text(encoding="utf-8")
     if "-prototype.glb" not in generator or "-front.png" not in generator:
         fail("Generator does not declare GLB and front review render output stems.")
+    if "def unwrap_character_meshes(collection)" not in generator or "bpy.ops.uv.smart_project" not in generator:
+        fail("Generator does not create UV maps for character mesh objects.")
+    if '"uv_status":"SMART_PROJECTED_BLOCKING_UV_REQUIRES_REVIEW"' not in generator:
+        fail("Generator does not record provisional UV review status.")
     for view in ("front", "side", "back", "three-quarter", "face", "accessory"):
         if f'"{view}":' not in generator:
             fail(f"Generator is missing the {view} review camera.")
