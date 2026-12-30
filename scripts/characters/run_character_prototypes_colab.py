@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 import shutil
+import struct
 import subprocess
 import sys
 import tarfile
@@ -170,21 +171,25 @@ def validate_outputs(output: Path) -> dict:
         "char-clara-back.png": PNG_SIGNATURE,
         "char-clara-three-quarter.png": PNG_SIGNATURE,
         "char-clara-face.png": PNG_SIGNATURE,
+        "char-clara-accessory.png": PNG_SIGNATURE,
         "char-xandria-front.png": PNG_SIGNATURE,
         "char-xandria-side.png": PNG_SIGNATURE,
         "char-xandria-back.png": PNG_SIGNATURE,
         "char-xandria-three-quarter.png": PNG_SIGNATURE,
         "char-xandria-face.png": PNG_SIGNATURE,
+        "char-xandria-accessory.png": PNG_SIGNATURE,
         "char-nana-front.png": PNG_SIGNATURE,
         "char-nana-side.png": PNG_SIGNATURE,
         "char-nana-back.png": PNG_SIGNATURE,
         "char-nana-three-quarter.png": PNG_SIGNATURE,
         "char-nana-face.png": PNG_SIGNATURE,
+        "char-nana-accessory.png": PNG_SIGNATURE,
         "char-kira-front.png": PNG_SIGNATURE,
         "char-kira-side.png": PNG_SIGNATURE,
         "char-kira-back.png": PNG_SIGNATURE,
         "char-kira-three-quarter.png": PNG_SIGNATURE,
         "char-kira-face.png": PNG_SIGNATURE,
+        "char-kira-accessory.png": PNG_SIGNATURE,
     }
     missing = [name for name in expected if not (output / name).is_file()]
     if missing:
@@ -209,6 +214,37 @@ def validate_outputs(output: Path) -> dict:
     generated_ids = {item.get("character_id") for item in manifest.get("characters", [])}
     if generated_ids != CHARACTER_IDS:
         raise RuntimeError(f"Daftar karakter hasil tidak lengkap: {sorted(generated_ids)}")
+    for character in manifest.get("characters", []):
+        views = set(character.get("render_files", {}))
+        required_views = {"front", "side", "back", "three-quarter", "face", "accessory"}
+        if views != required_views:
+            raise RuntimeError(f"Review views tidak lengkap untuk {character.get('character_id')}: {sorted(views)}")
+
+    rig_report = json.loads((output / "rigging-report.json").read_text(encoding="utf-8"))
+    rig_ids = {item.get("character_id") for item in rig_report.get("characters", [])}
+    if rig_ids != CHARACTER_IDS:
+        raise RuntimeError(f"Rigging report tidak lengkap: {sorted(rig_ids)}")
+
+    def read_glb_document(path: Path) -> dict:
+        data = path.read_bytes()
+        if len(data) < 20 or data[:4] != GLB_SIGNATURE:
+            raise RuntimeError(f"GLB header tidak valid: {path.name}")
+        version, declared_length = struct.unpack_from("<II", data, 4)
+        if version != 2 or declared_length != len(data):
+            raise RuntimeError(f"GLB container length/version invalid: {path.name}")
+        chunk_length, chunk_type = struct.unpack_from("<II", data, 12)
+        if chunk_type != 0x4E4F534A or 20 + chunk_length > len(data):
+            raise RuntimeError(f"GLB JSON chunk tidak valid: {path.name}")
+        return json.loads(data[20:20 + chunk_length].decode("utf-8").rstrip(" \\t\\r\\n\\0"))
+
+    for character_id in sorted(CHARACTER_IDS):
+        glb_path = output / f"{character_id.lower()}-rigged-blocking.glb"
+        document = read_glb_document(glb_path)
+        if not document.get("skins"):
+            raise RuntimeError(f"Rigged GLB tidak memiliki skin/armature: {glb_path.name}")
+        if len(document.get("animations", [])) < 2:
+            raise RuntimeError(f"Rigged GLB tidak membawa dua smoke actions: {glb_path.name}")
+
     return checksums
 
 
