@@ -163,7 +163,7 @@ def add_smoke_actions(arm, name):
     action["clip_type"] = "TECHNICAL_SMOKE_TEST_NOT_FINAL_PERFORMANCE"
     action["review_status"] = "PENDING"
     breathing_track = arm.animation_data.nla_tracks.new()
-    breathing_track.name = "TECHNICAL | idle breathing"
+    breathing_track.name = action.name
     breathing_track.strips.new(action.name, 1, action)
     arm.animation_data.action = None
 
@@ -178,7 +178,7 @@ def add_smoke_actions(arm, name):
     turn["clip_type"] = "TECHNICAL_SMOKE_TEST_NOT_FINAL_PERFORMANCE"
     turn["review_status"] = "PENDING"
     turn_track = arm.animation_data.nla_tracks.new()
-    turn_track.name = "TECHNICAL | head turn"
+    turn_track.name = turn.name
     turn_track.strips.new(turn.name, 1, turn)
     arm.animation_data.action = None
     return [action.name, turn.name]
