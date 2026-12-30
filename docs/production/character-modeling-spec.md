@@ -138,6 +138,7 @@ Each character review package must include:
 3. Back orthographic full-body (only approved details; unresolved areas remain flagged).
 4. Front three-quarter portrait.
 5. Face close-up.
+6. Signature-accessory close-up.
 6. Accessory close-ups for signature items.
 7. Neutral studio render and cinematic low-key render.
 8. Reference/model comparison sheet with matching framing and scale.
@@ -170,3 +171,12 @@ The next detailed modeling work is to use the actual canonical PNGs to create me
 The implementation batch now includes `scripts/characters/build_character_rigs.py`. It creates a shared neutral humanoid armature template for each cast member, binds the current blocking mesh objects using smooth inverse-distance weights to nearby bone segments, authors technical idle-breathing and head-turn smoke actions, and exports a rigged blocking GLB per character. The Colab runner validates all four rigged GLB signatures and stores the rigging report in the run archive.
 
 This is deliberately a **technical blocking rig**, not a production rig. Because the current model is made of separate primitive mesh objects, distance-based weights are only a first pass; shoulder, elbow, wrist, hip, knee, neck, and garment deformation must be reviewed and corrected after Blender execution. Facial controls, finger controls, IK/FK, corrective shapes, final animation, and approval remain open gates.
+
+
+## 12. Expanded geometry and interchange review batch
+
+The blocking generator now adds separate tailored garment shells over the neutral anatomy: shirt torso and sleeves for Clara; hoodie torso, sleeves, and hood collar shells for Xandria and Kira; loose trouser-leg shells for the trouser-wearing characters; and a flared long-dress shell for Nana. Hands include simple separated finger and thumb blockouts. Clara's backpack straps receive edge guides, Nana's prayer beads have a connecting strand, and Kira's glasses include side temples as well as rims and bridge.
+
+These are structured geometry passes, not final cloth simulation or production topology. Kira's exact hairstyle is intentionally left as a neutral cap placeholder until the canonical sheet is inspected; Xandria's messy hair silhouette remains distinct. Unconfirmed footwear and accessory palette values are explicitly marked provisional rather than canon.
+
+The review set now includes six images per character: front, side, back, three-quarter, face, and signature accessory. review-metadata.json records Blender/model version, render engine, resolution, color-management transform, review state, and image paths. Rig smoke actions are stored in NLA tracks and the runner inspects the rigged GLB JSON chunk for skins and both animation clips before accepting the output.
