@@ -179,7 +179,7 @@ The blocking generator now adds separate tailored garment shells over the neutra
 
 These are structured geometry passes, not final cloth simulation or production topology. Kira's exact hairstyle is intentionally left as a neutral cap placeholder until the canonical sheet is inspected; Xandria's messy hair silhouette remains distinct. Unconfirmed footwear and accessory palette values are explicitly marked provisional rather than canon.
 
-The review set now includes six images per character: front, side, back, three-quarter, face, and signature accessory. review-metadata.json records Blender/model version, render engine, resolution, color-management transform, review state, and image paths. Rig smoke actions are stored in NLA tracks and the runner inspects the rigged GLB JSON chunk for skins and both animation clips before accepting the output.
+The review set now includes six images per character: front, side, back, three-quarter, face, and signature accessory. review-metadata.json records Blender/model version, render engine, resolution, color-management transform, review state, and image paths. Rig smoke actions are stored in NLA tracks and the runner inspects the rigged GLB JSON chunk for skins and all three animation clips before accepting the output.
 
 
 ## 13. UV and expanded blocking skeleton
@@ -195,3 +195,8 @@ The Colab runner now creates one comparison board per character by placing the c
 ## 15. Accessory binding and weight integrity
 
 Before rig weighting, curve-based details (straps, drawstrings, bead strand, mouth/seam guides, and glasses components) are converted to meshes so they can receive armature modifiers and vertex groups. Every mesh vertex is assigned to its three nearest bone segments using normalized inverse-distance weights; the rig report records minimum and maximum per-vertex weight sums, and the Colab validator requires both to be approximately 1.0. The runner also checks that curve accessories were converted and that the two named smoke clips are present in each rigged GLB. These are structural checks only; they do not replace deformation inspection.
+
+
+## 16. Limb-joint smoke animation
+
+Each blocking rig now contains a third technical NLA clip that samples a left shoulder raise, left elbow bend, right hip movement, and right knee bend. It is intended to expose gross weighting/intersection problems at the first Blender review. It is not a walk cycle, final performance, or approved range-of-motion test.
