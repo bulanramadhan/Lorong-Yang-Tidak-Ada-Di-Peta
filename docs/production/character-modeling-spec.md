@@ -190,3 +190,8 @@ Every mesh object in each character collection now receives a deterministic Smar
 ## 14. Canonical reference comparison artifacts
 
 The Colab runner now creates one comparison board per character by placing the complete canonical sheet beside the uncropped generated front render. It does not assume or crop individual views from the reference sheet. The comparison filename and pending human-review state are written into review-metadata.json and are included in the run checksum/Drive backup. These boards are intended for a human to inspect likeness and silhouette; they do not automatically approve a character.
+
+
+## 15. Accessory binding and weight integrity
+
+Before rig weighting, curve-based details (straps, drawstrings, bead strand, mouth/seam guides, and glasses components) are converted to meshes so they can receive armature modifiers and vertex groups. Every mesh vertex is assigned to its three nearest bone segments using normalized inverse-distance weights; the rig report records minimum and maximum per-vertex weight sums, and the Colab validator requires both to be approximately 1.0. The runner also checks that curve accessories were converted and that the two named smoke clips are present in each rigged GLB. These are structural checks only; they do not replace deformation inspection.
