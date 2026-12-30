@@ -133,6 +133,8 @@ def main() -> int:
         fail("Colab runner does not invoke the blocking rig builder.")
     if "create_reference_comparisons" not in runner or "FULL_CANONICAL_SHEET_AND_UNCROPPED_FRONT_RENDER_SIDE_BY_SIDE" not in runner:
         fail("Colab runner does not create canonical-sheet comparison boards.")
+    if "class TeeStream" not in runner or 'archive.write(log_path, "pipeline.log")' not in runner:
+        fail("Colab runner does not persist full run logs to Drive and the ZIP backup.")
     for filename in REQUIRED_OUTPUTS:
         if filename not in runner:
             fail(f"Colab validation list is missing expected output: {filename}")
