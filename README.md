@@ -71,3 +71,5 @@ The runner also generates a full-sheet-versus-front-render comparison board for 
 Curve-based accessories are converted to mesh geometry before skinning, and the rig report/runner validate normalized per-vertex weights plus the named idle/head-turn clips in each rigged GLB.
 
 Colab standard output and errors are mirrored to pipeline.log in each Drive run folder; successful ZIP backups include the completed log for later diagnosis.
+
+Full Blender output is preserved separately as reference-workspace.log, character-generator.log, and character-rigging.log; console display is shortened, but the complete stage logs are checksummed and backed up.
