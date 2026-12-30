@@ -338,22 +338,23 @@ def main():
             target = Vector((center_x, 0.0, 1.03))
             entry["render_files"] = {}
             for view_name, (ox, oy, oz, ortho_scale) in review_views.items():
+                view_target = Vector((center_x, 0.0, 1.78 if view_name == "face" else 1.03))
                 camera.location = (center_x + ox, oy, oz)
-                camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
+                camera.rotation_euler = (view_target - camera.location).to_track_quat("-Z", "Y").to_euler()
                 camera.data.ortho_scale = ortho_scale
-                view_direction = (camera.location - target).normalized()
+                view_direction = (camera.location - view_target).normalized()
                 world_up = Vector((0.0, 0.0, 1.0))
                 right = view_direction.cross(world_up).normalized()
                 light_targets = (
-                    (target - right * 1.6 + view_direction * 2.0 + world_up * 2.0, 900, 3.0),
-                    (target + right * 1.8 + view_direction * 1.4 + world_up * 1.0, 450, 3.5),
-                    (target - view_direction * 1.8 + world_up * 2.0, 750, 2.5),
+                    (view_target - right * 1.6 + view_direction * 2.0 + world_up * 2.0, 900, 3.0),
+                    (view_target + right * 1.8 + view_direction * 1.4 + world_up * 1.0, 450, 3.5),
+                    (view_target - view_direction * 1.8 + world_up * 2.0, 750, 2.5),
                 )
                 for light, (position, energy, size) in zip(studio_lights, light_targets):
                     light.location = position
                     light.data.energy = energy
                     light.data.size = size
-                    light.rotation_euler = (target - light.location).to_track_quat("-Z", "Y").to_euler()
+                    light.rotation_euler = (view_target - light.location).to_track_quat("-Z", "Y").to_euler()
                 stem = entry["character_id"].lower()
                 filename = f"{stem}-{view_name}.png"
                 scene.render.filepath = str(out / filename)
