@@ -91,7 +91,7 @@ def main() -> int:
     shell = SHELL_FILE.read_text(encoding="utf-8")
     if "run_character_prototypes_colab.py" not in shell:
         fail("Termux launcher does not invoke the Colab Python runner.")
-    if ".ipynb" in shell or any(".ipynb" in path.read_text(encoding="utf-8") for path in PY_FILES[:3]):
+    if ".ipynb" in shell or any(".ipynb" in path.read_text(encoding="utf-8") for path in PY_FILES[:-1]):
         fail("Notebook workflow detected; this pipeline must remain .sh + .py.")
     checks.append("Termux .sh -> Colab .py workflow")
 
