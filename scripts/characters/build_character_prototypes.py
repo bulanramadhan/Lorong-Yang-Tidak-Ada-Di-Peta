@@ -136,6 +136,8 @@ def make_character(spec, root, x_offset):
     kind, name = spec["kind"], spec["name"]
     coll = bpy.data.collections.new(f'{spec["id"]} | {name}')
     root.children.link(coll)
+    coll["proportions_status"] = "TEMPORARY_BLOCKOUT_SCALE_NOT_REFERENCE_MEASURED"
+    coll["canonical_reference_required"] = True
     def at(p): return (p[0]+x_offset, p[1], p[2])
     skin = material(f"{name} | skin", spec["skin"], 0.62)
     skin["palette_status"] = "TEMPORARY_NEUTRAL_BLOCKING_MATERIAL_NOT_REFERENCE_SAMPLED"
@@ -299,6 +301,7 @@ def main():
         manifest["characters"].append({
             "character_id":spec["id"],"name":spec["name"],
             "status":"BLOCKING_PENDING_REFERENCE_LIKENESS_REVIEW",
+            "proportions_status":"TEMPORARY_BLOCKOUT_SCALE_NOT_REFERENCE_MEASURED",
             "collection":coll.name,
             "model_file":f'{spec["id"].lower()}-prototype.glb',
             "render_file":f'{spec["id"].lower()}-front.png'
