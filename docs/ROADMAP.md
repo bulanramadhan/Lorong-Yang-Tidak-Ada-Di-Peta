@@ -34,6 +34,7 @@ Status: NOT STARTED, IN PROGRESS, BLOCKED, DONE.
 - [x] Pin the Colab Blender runtime to 4.0.2 and cache its official archive in Drive.
 - [x] Add per-character review renders, output signature checks, SHA-256 reports, unique run folders, and ZIP backups.
 - [x] Add a Blender-independent static audit for Python syntax, manifests, LFS metadata, and the runner output contract (execution pending).
+- [x] Add detailed reference-driven modeling briefs for Clara, Xandria, Nana, and Kira, including per-character construction notes, unresolved-detail rules, required review views, and REF-to-APPROVED production gates.
 - [ ] Retrieve and visually inspect all four canonical character sheets.
 - [ ] Approve full visual turnarounds and resolve unseen/ambiguous design details.
 - [ ] Build and approve one production-quality 3D character benchmark.
