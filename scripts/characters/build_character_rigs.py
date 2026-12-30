@@ -102,6 +102,14 @@ def build_rig(character_id, name, cx, collection):
     arm["rig_status"] = "BLOCKING_RIG_DISTANCE_WEIGHTS_REQUIRES_DEFORMATION_REVIEW"
     arm["weighting_method"] = "SMOOTH_INVERSE_DISTANCE_TO_BONE_SEGMENTS"
 
+    converted_curve_objects = 0
+    for curve_obj in [obj for obj in collection.objects if obj.type == "CURVE"]:
+        bpy.ops.object.select_all(action="DESELECT")
+        curve_obj.select_set(True)
+        bpy.context.view_layer.objects.active = curve_obj
+        bpy.ops.object.convert(target="MESH")
+        converted_curve_objects += 1
+
     bone_segments = []
     for bone_name, _, _, _ in specs:
         bone = arm_data.bones[bone_name]
@@ -139,7 +147,7 @@ def build_rig(character_id, name, cx, collection):
         weighted_objects += 1
     minimum_weight_sum = min(vertex_weight_sums) if vertex_weight_sums else 0.0
     maximum_weight_sum = max(vertex_weight_sums) if vertex_weight_sums else 0.0
-    return arm, weighted_objects, minimum_weight_sum, maximum_weight_sum
+    return arm, weighted_objects, converted_curve_objects, minimum_weight_sum, maximum_weight_sum
 
 
 def add_smoke_actions(arm, name):
@@ -190,7 +198,7 @@ def main():
         collection = bpy.data.collections.get(f"{character_id} | {name}")
         if collection is None:
             raise RuntimeError(f"Collection karakter hilang: {character_id}")
-        rig, weighted, min_weight_sum, max_weight_sum = build_rig(character_id, name, cx, collection)
+        rig, weighted, converted_curves, min_weight_sum, max_weight_sum = build_rig(character_id, name, cx, collection)
         actions = add_smoke_actions(rig, name)
         bpy.ops.object.select_all(action="DESELECT")
         for obj in collection.objects:
@@ -206,6 +214,7 @@ def main():
             "character_id": character_id, "rig": rig.name,
             "rigged_glb": glb_name,
             "weighted_mesh_objects": weighted,
+            "converted_curve_objects": converted_curves,
             "vertex_weight_sum_min": min_weight_sum,
             "vertex_weight_sum_max": max_weight_sum,
             "weight_normalization_status": "ALL_MESH_VERTICES_NORMALIZED_TO_ONE",
