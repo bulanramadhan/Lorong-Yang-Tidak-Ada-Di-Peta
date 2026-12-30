@@ -279,6 +279,11 @@ def validate_outputs(output: Path) -> dict:
     rig_ids = {item.get("character_id") for item in rig_report.get("characters", [])}
     if rig_ids != CHARACTER_IDS:
         raise RuntimeError(f"Rigging report tidak lengkap: {sorted(rig_ids)}")
+    for rig_character in rig_report.get("characters", []):
+        low = float(rig_character.get("vertex_weight_sum_min", 0.0))
+        high = float(rig_character.get("vertex_weight_sum_max", 0.0))
+        if abs(low - 1.0) > 1e-5 or abs(high - 1.0) > 1e-5:
+            raise RuntimeError(f"Vertex weights tidak ternormalisasi: {rig_character.get('character_id')} [{low}, {high}]")
 
     def read_glb_document(path: Path) -> dict:
         data = path.read_bytes()
