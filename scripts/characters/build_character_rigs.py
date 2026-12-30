@@ -181,7 +181,32 @@ def add_smoke_actions(arm, name):
     turn_track.name = turn.name
     turn_track.strips.new(turn.name, 1, turn)
     arm.animation_data.action = None
-    return [action.name, turn.name]
+
+    limbs = bpy.data.actions.new(f"{name} | limb-joint-smoke")
+    arm.animation_data.action = limbs
+    limb_tests = (
+        ("upper_arm.L", 2, math.radians(-22)),
+        ("forearm.L", 0, math.radians(-28)),
+        ("thigh.R", 0, math.radians(12)),
+        ("shin.R", 0, math.radians(-18)),
+    )
+    for bone_name, axis, amplitude in limb_tests:
+        pose_bone = arm.pose.bones.get(bone_name)
+        if pose_bone is None:
+            continue
+        pose_bone.rotation_mode = "XYZ"
+        for frame, factor in ((1, 0.0), (12, 1.0), (24, 0.0)):
+            pose_bone.rotation_euler[axis] = amplitude * factor
+            pose_bone.keyframe_insert(
+                data_path="rotation_euler", frame=frame, group=bone_name
+            )
+    limbs["clip_type"] = "TECHNICAL_JOINT_RANGE_SMOKE_NOT_FINAL_PERFORMANCE"
+    limbs["review_status"] = "PENDING_DEFORMATION_REVIEW"
+    limb_track = arm.animation_data.nla_tracks.new()
+    limb_track.name = limbs.name
+    limb_track.strips.new(limbs.name, 1, limbs)
+    arm.animation_data.action = None
+    return [action.name, turn.name, limbs.name]
 
 
 def main():
