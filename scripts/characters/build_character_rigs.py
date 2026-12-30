@@ -210,7 +210,7 @@ def main():
     report["limitations"] = [
         "Blocking meshes are disconnected primitives, not production retopology.",
         "Distance weights are an initial technical binding and require joint deformation review.",
-        "No facial controls, fingers, IK/FK controls, corrective shapes, or final acting animation are claimed.",
+        "Finger/thumb bones are blocking placeholders only; no detailed finger controls, facial controls, IK/FK controls, corrective shapes, or final acting animation are claimed.",
         "Canonical reference likeness and human approval remain mandatory.",
     ]
     (out / "rigging-report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
