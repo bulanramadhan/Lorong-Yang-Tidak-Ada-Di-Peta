@@ -447,7 +447,7 @@ def main() -> None:
     )
     print("[DRIVE_OUTPUT]", output, flush=True)
     print("[DRIVE_BACKUP]", backup, flush=True)
-    print("[STATUS] Prototype/blocking only; likeness, rigging, and visual approval remain pending.", flush=True)
+    print("[STATUS] Prototype/blocking only; likeness, production deformation rigging, and visual approval remain pending.", flush=True)
 
 
 if __name__ == "__main__":
