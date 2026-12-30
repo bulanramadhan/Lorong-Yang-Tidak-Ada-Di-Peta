@@ -35,7 +35,7 @@ Status: NOT STARTED, IN PROGRESS, BLOCKED, DONE.
 - [x] Add per-character review renders, output signature checks, SHA-256 reports, unique run folders, and ZIP backups.
 - [x] Add a Blender-independent static audit for Python syntax, manifests, LFS metadata, and the runner output contract (execution pending).
 - [x] Add detailed reference-driven modeling briefs for Clara, Xandria, Nana, and Kira, including per-character construction notes, unresolved-detail rules, required review views, and REF-to-APPROVED production gates.
-- [x] Add a deterministic blocking humanoid armature stage, distance-weighted mesh binding, technical idle/head-turn smoke actions, and per-character rigged GLB exports (deformation review pending).
+- [x] Add deterministic blocking UV unwraps and a humanoid armature stage, distance-weighted mesh binding, technical idle/head-turn smoke actions, and per-character rigged GLB exports (deformation review pending).
 - [ ] Retrieve and visually inspect all four canonical character sheets.
 - [ ] Approve full visual turnarounds and resolve unseen/ambiguous design details.
 - [ ] Inspect and correct blocking rig weights/joint deformations against the canonical references.
