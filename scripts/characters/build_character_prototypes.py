@@ -304,7 +304,7 @@ def main():
             "proportions_status":"TEMPORARY_BLOCKOUT_SCALE_NOT_REFERENCE_MEASURED",
             "collection":coll.name,
             "model_file":f'{spec["id"].lower()}-prototype.glb',
-            "render_file":f'{spec["id"].lower()}-front.png'
+            "render_file":f'{spec["id"].lower()}-front.png' if a.render else None
         })
     scene=bpy.context.scene
     choose_render_engine(scene)
