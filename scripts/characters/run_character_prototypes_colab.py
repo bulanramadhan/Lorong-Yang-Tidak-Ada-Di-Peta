@@ -233,6 +233,9 @@ def validate_outputs(output: Path, revision: str) -> dict:
         "character-lineup.png": PNG_SIGNATURE,
         "manifest.json": None,
         "review-metadata.json": None,
+        "character-rigging.log": None,
+        "character-generator.log": None,
+        "reference-workspace.log": None,
         "char-clara-prototype.glb": GLB_SIGNATURE,
         "char-xandria-prototype.glb": GLB_SIGNATURE,
         "char-nana-prototype.glb": GLB_SIGNATURE,
@@ -418,6 +421,7 @@ def main() -> None:
         command, cwd=WORKDIR, text=True, stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
     )
+    (output / "reference-workspace.log").write_text(result.stdout, encoding="utf-8")
     print(result.stdout[-30000:], flush=True)
     if result.returncode:
         raise RuntimeError(f"Reference workspace gagal dibuat (exit {result.returncode}).")
@@ -433,6 +437,7 @@ def main() -> None:
         command, cwd=WORKDIR, text=True, stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
     )
+    (output / "character-generator.log").write_text(result.stdout, encoding="utf-8")
     print(result.stdout[-30000:], flush=True)
     if result.returncode:
         raise RuntimeError(f"Blender prototype generator gagal (exit {result.returncode}).")
@@ -449,6 +454,7 @@ def main() -> None:
         rig_command, cwd=WORKDIR, text=True, stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
     )
+    (output / "character-rigging.log").write_text(rig_result.stdout, encoding="utf-8")
     print(rig_result.stdout[-30000:], flush=True)
     if rig_result.returncode:
         raise RuntimeError(f"Blocking rig builder gagal (exit {rig_result.returncode}).")
