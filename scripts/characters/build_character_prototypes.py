@@ -301,7 +301,7 @@ def main():
             "status":"BLOCKING_PENDING_REFERENCE_LIKENESS_REVIEW",
             "collection":coll.name,
             "model_file":f'{spec["id"].lower()}-prototype.glb',
-            "render_file":f'{spec["id"].lower()}-prototype.png'
+            "render_file":f'{spec["id"].lower()}-front.png'
         })
     scene=bpy.context.scene
     choose_render_engine(scene)
