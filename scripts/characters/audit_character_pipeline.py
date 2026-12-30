@@ -122,8 +122,10 @@ def main() -> int:
     for view in ("front", "side", "back", "three-quarter", "face"):
         if f'"{view}":' not in generator:
             fail(f"Generator is missing the {view} review camera.")
-    if 'scene.render.filepath = str(out / entry["render_file"])' not in generator:
+    if "scene.render.filepath = str(out / filename)" not in generator:
         fail("Generator does not render the per-character review images.")
+    if '"render_file":f\'{spec["id"].lower()}-front.png\'' not in generator:
+        fail("Character manifest does not point to the generated front review image.")
     checks.append("Generator-to-runner output contract")
 
     spec_path = ROOT / "docs/production/character-modeling-spec.md"
