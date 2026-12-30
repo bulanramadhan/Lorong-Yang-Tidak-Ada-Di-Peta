@@ -148,6 +148,44 @@ def verify_character_references(repo: Path) -> list[dict]:
     return verified
 
 
+def create_reference_comparisons(repo: Path, output: Path) -> None:
+    """Create honest side-by-side boards using the full canonical sheet and front render."""
+    from PIL import Image, ImageDraw, ImageOps
+
+    labels = {
+        "CHAR-CLARA": "Clara",
+        "CHAR-XANDRIA": "Xandria",
+        "CHAR-NANA": "Nana",
+        "CHAR-KIRA": "Kira",
+    }
+    metadata_path = output / "review-metadata.json"
+    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    by_id = {item["character_id"]: item for item in metadata.get("characters", [])}
+    for character_id, name in labels.items():
+        source = repo / "assets" / f"character-sheet-{name.lower()}.png"
+        render = output / f"{character_id.lower()}-front.png"
+        if not source.is_file() or not render.is_file():
+            raise RuntimeError(f"Reference comparison source/render missing for {character_id}")
+        canvas = Image.new("RGB", (2400, 1240), (24, 27, 34))
+        draw = ImageDraw.Draw(canvas)
+        draw.text((40, 24), f"{name} | CANONICAL REFERENCE SHEET", fill=(240, 240, 240))
+        draw.text((1240, 24), f"{name} | PROCEDURAL BLOCKING FRONT", fill=(240, 240, 240))
+        with Image.open(source) as image:
+            reference_panel = ImageOps.contain(image.convert("RGB"), (1120, 1120))
+        with Image.open(render) as image:
+            render_panel = ImageOps.contain(image.convert("RGB"), (1120, 1120))
+        canvas.paste(reference_panel, (40 + (1120 - reference_panel.width) // 2,
+                                       80 + (1120 - reference_panel.height) // 2))
+        canvas.paste(render_panel, (1240 + (1120 - render_panel.width) // 2,
+                                    80 + (1120 - render_panel.height) // 2))
+        filename = f"{character_id.lower()}-reference-comparison.png"
+        canvas.save(output / filename, format="PNG", optimize=True)
+        by_id[character_id]["comparison_image"] = filename
+        by_id[character_id]["comparison_status"] = "PENDING_HUMAN_VISUAL_REVIEW"
+    metadata["comparison_method"] = "FULL_CANONICAL_SHEET_AND_UNCROPPED_FRONT_RENDER_SIDE_BY_SIDE"
+    metadata_path.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+
+
 def validate_outputs(output: Path) -> dict:
     expected = {
         "canonical-character-references.blend": BLEND_SIGNATURE,
@@ -173,24 +211,28 @@ def validate_outputs(output: Path) -> dict:
         "char-clara-three-quarter.png": PNG_SIGNATURE,
         "char-clara-face.png": PNG_SIGNATURE,
         "char-clara-accessory.png": PNG_SIGNATURE,
+        "char-clara-reference-comparison.png": PNG_SIGNATURE,
         "char-xandria-front.png": PNG_SIGNATURE,
         "char-xandria-side.png": PNG_SIGNATURE,
         "char-xandria-back.png": PNG_SIGNATURE,
         "char-xandria-three-quarter.png": PNG_SIGNATURE,
         "char-xandria-face.png": PNG_SIGNATURE,
         "char-xandria-accessory.png": PNG_SIGNATURE,
+        "char-xandria-reference-comparison.png": PNG_SIGNATURE,
         "char-nana-front.png": PNG_SIGNATURE,
         "char-nana-side.png": PNG_SIGNATURE,
         "char-nana-back.png": PNG_SIGNATURE,
         "char-nana-three-quarter.png": PNG_SIGNATURE,
         "char-nana-face.png": PNG_SIGNATURE,
         "char-nana-accessory.png": PNG_SIGNATURE,
+        "char-nana-reference-comparison.png": PNG_SIGNATURE,
         "char-kira-front.png": PNG_SIGNATURE,
         "char-kira-side.png": PNG_SIGNATURE,
         "char-kira-back.png": PNG_SIGNATURE,
         "char-kira-three-quarter.png": PNG_SIGNATURE,
         "char-kira-face.png": PNG_SIGNATURE,
         "char-kira-accessory.png": PNG_SIGNATURE,
+        "char-kira-reference-comparison.png": PNG_SIGNATURE,
     }
     missing = [name for name in expected if not (output / name).is_file()]
     if missing:
@@ -338,6 +380,8 @@ def main() -> None:
     print(result.stdout[-30000:], flush=True)
     if result.returncode:
         raise RuntimeError(f"Blender prototype generator gagal (exit {result.returncode}).")
+
+    create_reference_comparisons(WORKDIR, output)
 
     rig_builder = WORKDIR / "scripts/characters/build_character_rigs.py"
     rig_command = [
