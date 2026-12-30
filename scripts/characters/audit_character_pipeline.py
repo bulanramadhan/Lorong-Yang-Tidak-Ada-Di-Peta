@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Static, Blender-independent audit for the character production pipeline."""
+from __future__ import annotations
+
+import ast
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+PY_FILES = (
+    ROOT / "scripts/characters/prepare_reference_workspace.py",
+    ROOT / "scripts/characters/build_character_prototypes.py",
+    ROOT / "scripts/characters/run_character_prototypes_colab.py",
+)
+SHELL_FILE = ROOT / "scripts/characters/blender_character_prototypes.sh"
+ASSET_MANIFEST = ROOT / "assets/manifest.json"
+MODEL_MANIFEST = ROOT / "production/characters/manifest.json"
+EXPECTED = {
+    "CHAR-CLARA": "Clara",
+    "CHAR-XANDRIA": "Xandria",
+    "CHAR-NANA": "Nana",
+    "CHAR-KIRA": "Kira",
+}
+REQUIRED_OUTPUTS = {
+    "canonical-character-references.blend",
+    "canonical-character-references.report.json",
+    "reference-validation.json",
+    "four-character-prototypes.blend",
+    "character-lineup.png",
+    "manifest.json",
+    "char-clara-prototype.glb",
+    "char-xandria-prototype.glb",
+    "char-nana-prototype.glb",
+    "char-kira-prototype.glb",
+    "char-clara-prototype.png",
+    "char-xandria-prototype.png",
+    "char-nana-prototype.png",
+    "char-kira-prototype.png",
+}
+
+
+def fail(message: str) -> None:
+    raise SystemExit("[FAIL] " + message)
+
+
+def main() -> int:
+    checks = []
+    parsed = {}
+    for path in PY_FILES:
+        if not path.is_file():
+            fail(f"Python entry point missing: {path.relative_to(ROOT)}")
+        source = path.read_text(encoding="utf-8")
+        try:
+            parsed[path.name] = ast.parse(source, filename=str(path))
+        except SyntaxError as exc:
+            fail(f"Python syntax error in {path.name}:{exc.lineno}: {exc.msg}")
+        checks.append(f"Python syntax: {path.name}")
+
+    if not SHELL_FILE.is_file():
+        fail("Termux launcher missing.")
+    shell = SHELL_FILE.read_text(encoding="utf-8")
+    if "run_character_prototypes_colab.py" not in shell:
+        fail("Termux launcher does not invoke the Colab Python runner.")
+    if ".ipynb" in shell or ".ipynb" in " ".join(p.name for p in ROOT.rglob("*") if p.is_file()):
+        fail("Notebook workflow detected; this pipeline must remain .sh + .py.")
+    checks.append("Termux .sh -> Colab .py workflow")
+
+    asset_data = json.loads(ASSET_MANIFEST.read_text(encoding="utf-8"))
+    sheets = {
+        item.get("character_id"): item
+        for item in asset_data.get("assets", [])
+        if item.get("category") == "character_sheet"
+    }
+    if set(sheets) & set(EXPECTED) != set(EXPECTED):
+        fail("Asset manifest does not contain all four canonical character sheets.")
+    for character_id in EXPECTED:
+        item = sheets[character_id]
+        if not item.get("path", "").startswith("assets/character-sheet-"):
+            fail(f"Unexpected canonical reference path for {character_id}.")
+        lfs = item.get("lfs", {})
+        if not lfs.get("oid", "").startswith("sha256:") or not lfs.get("size_bytes"):
+            fail(f"Missing LFS SHA-256/size metadata for {character_id}.")
+    checks.append("Four canonical LFS reference records")
+
+    model_data = json.loads(MODEL_MANIFEST.read_text(encoding="utf-8"))
+    model_ids = {item.get("character_id") for item in model_data.get("characters", [])}
+    if model_ids != set(EXPECTED):
+        fail("Production character manifest IDs do not match the canonical cast.")
+    checks.append("Production character manifest")
+
+    runner = (ROOT / "scripts/characters/run_character_prototypes_colab.py").read_text(encoding="utf-8")
+    version = re.search(r'^BLENDER_VERSION\s*=\s*"([^"]+)"', runner, re.M)
+    if not version or version.group(1) != "4.0.2":
+        fail("Colab runner must pin Blender 4.0.2.")
+    for filename in REQUIRED_OUTPUTS:
+        if filename not in runner:
+            fail(f"Colab validation list is missing expected output: {filename}")
+    checks.append("Pinned Blender runtime and output contract")
+
+    generator = (ROOT / "scripts/characters/build_character_prototypes.py").read_text(encoding="utf-8")
+    for character_id in EXPECTED:
+        token = character_id.lower() + "-prototype"
+        if token not in generator:
+            fail(f"Generator does not declare expected output stem: {token}")
+    if 'scene.render.filepath = str(out / entry["render_file"])' not in generator:
+        fail("Generator does not render the per-character review images.")
+    checks.append("Generator-to-runner output contract")
+
+    print("[OK] Character pipeline static audit passed.")
+    for item in checks:
+        print("[OK]", item)
+    print(f"[SUMMARY] {len(checks)} checks passed; Blender runtime/render not executed.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
