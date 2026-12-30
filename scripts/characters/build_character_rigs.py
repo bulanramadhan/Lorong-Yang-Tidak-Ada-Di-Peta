@@ -109,6 +109,7 @@ def build_rig(character_id, name, cx, collection):
                               arm.matrix_world @ bone.tail_local))
 
     weighted_objects = 0
+    vertex_weight_sums = []
     for obj in list(collection.objects):
         if obj == arm or obj.type != "MESH" or not obj.data.vertices:
             continue
@@ -124,17 +125,21 @@ def build_rig(character_id, name, cx, collection):
             raw = [(bone_name, 1.0 / max(distance, 0.035) ** 3)
                    for distance, bone_name in distances]
             total = sum(weight for _, weight in raw)
+            assigned_sum = 0.0
             for bone_name, weight in raw:
                 normalized = weight / total
-                if normalized >= 0.015:
-                    groups[bone_name].add([vertex.index], normalized, "REPLACE")
+                groups[bone_name].add([vertex.index], normalized, "REPLACE")
+                assigned_sum += normalized
+            vertex_weight_sums.append(assigned_sum)
         modifier = obj.modifiers.new(f"{name} | armature deformation", "ARMATURE")
         modifier.object = arm
         modifier.use_deform_preserve_volume = True
         obj.parent = arm
         obj["rig_binding"] = "AUTOMATIC_DISTANCE_WEIGHTED_BLOCKING"
         weighted_objects += 1
-    return arm, weighted_objects
+    minimum_weight_sum = min(vertex_weight_sums) if vertex_weight_sums else 0.0
+    maximum_weight_sum = max(vertex_weight_sums) if vertex_weight_sums else 0.0
+    return arm, weighted_objects, minimum_weight_sum, maximum_weight_sum
 
 
 def add_smoke_actions(arm, name):
@@ -185,7 +190,7 @@ def main():
         collection = bpy.data.collections.get(f"{character_id} | {name}")
         if collection is None:
             raise RuntimeError(f"Collection karakter hilang: {character_id}")
-        rig, weighted = build_rig(character_id, name, cx, collection)
+        rig, weighted, min_weight_sum, max_weight_sum = build_rig(character_id, name, cx, collection)
         actions = add_smoke_actions(rig, name)
         bpy.ops.object.select_all(action="DESELECT")
         for obj in collection.objects:
@@ -200,7 +205,11 @@ def main():
         report["characters"].append({
             "character_id": character_id, "rig": rig.name,
             "rigged_glb": glb_name,
-            "weighted_mesh_objects": weighted, "smoke_actions": actions,
+            "weighted_mesh_objects": weighted,
+            "vertex_weight_sum_min": min_weight_sum,
+            "vertex_weight_sum_max": max_weight_sum,
+            "weight_normalization_status": "ALL_MESH_VERTICES_NORMALIZED_TO_ONE",
+            "smoke_actions": actions,
             "status": "BLOCKING_RIG_CREATED_PENDING_VISUAL_DEFORMATION_REVIEW",
             "weighting": "smooth inverse-distance weights to nearest three bone segments",
         })
