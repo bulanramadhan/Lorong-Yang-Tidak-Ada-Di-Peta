@@ -27,7 +27,11 @@
 
 These are story-level facts, not a substitute for visual inspection of the character sheets. The character sheets remain the authority for appearance.
 
-## 3. Modeling requirements
+## 3. Detailed character modeling specification
+
+The character-by-character modeling brief, confirmed visual anchors, construction breakdowns, required review views, and REF-to-APPROVED acceptance gates are maintained in [`character-modeling-spec.md`](character-modeling-spec.md). It explicitly separates canonical details from unresolved design decisions and blocking placeholders.
+
+## 4. Modeling requirements
 
 - Preserve each character's recognizable silhouette, face shape, proportions, hairstyle/head covering, clothing layers, footwear, and accessories from the approved sheet.
 - Build clean, animation-ready topology with deformation-aware edge flow around shoulders, elbows, wrists, hips, knees, ankles, neck, jaw, and eyelids.
@@ -38,7 +42,7 @@ These are story-level facts, not a substitute for visual inspection of the chara
 - Do not invent tattoos, jewelry, logos, scars, exact garment construction, or hidden/back-side details not supported by the reference or explicit approval.
 - Do not add horror wounds, supernatural transformations, or alternate costumes to the base model. Those belong to separately approved shot/variant assets.
 
-## 4. Rig and animation requirements
+## 5. Rig and animation requirements
 
 **Body rig:** root, pelvis, spine, chest, neck, head, clavicles, arms, hands, fingers, legs, feet, and IK/FK controls as appropriate.
 
@@ -46,7 +50,7 @@ These are story-level facts, not a substitute for visual inspection of the chara
 
 **Minimum motion tests:** neutral idle, breathing, blink, head turn, look-at, walk cycle, run cycle, hand gesture, and a short fear reaction. Character-specific micro-behaviors must be testable without replacing general acting.
 
-## 5. Benchmark acceptance gate
+## 6. Benchmark acceptance gate
 
 A character is not production-approved until all of these are evidenced:
 
@@ -62,7 +66,7 @@ A character is not production-approved until all of these are evidenced:
 
 A workspace file, base mesh, or successful export alone does not satisfy this gate.
 
-## 6. Asset IDs and deliverables
+## 7. Asset IDs and deliverables
 
 | Character | Character ID | Canonical reference | Planned model asset ID |
 |---|---|---|---|
@@ -73,18 +77,18 @@ A workspace file, base mesh, or successful export alone does not satisfy this ga
 
 Planned deliverables per approved character: editable Blender source, interchange export (glTF/GLB where compatible), texture/material package, rig, expression/action test set, turntable renders, validation report, and checksums. Large binaries belong in configured artifact storage or an explicitly approved LFS path, not ordinary Git history.
 
-## 7. Current blockers and honest status
+## 8. Current blockers and honest status
 
 The repository confirms four canonical PNG paths and their LFS pointer OIDs/sizes. The current GitHub file connector returns pointer text rather than the binary images. Therefore the sheets have not been visually inspected in this work session. Do not generate final likeness models from filenames or story descriptions alone.
 
 The implementation batch now pins Blender 4.0.2 (instead of relying on the variable Ubuntu apt Blender version), caches the official archive in Drive, preserves each run in a unique output folder, verifies LFS objects, validates .blend/GLB/PNG signatures, records checksums, and creates a ZIP backup. The generator also emits an individual review render for each character. A Blender-independent static audit is available at `scripts/characters/audit_character_pipeline.py`. These are code-level capabilities only; Colab execution and visual review remain pending.
 
-## 8. Relationship to location production
+## 9. Relationship to location production
 
 Detailed environment production is intentionally sequenced after the character benchmark. The existing location branch/work is not discarded; it remains separate and must be reconciled against current `develop` before integration. Character and location pipelines should share the same visual style, scale convention, lighting/render profile, asset registry, and approval policy.
 
 
-## 9. First procedural prototype pass
+## 10. First procedural prototype pass
 
 A first-pass Blender generator is available at `scripts/characters/build_character_prototypes.py`. It creates separate character collections and GLB exports for all four cast members, with a shared editable Blender scene. It includes initial silhouettes, neutral facial features, costume blocks, and the documented signature accessories (Clara's loose tie/backpack, Xandria's hoodie, Nana's hijab/long dress/crossbody bag/beads, and Kira's glasses/red hoodie motif/backpack).
 
