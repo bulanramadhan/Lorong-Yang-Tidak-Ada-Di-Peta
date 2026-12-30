@@ -4,7 +4,7 @@
 The runner pins Blender 4.0.2, caches its official archive on Drive, verifies all
 canonical LFS references, generates a fresh run directory, validates every
 artifact, and creates a portable ZIP backup. It does not claim final likeness,
-rigging, or visual approval.
+production rigging, or visual approval.
 """
 from __future__ import annotations
 
