@@ -162,6 +162,7 @@ def validate_outputs(output: Path) -> dict:
         "char-kira-rigged-blocking.glb": GLB_SIGNATURE,
         "character-lineup.png": PNG_SIGNATURE,
         "manifest.json": None,
+        "review-metadata.json": None,
         "char-clara-prototype.glb": GLB_SIGNATURE,
         "char-xandria-prototype.glb": GLB_SIGNATURE,
         "char-nana-prototype.glb": GLB_SIGNATURE,
@@ -219,6 +220,16 @@ def validate_outputs(output: Path) -> dict:
         required_views = {"front", "side", "back", "three-quarter", "face", "accessory"}
         if views != required_views:
             raise RuntimeError(f"Review views tidak lengkap untuk {character.get('character_id')}: {sorted(views)}")
+
+    review_metadata = json.loads((output / "review-metadata.json").read_text(encoding="utf-8"))
+    if review_metadata.get("blender_version", "").find(BLENDER_VERSION) < 0:
+        raise RuntimeError("Review metadata tidak mencatat versi Blender yang dipin.")
+    review_ids = {item.get("character_id") for item in review_metadata.get("characters", [])}
+    if review_ids != CHARACTER_IDS:
+        raise RuntimeError(f"Review metadata tidak lengkap: {sorted(review_ids)}")
+    for character in review_metadata.get("characters", []):
+        if set(character.get("images", {})) != {"front", "side", "back", "three-quarter", "face", "accessory"}:
+            raise RuntimeError(f"Metadata gambar review tidak lengkap: {character.get('character_id')}")
 
     rig_report = json.loads((output / "rigging-report.json").read_text(encoding="utf-8"))
     rig_ids = {item.get("character_id") for item in rig_report.get("characters", [])}
