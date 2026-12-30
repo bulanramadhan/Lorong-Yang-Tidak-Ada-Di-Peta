@@ -13,6 +13,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import tarfile
 import urllib.request
 import zipfile
@@ -230,6 +231,9 @@ def main() -> None:
         ["git", "-C", str(WORKDIR), "rev-parse", "HEAD"], text=True
     ).strip()
     print("[SOURCE_REVISION]", revision, flush=True)
+
+    audit_script = WORKDIR / "scripts/characters/audit_character_pipeline.py"
+    run([sys.executable, str(audit_script)], cwd=WORKDIR)
 
     verified = verify_character_references(WORKDIR)
     (output / "reference-validation.json").write_text(
