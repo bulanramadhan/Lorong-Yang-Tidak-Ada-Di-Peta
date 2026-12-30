@@ -205,3 +205,8 @@ Each blocking rig now contains a third technical NLA clip that samples a left sh
 ## 17. Persistent execution log
 
 The Colab runner mirrors standard output and standard error to the live session and a per-run pipeline.log in the Drive output folder. On successful completion, the final log is appended to the ZIP backup as pipeline.log. Failed runs retain the partial log in their unique Drive run folder for diagnosis.
+
+
+## 18. Full Blender stage logs
+
+In addition to pipeline.log, the runner saves the complete stdout/stderr capture for the reference workspace, character generator, and rigging stages as reference-workspace.log, character-generator.log, and character-rigging.log. Console output remains tail-limited for readability, while the full files are checksummed and included in the Drive ZIP backup.
