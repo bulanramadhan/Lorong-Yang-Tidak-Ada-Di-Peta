@@ -90,7 +90,7 @@ Detailed environment production is intentionally sequenced after the character b
 
 ## 10. First procedural prototype pass
 
-A first-pass Blender generator is available at `scripts/characters/build_character_prototypes.py`. It creates separate character collections and GLB exports for all four cast members, with a shared editable Blender scene. It includes initial silhouettes, neutral facial features, costume blocks, and the documented signature accessories (Clara's loose tie/backpack, Xandria's hoodie, Nana's hijab/long dress/crossbody bag/beads, and Kira's glasses/red hoodie motif/backpack).
+A first-pass Blender generator is available at `scripts/characters/build_character_prototypes.py`; a follow-on blocking rig builder is available at `scripts/characters/build_character_rigs.py`. It creates separate character collections and GLB exports for all four cast members, with a shared editable Blender scene. It includes initial silhouettes, neutral facial features, costume blocks, and the documented signature accessories (Clara's loose tie/backpack, Xandria's hoodie, Nana's hijab/long dress/crossbody bag/beads, and Kira's glasses/red hoodie motif/backpack).
 
 Run after installing Blender and retrieving any required canonical reference binaries:
 
@@ -99,7 +99,7 @@ blender --background --python scripts/characters/build_character_prototypes.py -
   --output-dir production/characters/generated --render
 ```
 
-The generated geometry is explicitly a **prototype/blocking pass**. It does not yet include likeness-matched facial sculpting, clean production topology, skinning, facial blendshapes, animation controls, or visual approval. The script has been committed but has not been executed in Blender in this session; output files are therefore not claimed to exist yet. Compare every result with the original character sheets before promoting any model.
+The generated geometry and rig are explicitly a **prototype/blocking pass**. The rig stage creates a compact humanoid skeleton, smooth distance-based weights, two technical smoke actions (idle breathing and head turn), and one rigged GLB per character. These weights are only an initial technical binding for disconnected blocking meshes; they require joint-deformation review and are not production skinning. The work does not yet include likeness-matched facial sculpting, clean production topology, facial blendshapes, fingers, IK/FK controls, corrective shapes, final acting animation, or visual approval. The script has been committed but has not been executed in Blender in this session; output files are therefore not claimed to exist yet. Compare every result with the original character sheets before promoting any model.
 
 
 ### Colab execution convention
