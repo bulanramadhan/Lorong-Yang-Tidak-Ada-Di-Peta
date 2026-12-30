@@ -24,25 +24,25 @@ from mathutils import Vector
 SEED = 42017
 CHARACTERS = [
     {
-        "id": "CHAR-CLARA", "name": "Clara", "height": 1.68,
+        "id": "CHAR-CLARA", "name": "Clara", "blockout_reference_height_m": 1.70,
         "skin": (0.42, 0.42, 0.42, 1), "hair": (0.018, 0.014, 0.012, 1),
         "top": (0.82, 0.83, 0.79, 1), "bottom": (0.045, 0.052, 0.065, 1),
         "accent": (0.22, 0.12, 0.085, 1), "kind": "clara"
     },
     {
-        "id": "CHAR-XANDRIA", "name": "Xandria", "height": 1.73,
+        "id": "CHAR-XANDRIA", "name": "Xandria", "blockout_reference_height_m": 1.70,
         "skin": (0.42, 0.42, 0.42, 1), "hair": (0.014, 0.012, 0.011, 1),
         "top": (0.025, 0.028, 0.034, 1), "bottom": (0.28, 0.29, 0.31, 1),
         "accent": (0.48, 0.46, 0.42, 1), "kind": "xandria"
     },
     {
-        "id": "CHAR-NANA", "name": "Nana", "height": 1.62,
+        "id": "CHAR-NANA", "name": "Nana", "blockout_reference_height_m": 1.70,
         "skin": (0.42, 0.42, 0.42, 1), "hair": (0.025, 0.021, 0.02, 1),
         "top": (0.055, 0.06, 0.07, 1), "bottom": (0.88, 0.87, 0.82, 1),
         "accent": (0.78, 0.77, 0.73, 1), "kind": "nana"
     },
     {
-        "id": "CHAR-KIRA", "name": "Kira", "height": 1.66,
+        "id": "CHAR-KIRA", "name": "Kira", "blockout_reference_height_m": 1.70,
         "skin": (0.42, 0.42, 0.42, 1), "hair": (0.014, 0.012, 0.011, 1),
         "top": (0.025, 0.028, 0.034, 1), "bottom": (0.035, 0.04, 0.05, 1),
         "accent": (0.62, 0.075, 0.055, 1), "kind": "kira"
@@ -148,7 +148,7 @@ def make_character(spec, root, x_offset):
     white = material(f"{name} | eye highlights", (0.92,0.88,0.8,1), 0.3)
     metal = material(f"{name} | hardware", (0.22,0.23,0.24,1), 0.35, 0.65)
     # Height normalized around a 1.7m stylized human.
-    s = spec["height"] / 1.7
+    s = spec["blockout_reference_height_m"] / 1.7  # neutral scene scale, not canonical stature
     def E(n, p, sc, m, rot=None): return ellipsoid(f"{name} | {n}", at((p[0],p[1],p[2]*s)), (sc[0]*s,sc[1]*s,sc[2]*s),m,coll,rot)
     def C(n, p, sc, m, b=0.03, rot=None): return cube(f"{name} | {n}", at((p[0],p[1],p[2]*s)), (sc[0]*s,sc[1]*s,sc[2]*s),m,coll,b*s,rot)
     def Y(n,p,r,d,m,rot=None): return cylinder(f"{name} | {n}",at((p[0],p[1],p[2]*s)),r*s,d*s,m,coll,rot)
