@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPOSITORY = "https://github.com/bulanramadhan/Lorong-Yang-Tidak-Ada-Di-Peta.git"
-BRANCH = "feature/cinematic-location-environments"
+BRANCH = "feature/character-pipeline-batch-completion"
 WORKDIR = Path("/content/Lorong-Yang-Tidak-Ada-Di-Peta")
 DRIVE_ROOT = Path("/content/drive/MyDrive/Lorong-Yang-Tidak-Ada-Di-Peta")
 OUTPUT_ROOT = DRIVE_ROOT / "character-prototypes"
@@ -153,6 +153,8 @@ def validate_outputs(output: Path) -> dict:
         "canonical-character-references.report.json": None,
         "reference-validation.json": None,
         "four-character-prototypes.blend": BLEND_SIGNATURE,
+        "four-character-rigged-blocking.blend": BLEND_SIGNATURE,
+        "rigging-report.json": None,
         "character-lineup.png": PNG_SIGNATURE,
         "manifest.json": None,
         "char-clara-prototype.glb": GLB_SIGNATURE,
@@ -286,6 +288,20 @@ def main() -> None:
     if result.returncode:
         raise RuntimeError(f"Blender prototype generator gagal (exit {result.returncode}).")
 
+    rig_builder = WORKDIR / "scripts/characters/build_character_rigs.py"
+    rig_command = [
+        str(blender), "--background", "--python", str(rig_builder), "--",
+        "--blend", str(output / "four-character-prototypes.blend"),
+        "--output-dir", str(output),
+    ]
+    rig_result = subprocess.run(
+        rig_command, cwd=WORKDIR, text=True, stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+    )
+    print(rig_result.stdout[-30000:], flush=True)
+    if rig_result.returncode:
+        raise RuntimeError(f"Blocking rig builder gagal (exit {rig_result.returncode}).")
+
     checksums = validate_outputs(output)
     (output / "checksums.json").write_text(
         json.dumps({"source_revision": revision, "blender_version": BLENDER_VERSION,
@@ -298,8 +314,9 @@ def main() -> None:
             "source_revision": revision,
             "blender_version": BLENDER_VERSION,
             "gpu": "NVIDIA Tesla T4",
-            "status": "PROTOTYPE_OUTPUTS_VALIDATED_PENDING_VISUAL_REVIEW",
+            "status": "BLOCKING_MODELS_AND_RIGS_GENERATED_PENDING_VISUAL_REVIEW",
             "character_count": len(CHARACTER_IDS),
+            "rigging_status": "BLOCKING_DISTANCE_WEIGHTS_PENDING_DEFORMATION_REVIEW",
             "approval": "NOT_APPROVED",
         }, indent=2),
         encoding="utf-8",
