@@ -37,6 +37,7 @@ An AI-assisted horror storytelling and video production studio. This repository 
 - [Blender reference workspace tool](scripts/characters/prepare_reference_workspace.py)
 - [Blender 3D character prototype generator](scripts/characters/build_character_prototypes.py)
 - [Blender-independent character pipeline audit](scripts/characters/audit_character_pipeline.py)
+- [Detailed character modeling specification](docs/production/character-modeling-spec.md)
 - [Audio production plan](docs/production/audio-production-plan.md)
 - [Episode audio cue sheet](docs/production/episode-audio-cue-sheet.md)
 - [Gemini audio handoff](docs/production/GEMINI-AUDIO-HANDOFF.md)
