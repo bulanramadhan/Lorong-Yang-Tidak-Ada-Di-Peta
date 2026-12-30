@@ -39,6 +39,25 @@ GLB_SIGNATURE = b"glTF"
 BLEND_SIGNATURE = b"BLENDER"
 
 
+class TeeStream:
+    """Mirror Colab output to the live console and the persistent Drive run log."""
+    def __init__(self, *streams):
+        self.streams = streams
+
+    def write(self, value: str) -> int:
+        for stream in self.streams:
+            stream.write(value)
+            stream.flush()
+        return len(value)
+
+    def flush(self) -> None:
+        for stream in self.streams:
+            stream.flush()
+
+    def isatty(self) -> bool:
+        return any(getattr(stream, "isatty", lambda: False)() for stream in self.streams)
+
+
 def run(command: list[str], *, cwd: Path | None = None, env: dict | None = None) -> None:
     print("\n$ " + " ".join(map(str, command)), flush=True)
     subprocess.run(command, cwd=cwd, check=True, text=True, env=env)
@@ -339,6 +358,11 @@ def main() -> None:
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     output = OUTPUT_ROOT / f"run-{run_id}"
     output.mkdir(parents=True, exist_ok=False)
+    log_path = output / "pipeline.log"
+    log_handle = log_path.open("a", encoding="utf-8", buffering=1)
+    original_stdout, original_stderr = sys.stdout, sys.stderr
+    sys.stdout = TeeStream(original_stdout, log_handle)
+    sys.stderr = TeeStream(original_stderr, log_handle)
     print("[RUN_ID]", run_id, flush=True)
 
     run(["apt-get", "update", "-qq"])
@@ -447,7 +471,7 @@ def main() -> None:
     backup = backup_dir / f"character-prototypes-{run_id}.zip"
     with zipfile.ZipFile(backup, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for path in sorted(output.rglob("*")):
-            if path.is_file():
+            if path.is_file() and path != log_path:
                 archive.write(path, path.relative_to(output))
     (OUTPUT_ROOT / "latest-run.txt").write_text(
         f"{run_id}\n{output.as_posix()}\n{backup.as_posix()}\n", encoding="utf-8"
@@ -455,6 +479,12 @@ def main() -> None:
     print("[DRIVE_OUTPUT]", output, flush=True)
     print("[DRIVE_BACKUP]", backup, flush=True)
     print("[STATUS] Prototype/blocking only; likeness, production deformation rigging, and visual approval remain pending.", flush=True)
+    log_handle.flush()
+    with zipfile.ZipFile(backup, "a", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
+        archive.write(log_path, "pipeline.log")
+    log_handle.flush()
+    log_handle.close()
+    sys.stdout, sys.stderr = original_stdout, original_stderr
 
 
 if __name__ == "__main__":
