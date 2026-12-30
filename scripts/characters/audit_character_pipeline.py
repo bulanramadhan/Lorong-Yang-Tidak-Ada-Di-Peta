@@ -135,8 +135,8 @@ def main() -> int:
             fail(f"Generator is missing the {view} review camera.")
     if "scene.render.filepath = str(out / filename)" not in generator:
         fail("Generator does not render the per-character review images.")
-    if '"render_file":f\'{spec["id"].lower()}-front.png\'' not in generator:
-        fail("Character manifest does not point to the generated front review image.")
+    if '"render_file":f\'{spec["id"].lower()}-front.png\' if a.render else None' not in generator:
+        fail("Character render manifest must only declare front images when rendering is enabled.")
     rig_builder = ROOT / "scripts/characters/build_character_rigs.py"
     rig_source = rig_builder.read_text(encoding="utf-8")
     for required in ("root", "spine", "head", "upper_arm.L", "thigh.R", "idle-breathing-smoke", "head-turn-smoke"):
