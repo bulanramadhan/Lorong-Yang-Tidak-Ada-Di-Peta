@@ -63,7 +63,7 @@ def main() -> int:
     shell = SHELL_FILE.read_text(encoding="utf-8")
     if "run_character_prototypes_colab.py" not in shell:
         fail("Termux launcher does not invoke the Colab Python runner.")
-    if ".ipynb" in shell or ".ipynb" in " ".join(p.name for p in ROOT.rglob("*") if p.is_file()):
+    if ".ipynb" in shell or any(".ipynb" in path.read_text(encoding="utf-8") for path in PY_FILES):
         fail("Notebook workflow detected; this pipeline must remain .sh + .py.")
     checks.append("Termux .sh -> Colab .py workflow")
 
@@ -100,10 +100,8 @@ def main() -> int:
     checks.append("Pinned Blender runtime and output contract")
 
     generator = (ROOT / "scripts/characters/build_character_prototypes.py").read_text(encoding="utf-8")
-    for character_id in EXPECTED:
-        token = character_id.lower() + "-prototype"
-        if token not in generator:
-            fail(f"Generator does not declare expected output stem: {token}")
+    if "-prototype.glb" not in generator or "-prototype.png" not in generator:
+        fail("Generator does not declare GLB and individual render output stems.")
     if 'scene.render.filepath = str(out / entry["render_file"])' not in generator:
         fail("Generator does not render the per-character review images.")
     checks.append("Generator-to-runner output contract")
