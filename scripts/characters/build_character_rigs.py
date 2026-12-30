@@ -69,6 +69,7 @@ def build_rig(character_id, name, cx, collection):
     arm_data = bpy.data.armatures.new(f"{name} | humanoid armature")
     arm = bpy.data.objects.new(f"{name} | rig", arm_data)
     collection.objects.link(arm)
+    bpy.ops.object.select_all(action="DESELECT")
     bpy.context.view_layer.objects.active = arm
     arm.select_set(True)
     bpy.ops.object.mode_set(mode="EDIT")
@@ -165,8 +166,18 @@ def main():
             raise RuntimeError(f"Collection karakter hilang: {character_id}")
         rig, weighted = build_rig(character_id, name, cx, collection)
         actions = add_smoke_actions(rig, name)
+        bpy.ops.object.select_all(action="DESELECT")
+        for obj in collection.objects:
+            obj.select_set(True)
+        bpy.context.view_layer.objects.active = rig
+        glb_name = f"{character_id.lower()}-rigged-blocking.glb"
+        bpy.ops.export_scene.gltf(
+            filepath=str(out / glb_name), export_format="GLB",
+            use_selection=True, export_skins=True, export_animations=True,
+        )
         report["characters"].append({
             "character_id": character_id, "rig": rig.name,
+            "rigged_glb": glb_name,
             "weighted_mesh_objects": weighted, "smoke_actions": actions,
             "status": "BLOCKING_RIG_CREATED_PENDING_VISUAL_DEFORMATION_REVIEW",
             "weighting": "smooth inverse-distance weights to nearest three bone segments",
