@@ -117,8 +117,11 @@ def main() -> int:
     checks.append("Pinned Blender runtime and output contract")
 
     generator = (ROOT / "scripts/characters/build_character_prototypes.py").read_text(encoding="utf-8")
-    if "-prototype.glb" not in generator or "-prototype.png" not in generator:
-        fail("Generator does not declare GLB and individual render output stems.")
+    if "-prototype.glb" not in generator or "-front.png" not in generator:
+        fail("Generator does not declare GLB and front review render output stems.")
+    for view in ("front", "side", "back", "three-quarter", "face"):
+        if f'"{view}":' not in generator:
+            fail(f"Generator is missing the {view} review camera.")
     if 'scene.render.filepath = str(out / entry["render_file"])' not in generator:
         fail("Generator does not render the per-character review images.")
     checks.append("Generator-to-runner output contract")
