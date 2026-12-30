@@ -238,7 +238,9 @@ def make_character(spec, root, x_offset):
     top = material(f"{name} | upper garment", spec["top"], 0.84)
     bottom = material(f"{name} | lower garment", spec["bottom"], 0.82)
     accent = material(f"{name} | signature accent", spec["accent"], 0.75)
-    shoe = material(f"{name} | footwear", (0.025,0.025,0.03,1), 0.72)
+    accent["palette_status"] = "PROVISIONAL_ACCENT_REFERENCE_COLOR_REVIEW_REQUIRED"
+    shoe = material(f"{name} | footwear", (0.42,0.42,0.42,1), 0.72)
+    shoe["palette_status"] = "TEMPORARY_NEUTRAL_PLACEHOLDER_NOT_REFERENCE_SAMPLED"
     eye = material(f"{name} | eyes", (0.018,0.012,0.01,1), 0.28)
     white = material(f"{name} | eye highlights", (0.92,0.88,0.8,1), 0.3)
     metal = material(f"{name} | hardware", (0.22,0.23,0.24,1), 0.35, 0.65)
@@ -340,7 +342,8 @@ def make_character(spec, root, x_offset):
     curve_line(f"{name} | mouth", [at((-0.035,-0.151,1.716*s)),at((0,-0.16,1.708*s)),at((0.035,-0.151,1.716*s))],0.006,eye,coll)
     # Signature hair / head covering.
     if kind == "nana":
-        hijab = material("Nana | ivory hijab", (0.91,0.90,0.86,1), 0.88)
+        hijab = material("Nana | white hijab", (0.92,0.92,0.90,1), 0.88)
+        hijab["palette_status"] = "TEMPORARY_WHITE_BASE_NOT_REFERENCE_SAMPLED"
         E("hijab crown",(0,0.005,1.89),(0.165,0.155,0.16),hijab)
         E("hijab side L",(-0.115,-0.012,1.76),(0.065,0.115,0.19),hijab)
         E("hijab side R",(0.115,-0.012,1.76),(0.065,0.115,0.19),hijab)
@@ -381,7 +384,8 @@ def make_character(spec, root, x_offset):
         C("shirt collar R",(0.055,-0.13,1.49),(0.09,0.035,0.07),top,0.008,(0,0,0.25))
         C("loose tie",(0,-0.151,1.34),(0.045,0.025,0.23),accent,0.008)
         C("tie knot",(0,-0.16,1.475),(0.05,0.035,0.045),accent,0.008)
-        E("backpack body",(0,0.145,1.28),(0.19,0.09,0.25),accent)
+        backpack = E("backpack body",(0,0.145,1.28),(0.19,0.09,0.25),accent)
+        backpack["color_status"] = "UNCONFIRMED_NEUTRAL_ACCENT_PLACEHOLDER"
         for xx in (-0.15,0.15):
             strap_points = [at((xx*0.75,-0.11,1.48*s)),at((xx*0.85,-0.14,1.22*s)),at((xx*0.65,-0.12,1.08*s))]
             curve_line(f"{name} | backpack strap",strap_points,0.018,accent,coll)
@@ -398,7 +402,8 @@ def make_character(spec, root, x_offset):
         E("long white dress",(0,-0.004,0.78),(0.25,0.145,0.42),bottom)
         E("black outer layer",(0,-0.12,1.30),(0.245,0.035,0.27),top)
         curve_line(f"{name} | bag strap",[at((-0.17,-0.17,1.48*s)),at((-0.12,-0.19,1.18*s)),at((0.10,-0.18,0.94*s))],0.018,accent,coll)
-        E("crossbody bag",(0.15,-0.18,0.92),(0.105,0.055,0.12),accent)
+        bag = E("crossbody bag",(0.15,-0.18,0.92),(0.105,0.055,0.12),accent)
+        bag["color_status"] = "UNCONFIRMED_NEUTRAL_ACCENT_PLACEHOLDER"
         bead_points = []
         for i in range(13):
             a=math.pi*0.08 + i*(math.pi*0.84/12)
@@ -411,7 +416,8 @@ def make_character(spec, root, x_offset):
         # Red abstract motif, deliberately no text or unverified logo.
         graphic = C("red graphic placement placeholder - replace from canonical sheet",(0,-0.15,1.315),(0.14,0.014,0.075),accent,0.004)
         graphic["graphic_status"] = "PLACEHOLDER_NOT_CANONICAL_ARTWORK"
-        E("backpack",(0,0.15,1.28),(0.18,0.085,0.24),bottom)
+        backpack = E("backpack",(0,0.15,1.28),(0.18,0.085,0.24),bottom)
+        backpack["color_status"] = "UNCONFIRMED_NEUTRAL_PLACEHOLDER"
     # Neutral identity metadata on every object in collection.
     for obj in coll.objects:
         obj["character_id"] = spec["id"]
