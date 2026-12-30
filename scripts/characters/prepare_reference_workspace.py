@@ -90,7 +90,7 @@ def build_scene(bpy, character_id: str, name: str, image_path: Path):
     board.empty_display_type = "IMAGE"
     board.data = image
     board.empty_display_size = 5.0
-    board.empty_image_side = "DOUBLE"
+    board.empty_image_side = "DOUBLE_SIDED"
     board.location = (0.0, 0.0, 2.2)
     board.rotation_euler[0] = 1.57079632679
     collection.objects.link(board)
