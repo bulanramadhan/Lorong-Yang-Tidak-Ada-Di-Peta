@@ -108,6 +108,13 @@ def build_rig(character_id, name, cx, collection):
         curve_obj.select_set(True)
         bpy.context.view_layer.objects.active = curve_obj
         bpy.ops.object.convert(target="MESH")
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.uv.smart_project(island_margin=0.02)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        if curve_obj.data.uv_layers.active:
+            curve_obj.data.uv_layers.active.name = "UVMap"
+        curve_obj["uv_status"] = "SMART_PROJECTED_AFTER_CURVE_CONVERSION_REQUIRES_REVIEW"
         converted_curve_objects += 1
 
     bone_segments = []
