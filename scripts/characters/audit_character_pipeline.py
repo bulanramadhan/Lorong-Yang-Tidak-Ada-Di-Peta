@@ -47,21 +47,25 @@ REQUIRED_OUTPUTS = {
     "char-clara-back.png",
     "char-clara-three-quarter.png",
     "char-clara-face.png",
+    "char-clara-accessory.png",
     "char-xandria-front.png",
     "char-xandria-side.png",
     "char-xandria-back.png",
     "char-xandria-three-quarter.png",
     "char-xandria-face.png",
+    "char-xandria-accessory.png",
     "char-nana-front.png",
     "char-nana-side.png",
     "char-nana-back.png",
     "char-nana-three-quarter.png",
     "char-nana-face.png",
+    "char-nana-accessory.png",
     "char-kira-front.png",
     "char-kira-side.png",
     "char-kira-back.png",
     "char-kira-three-quarter.png",
     "char-kira-face.png",
+    "char-kira-accessory.png",
 }
 
 
@@ -130,7 +134,7 @@ def main() -> int:
     generator = (ROOT / "scripts/characters/build_character_prototypes.py").read_text(encoding="utf-8")
     if "-prototype.glb" not in generator or "-front.png" not in generator:
         fail("Generator does not declare GLB and front review render output stems.")
-    for view in ("front", "side", "back", "three-quarter", "face"):
+    for view in ("front", "side", "back", "three-quarter", "face", "accessory"):
         if f'"{view}":' not in generator:
             fail(f"Generator is missing the {view} review camera.")
     if "scene.render.filepath = str(out / filename)" not in generator:
@@ -139,7 +143,7 @@ def main() -> int:
         fail("Character render manifest must only declare front images when rendering is enabled.")
     rig_builder = ROOT / "scripts/characters/build_character_rigs.py"
     rig_source = rig_builder.read_text(encoding="utf-8")
-    for required in ("root", "spine", "head", "upper_arm.L", "thigh.R", "idle-breathing-smoke", "head-turn-smoke"):
+    for required in ("root", "spine", "head", "upper_arm.L", "thigh.R", "idle-breathing-smoke", "head-turn-smoke", "nla_tracks.new()", "export_nla_strips=True", "export_current_frame=False"):
         if required not in rig_source:
             fail(f"Blocking rig builder is missing required element: {required}")
     checks.append("Generator, rig builder, and runner output contract")
