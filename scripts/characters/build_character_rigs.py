@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""Add deterministic humanoid armatures and deformation smoke actions to prototype scenes.
+
+This is a rigging-preparation pass, not a production-approved deformation rig.
+Disconnected blocking meshes receive smooth distance-based weights to a compact
+humanoid skeleton so the first animation review can expose proportion and joint
+problems before production retopology.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+
+import bpy
+from mathutils import Vector
+
+CHARACTERS = (
+    ("CHAR-CLARA", "Clara", -1.725),
+    ("CHAR-XANDRIA", "Xandria", -0.575),
+    ("CHAR-NANA", "Nana", 0.575),
+    ("CHAR-KIRA", "Kira", 1.725),
+)
+
+
+def parse_args():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--blend", required=True)
+    parser.add_argument("--output-dir", required=True)
+    return parser.parse_args(argv)
+
+
+def bone_specs(cx):
+    # Coordinates intentionally match the shared neutral blockout rig template.
+    return [
+        ("root", (cx, 0, 0.02), (cx, 0, 0.96), None),
+        ("pelvis", (cx, 0, 0.86), (cx, 0, 1.05), "root"),
+        ("spine", (cx, 0, 1.00), (cx, 0, 1.43), "pelvis"),
+        ("neck", (cx, 0, 1.43), (cx, 0, 1.64), "spine"),
+        ("head", (cx, 0, 1.64), (cx, 0, 1.98), "neck"),
+        ("upper_arm.L", (cx - .22, 0, 1.47), (cx - .37, 0, 1.24), "spine"),
+        ("forearm.L", (cx - .37, 0, 1.24), (cx - .38, 0, .98), "upper_arm.L"),
+        ("hand.L", (cx - .38, 0, .98), (cx - .39, 0, .84), "forearm.L"),
+        ("upper_arm.R", (cx + .22, 0, 1.47), (cx + .37, 0, 1.24), "spine"),
+        ("forearm.R", (cx + .37, 0, 1.24), (cx + .38, 0, .98), "upper_arm.R"),
+        ("hand.R", (cx + .38, 0, .98), (cx + .39, 0, .84), "forearm.R"),
+        ("thigh.L", (cx - .10, 0, .94), (cx - .11, 0, .49), "pelvis"),
+        ("shin.L", (cx - .11, 0, .49), (cx - .11, 0, .14), "thigh.L"),
+        ("foot.L", (cx - .11, -.02, .14), (cx - .11, -.20, .08), "shin.L"),
+        ("thigh.R", (cx + .10, 0, .94), (cx + .11, 0, .49), "pelvis"),
+        ("shin.R", (cx + .11, 0, .49), (cx + .11, 0, .14), "thigh.R"),
+        ("foot.R", (cx + .11, -.02, .14), (cx + .11, -.20, .08), "shin.R"),
+    ]
+
+
+def point_segment_distance(point, start, end):
+    segment = end - start
+    denom = segment.length_squared
+    if denom <= 1e-12:
+        return (point - start).length
+    t = max(0.0, min(1.0, (point - start).dot(segment) / denom))
+    return (point - (start + t * segment)).length
+
+
+def build_rig(character_id, name, cx, collection):
+    arm_data = bpy.data.armatures.new(f"{name} | humanoid armature")
+    arm = bpy.data.objects.new(f"{name} | rig", arm_data)
+    collection.objects.link(arm)
+    bpy.context.view_layer.objects.active = arm
+    arm.select_set(True)
+    bpy.ops.object.mode_set(mode="EDIT")
+    specs = bone_specs(cx)
+    for bone_name, head, tail, parent_name in specs:
+        bone = arm_data.edit_bones.new(bone_name)
+        bone.head = head
+        bone.tail = tail
+        if parent_name:
+            bone.parent = arm_data.edit_bones.get(parent_name)
+            bone.use_connect = False
+    bpy.ops.object.mode_set(mode="OBJECT")
+    arm.select_set(False)
+    arm["character_id"] = character_id
+    arm["rig_status"] = "BLOCKING_RIG_DISTANCE_WEIGHTS_REQUIRES_DEFORMATION_REVIEW"
+    arm["weighting_method"] = "SMOOTH_INVERSE_DISTANCE_TO_BONE_SEGMENTS"
+
+    bone_segments = []
+    for bone_name, _, _, _ in specs:
+        bone = arm_data.bones[bone_name]
+        bone_segments.append((bone_name, arm.matrix_world @ bone.head_local,
+                              arm.matrix_world @ bone.tail_local))
+
+    weighted_objects = 0
+    for obj in list(collection.objects):
+        if obj == arm or obj.type != "MESH" or not obj.data.vertices:
+            continue
+        groups = {bone_name: obj.vertex_groups.new(name=bone_name)
+                  for bone_name, _, _, _ in bone_segments}
+        for vertex in obj.data.vertices:
+            world_point = obj.matrix_world @ vertex.co
+            distances = sorted(
+                ((point_segment_distance(world_point, start, end), bone_name)
+                 for bone_name, start, end in bone_segments),
+                key=lambda item: item[0],
+            )[:3]
+            raw = [(bone_name, 1.0 / max(distance, 0.035) ** 3)
+                   for distance, bone_name in distances]
+            total = sum(weight for _, weight in raw)
+            for bone_name, weight in raw:
+                normalized = weight / total
+                if normalized >= 0.015:
+                    groups[bone_name].add([vertex.index], normalized, "REPLACE")
+        modifier = obj.modifiers.new(f"{name} | armature deformation", "ARMATURE")
+        modifier.object = arm
+        modifier.use_deform_preserve_volume = True
+        obj.parent = arm
+        obj["rig_binding"] = "AUTOMATIC_DISTANCE_WEIGHTED_BLOCKING"
+        weighted_objects += 1
+    return arm, weighted_objects
+
+
+def add_smoke_actions(arm, name):
+    arm.animation_data_create()
+    action = bpy.data.actions.new(f"{name} | idle-breathing-smoke")
+    arm.animation_data.action = action
+    spine = arm.pose.bones.get("spine")
+    if spine:
+        for frame, angle in ((1, 0.0), (12, math.radians(-1.2)), (24, 0.0)):
+            spine.rotation_mode = "XYZ"
+            spine.rotation_euler[0] = angle
+            spine.keyframe_insert(data_path="rotation_euler", frame=frame, group="spine")
+    action["clip_type"] = "TECHNICAL_SMOKE_TEST_NOT_FINAL_PERFORMANCE"
+    action["review_status"] = "PENDING"
+    arm.animation_data.action = None
+
+    turn = bpy.data.actions.new(f"{name} | head-turn-smoke")
+    arm.animation_data.action = turn
+    head = arm.pose.bones.get("head")
+    if head:
+        head.rotation_mode = "XYZ"
+        for frame, angle in ((1, 0.0), (12, math.radians(12)), (24, 0.0)):
+            head.rotation_euler[2] = angle
+            head.keyframe_insert(data_path="rotation_euler", frame=frame, group="head")
+    turn["clip_type"] = "TECHNICAL_SMOKE_TEST_NOT_FINAL_PERFORMANCE"
+    turn["review_status"] = "PENDING"
+    arm.animation_data.action = None
+    return [action.name, turn.name]
+
+
+def main():
+    args = parse_args()
+    blend_path = Path(args.blend).resolve()
+    out = Path(args.output_dir).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    if not blend_path.is_file():
+        raise FileNotFoundError(blend_path)
+    bpy.ops.wm.open_mainfile(filepath=str(blend_path))
+    report = {"schema_version": "1.0.0", "status": "BLOCKING_RIGS_CREATED_PENDING_DEFORMATION_REVIEW",
+              "characters": []}
+    for character_id, name, cx in CHARACTERS:
+        collection = bpy.data.collections.get(f"{character_id} | {name}")
+        if collection is None:
+            raise RuntimeError(f"Collection karakter hilang: {character_id}")
+        rig, weighted = build_rig(character_id, name, cx, collection)
+        actions = add_smoke_actions(rig, name)
+        report["characters"].append({
+            "character_id": character_id, "rig": rig.name,
+            "weighted_mesh_objects": weighted, "smoke_actions": actions,
+            "status": "BLOCKING_RIG_CREATED_PENDING_VISUAL_DEFORMATION_REVIEW",
+            "weighting": "smooth inverse-distance weights to nearest three bone segments",
+        })
+    rigged_blend = out / "four-character-rigged-blocking.blend"
+    bpy.ops.wm.save_as_mainfile(filepath=str(rigged_blend))
+    report["blend_file"] = rigged_blend.name
+    report["limitations"] = [
+        "Blocking meshes are disconnected primitives, not production retopology.",
+        "Distance weights are an initial technical binding and require joint deformation review.",
+        "No facial controls, fingers, IK/FK controls, corrective shapes, or final acting animation are claimed.",
+        "Canonical reference likeness and human approval remain mandatory.",
+    ]
+    (out / "rigging-report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    main()
