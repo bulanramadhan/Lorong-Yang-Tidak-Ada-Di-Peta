@@ -22,7 +22,7 @@ An AI-assisted horror storytelling and video production studio. This repository 
 
 ## Current status
 
-**Foundation and screenplay continuity baseline are in develop.** Character-first 3D production planning and a Blender reference-workspace preparation tool are now being implemented on a feature branch. The four canonical character sheets are tracked as Git LFS assets, but their binary contents still require retrieval and visual review before likeness modeling can begin. No finished 3D character model or rig is claimed yet.
+**Foundation and screenplay continuity baseline are in develop.** The character-first Blender pipeline now includes a pinned Blender 4.0.2 Colab runner, verified Git LFS reference retrieval, reference-board generation, four-character prototype generation, individual review renders, output validation, checksums, and Drive ZIP backups. A Blender-independent static audit is included. The implementation batch is still under review; no Colab runtime pass, likeness approval, production rig, or finished character model is claimed yet.
 
 - [Architecture](docs/architecture/overview.md)
 - [Implementation roadmap](docs/ROADMAP.md)
