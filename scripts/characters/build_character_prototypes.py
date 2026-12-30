@@ -24,26 +24,26 @@ from mathutils import Vector
 SEED = 42017
 CHARACTERS = [
     {
-        "id": "CHAR-CLARA", "name": "Clara", "height": 1.68,
-        "skin": (0.48, 0.29, 0.22, 1), "hair": (0.018, 0.014, 0.012, 1),
+        "id": "CHAR-CLARA", "name": "Clara", "blockout_reference_height_m": 1.70,
+        "skin": (0.42, 0.42, 0.42, 1), "hair": (0.018, 0.014, 0.012, 1),
         "top": (0.82, 0.83, 0.79, 1), "bottom": (0.045, 0.052, 0.065, 1),
         "accent": (0.22, 0.12, 0.085, 1), "kind": "clara"
     },
     {
-        "id": "CHAR-XANDRIA", "name": "Xandria", "height": 1.73,
-        "skin": (0.58, 0.39, 0.31, 1), "hair": (0.014, 0.012, 0.011, 1),
+        "id": "CHAR-XANDRIA", "name": "Xandria", "blockout_reference_height_m": 1.70,
+        "skin": (0.42, 0.42, 0.42, 1), "hair": (0.014, 0.012, 0.011, 1),
         "top": (0.025, 0.028, 0.034, 1), "bottom": (0.28, 0.29, 0.31, 1),
         "accent": (0.48, 0.46, 0.42, 1), "kind": "xandria"
     },
     {
-        "id": "CHAR-NANA", "name": "Nana", "height": 1.62,
-        "skin": (0.66, 0.48, 0.39, 1), "hair": (0.025, 0.021, 0.02, 1),
+        "id": "CHAR-NANA", "name": "Nana", "blockout_reference_height_m": 1.70,
+        "skin": (0.42, 0.42, 0.42, 1), "hair": (0.025, 0.021, 0.02, 1),
         "top": (0.055, 0.06, 0.07, 1), "bottom": (0.88, 0.87, 0.82, 1),
         "accent": (0.78, 0.77, 0.73, 1), "kind": "nana"
     },
     {
-        "id": "CHAR-KIRA", "name": "Kira", "height": 1.66,
-        "skin": (0.63, 0.43, 0.34, 1), "hair": (0.014, 0.012, 0.011, 1),
+        "id": "CHAR-KIRA", "name": "Kira", "blockout_reference_height_m": 1.70,
+        "skin": (0.42, 0.42, 0.42, 1), "hair": (0.014, 0.012, 0.011, 1),
         "top": (0.025, 0.028, 0.034, 1), "bottom": (0.035, 0.04, 0.05, 1),
         "accent": (0.62, 0.075, 0.055, 1), "kind": "kira"
     },
@@ -132,22 +132,141 @@ def curve_line(name, points, bevel, mat, coll, cyclic=False):
     coll.objects.link(ob)
     return finish(ob, mat)
 
+def garment_loft(name, rings, mat, coll, x_offset=0.0, segments=32, thickness=0.012):
+    """Create a closed, softly shaded tailored garment shell from elliptical Z rings.
+
+    Each ring is (z, center_x, radius_x, radius_y). This produces actual garment
+    volume/silhouette rather than relying solely on colored body primitives.
+    """
+    vertices = []
+    faces = []
+    for z, center_x, radius_x, radius_y in rings:
+        for index in range(segments):
+            angle = 2.0 * math.pi * index / segments
+            vertices.append((
+                x_offset + center_x + math.cos(angle) * radius_x,
+                math.sin(angle) * radius_y,
+                z,
+            ))
+    for ring_index in range(len(rings) - 1):
+        base = ring_index * segments
+        next_base = (ring_index + 1) * segments
+        for index in range(segments):
+            nxt = (index + 1) % segments
+            faces.append((base + index, base + nxt, next_base + nxt, next_base + index))
+    faces.append(tuple(reversed(range(segments))))
+    last = (len(rings) - 1) * segments
+    faces.append(tuple(last + index for index in range(segments)))
+    mesh = bpy.data.meshes.new(f"{name} | garment mesh")
+    mesh.from_pydata(vertices, [], faces)
+    mesh.materials.append(mat)
+    mesh.update()
+    obj = bpy.data.objects.new(name, mesh)
+    coll.objects.link(obj)
+    for polygon in mesh.polygons:
+        polygon.use_smooth = True
+    solidify = obj.modifiers.new("Fabric thickness", "SOLIDIFY")
+    solidify.thickness = thickness
+    solidify.offset = 0.0
+    bevel = obj.modifiers.new("Soft fabric edges", "BEVEL")
+    bevel.width = 0.006
+    bevel.segments = 2
+    obj["construction"] = "PROCEDURAL_TAILORED_GARMENT_SHELL"
+    return obj
+
+
+def garment_sleeve(name, start, end, start_radius, end_radius, mat, coll, segments=20):
+    """Build a tapered sleeve around an arm segment with a stable local frame."""
+    start_v = Vector(start)
+    end_v = Vector(end)
+    axis = (end_v - start_v).normalized()
+    reference = Vector((0.0, 1.0, 0.0))
+    side = axis.cross(reference).normalized()
+    if side.length < 1e-6:
+        side = axis.cross(Vector((1.0, 0.0, 0.0))).normalized()
+    depth = axis.cross(side).normalized()
+    vertices = []
+    faces = []
+    for center, radius in ((start_v, start_radius), (start_v.lerp(end_v, 0.33), start_radius * 0.94),
+                           (start_v.lerp(end_v, 0.72), end_radius * 1.04), (end_v, end_radius)):
+        for index in range(segments):
+            angle = 2.0 * math.pi * index / segments
+            point = center + side * (math.cos(angle) * radius) + depth * (math.sin(angle) * radius * 0.92)
+            vertices.append(tuple(point))
+    for ring_index in range(3):
+        base, next_base = ring_index * segments, (ring_index + 1) * segments
+        for index in range(segments):
+            nxt = (index + 1) % segments
+            faces.append((base + index, base + nxt, next_base + nxt, next_base + index))
+    faces.extend((tuple(reversed(range(segments))),
+                  tuple(3 * segments + index for index in range(segments))))
+    mesh = bpy.data.meshes.new(f"{name} | sleeve mesh")
+    mesh.from_pydata(vertices, [], faces)
+    mesh.materials.append(mat)
+    mesh.update()
+    obj = bpy.data.objects.new(name, mesh)
+    coll.objects.link(obj)
+    for polygon in mesh.polygons:
+        polygon.use_smooth = True
+    solidify = obj.modifiers.new("Sleeve fabric thickness", "SOLIDIFY")
+    solidify.thickness = 0.01
+    obj["construction"] = "TAPERED_SLEEVE_SHELL"
+    return obj
+
+
+def add_tailoring_details(name, center_x, top_z, bottom_z, mat, coll, x_offset):
+    """Subtle seam/fold guides; these remain review geometry, not final stitching."""
+    for side in (-1, 1):
+        points = [
+            (x_offset + center_x + side * 0.12, -0.118, top_z),
+            (x_offset + center_x + side * 0.13, -0.132, (top_z + bottom_z) * 0.5),
+            (x_offset + center_x + side * 0.105, -0.12, bottom_z),
+        ]
+        curve_line(f"{name} | temporary seam guide {side}", points, 0.0025, mat, coll)
+
+
+def unwrap_character_meshes(collection):
+    """Create deterministic UV maps for every mesh object in a character collection."""
+    unwrapped = 0
+    for obj in list(collection.objects):
+        if obj.type != "MESH" or not obj.data.polygons:
+            continue
+        bpy.ops.object.select_all(action="DESELECT")
+        obj.select_set(True)
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.uv.smart_project(island_margin=0.02)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        if obj.data.uv_layers.active:
+            obj.data.uv_layers.active.name = "UVMap"
+        obj["uv_status"] = "SMART_PROJECTED_BLOCKING_UV_REQUIRES_TEXEL_AND_SEAM_REVIEW"
+        unwrapped += 1
+    bpy.ops.object.select_all(action="DESELECT")
+    return unwrapped
+
+
 def make_character(spec, root, x_offset):
     kind, name = spec["kind"], spec["name"]
     coll = bpy.data.collections.new(f'{spec["id"]} | {name}')
     root.children.link(coll)
+    coll["proportions_status"] = "TEMPORARY_BLOCKOUT_SCALE_NOT_REFERENCE_MEASURED"
+    coll["canonical_reference_required"] = True
     def at(p): return (p[0]+x_offset, p[1], p[2])
     skin = material(f"{name} | skin", spec["skin"], 0.62)
+    skin["palette_status"] = "TEMPORARY_NEUTRAL_BLOCKING_MATERIAL_NOT_REFERENCE_SAMPLED"
     hair = material(f"{name} | hair", spec["hair"], 0.48)
     top = material(f"{name} | upper garment", spec["top"], 0.84)
     bottom = material(f"{name} | lower garment", spec["bottom"], 0.82)
     accent = material(f"{name} | signature accent", spec["accent"], 0.75)
-    shoe = material(f"{name} | footwear", (0.025,0.025,0.03,1), 0.72)
+    accent["palette_status"] = "PROVISIONAL_ACCENT_REFERENCE_COLOR_REVIEW_REQUIRED"
+    shoe = material(f"{name} | footwear", (0.42,0.42,0.42,1), 0.72)
+    shoe["palette_status"] = "TEMPORARY_NEUTRAL_PLACEHOLDER_NOT_REFERENCE_SAMPLED"
     eye = material(f"{name} | eyes", (0.018,0.012,0.01,1), 0.28)
     white = material(f"{name} | eye highlights", (0.92,0.88,0.8,1), 0.3)
     metal = material(f"{name} | hardware", (0.22,0.23,0.24,1), 0.35, 0.65)
     # Height normalized around a 1.7m stylized human.
-    s = spec["height"] / 1.7
+    s = spec["blockout_reference_height_m"] / 1.7  # neutral scene scale, not canonical stature
     def E(n, p, sc, m, rot=None): return ellipsoid(f"{name} | {n}", at((p[0],p[1],p[2]*s)), (sc[0]*s,sc[1]*s,sc[2]*s),m,coll,rot)
     def C(n, p, sc, m, b=0.03, rot=None): return cube(f"{name} | {n}", at((p[0],p[1],p[2]*s)), (sc[0]*s,sc[1]*s,sc[2]*s),m,coll,b*s,rot)
     def Y(n,p,r,d,m,rot=None): return cylinder(f"{name} | {n}",at((p[0],p[1],p[2]*s)),r*s,d*s,m,coll,rot)
@@ -165,6 +284,73 @@ def make_character(spec, root, x_offset):
         E(f"{side} upper sleeve",(xx+sign*0.035,0,1.32),(0.085,0.09,0.22),top, (0,sign*0.10,sign*0.10))
         E(f"{side} forearm",(xx+sign*0.065,-0.005,1.08),(0.067,0.07,0.22),skin, (0,sign*0.05,sign*0.08))
         E(f"{side} hand",(xx+sign*0.075,-0.012,0.88),(0.065,0.055,0.085),skin)
+        hand_x = xx + sign * 0.075
+        for finger_index, spread in enumerate((-0.027, -0.009, 0.009, 0.027)):
+            E(f"{side} finger {finger_index+1} proximal",
+              (hand_x + spread, -0.025, 0.825),
+              (0.012, 0.014, 0.038), skin, (0.08, 0.0, -sign * 0.06))
+            E(f"{side} finger {finger_index+1} tip",
+              (hand_x + spread * 1.08, -0.028, 0.785),
+              (0.010, 0.012, 0.025), skin)
+        E(f"{side} thumb",
+          (hand_x + sign * 0.055, -0.018, 0.855),
+          (0.018, 0.018, 0.045), skin, (0.0, sign * 0.25, sign * 0.55))
+    # Structured garment shells sit over the neutral anatomy blockout.
+    # Their silhouettes are intentionally provisional until the canonical sheets
+    # are measured and compared in Blender.
+    if kind == "clara":
+        garment_loft(
+            f"{name} | tailored shirt shell",
+            [(1.02, 0.0, 0.185, 0.105), (1.12, 0.0, 0.205, 0.122),
+             (1.34, 0.0, 0.225, 0.13), (1.49, 0.0, 0.19, 0.11),
+             (1.54, 0.0, 0.105, 0.085)],
+            top, coll, x_offset,
+        )
+    elif kind in ("xandria", "kira"):
+        garment_loft(
+            f"{name} | hoodie torso shell",
+            [(1.00, 0.0, 0.19, 0.12), (1.10, 0.0, 0.22, 0.14),
+             (1.34, 0.0, 0.245, 0.15), (1.49, 0.0, 0.205, 0.13),
+             (1.56, 0.0, 0.13, 0.105)],
+            top, coll, x_offset,
+        )
+    for side, xx, sign in (("L", -0.30, -1), ("R", 0.30, 1)):
+        if kind in ("clara", "xandria", "kira"):
+            garment_sleeve(
+                f"{name} | {side} tailored sleeve",
+                (x_offset + xx, 0.0, 1.48),
+                (x_offset + xx + sign * 0.09, -0.005, 1.105),
+                0.105 if kind != "clara" else 0.098,
+                0.072, top, coll,
+            )
+    # Separate trouser legs create a more readable garment silhouette than skin-colored limbs.
+    if kind in ("clara", "xandria", "kira"):
+        leg_radius = 0.105 if kind == "xandria" else 0.086
+        for side, xx in (("L", -0.105), ("R", 0.105)):
+            garment_sleeve(
+                f"{name} | {side} trouser leg",
+                (x_offset + xx * 0.92, 0.0, 0.96),
+                (x_offset + xx, -0.005, 0.12),
+                leg_radius, 0.075 if kind == "xandria" else 0.063,
+                bottom, coll, segments=24,
+            )
+    else:
+        garment_loft(
+            f"{name} | long dress outer shell",
+            [(0.16, 0.0, 0.15, 0.12), (0.34, 0.0, 0.205, 0.14),
+             (0.62, 0.0, 0.235, 0.15), (0.88, 0.0, 0.225, 0.14),
+             (1.08, 0.0, 0.205, 0.13)],
+            bottom, coll, x_offset, segments=40, thickness=0.018,
+        )
+    if kind in ("xandria", "kira"):
+        # Hood volume is retained as a separate adjustable garment component.
+        garment_loft(
+            f"{name} | hood collar shell",
+            [(1.42, 0.0, 0.16, 0.105), (1.50, 0.0, 0.19, 0.12),
+             (1.61, 0.0, 0.15, 0.105)],
+            accent, coll, x_offset, segments=28,
+        )
+
     # Head and facial planes; deliberately neutral, ready for likeness refinement.
     E("head",(0,-0.012,1.78),(0.145,0.14,0.205),skin)
     E("jaw",(0,-0.025,1.68),(0.112,0.12,0.095),skin)
@@ -177,7 +363,8 @@ def make_character(spec, root, x_offset):
     curve_line(f"{name} | mouth", [at((-0.035,-0.151,1.716*s)),at((0,-0.16,1.708*s)),at((0.035,-0.151,1.716*s))],0.006,eye,coll)
     # Signature hair / head covering.
     if kind == "nana":
-        hijab = material("Nana | ivory hijab", (0.91,0.90,0.86,1), 0.88)
+        hijab = material("Nana | white hijab", (0.92,0.92,0.90,1), 0.88)
+        hijab["palette_status"] = "TEMPORARY_WHITE_BASE_NOT_REFERENCE_SAMPLED"
         E("hijab crown",(0,0.005,1.89),(0.165,0.155,0.16),hijab)
         E("hijab side L",(-0.115,-0.012,1.76),(0.065,0.115,0.19),hijab)
         E("hijab side R",(0.115,-0.012,1.76),(0.065,0.115,0.19),hijab)
@@ -187,36 +374,48 @@ def make_character(spec, root, x_offset):
         for xx in (-0.125,0.125):
             E("bob side lock",(xx,0.005,1.79),(0.055,0.12,0.17),hair)
         E("fringe",(0,-0.12,1.91),(0.13,0.045,0.06),hair)
-    else:
+    elif kind == "xandria":
         E("hair cap",(0,0.025,1.92),(0.16,0.15,0.13),hair)
-        # Irregular sculptural locks for a tousled silhouette.
-        random.seed(SEED + (1 if kind=="xandria" else 2))
+        # Messy, irregular locks are a confirmed Xandria silhouette cue.
+        random.seed(SEED + 1)
         for i in range(9):
             xx=random.uniform(-0.13,0.13)
             yy=random.uniform(-0.07,0.08)
             zz=random.uniform(1.94,2.02)
             E(f"hair lock {i+1}",(xx,yy,zz),(0.045,0.055,0.105),hair,(random.uniform(-0.3,0.3),random.uniform(-0.4,0.4),random.uniform(-0.4,0.4)))
-        if kind == "kira":
-            # Eyeglass rims and bridge.
-            for xx in (-0.052,0.052):
-                bpy.ops.mesh.primitive_torus_add(major_radius=0.038*s,minor_radius=0.006*s,major_segments=24,minor_segments=8,location=at((xx,-0.158,1.825*s)))
-                rim=bpy.context.object; rim.name=f"{name} | glasses rim"
-                for c in list(rim.users_collection): c.objects.unlink(rim)
-                coll.objects.link(rim); finish(rim,metal)
-            curve_line(f"{name} | glasses bridge",[at((-0.014,-0.16,1.825*s)),at((0,-0.165,1.827*s)),at((0.014,-0.16,1.825*s))],0.005,metal,coll)
+    elif kind == "kira":
+        # Black hair is confirmed; exact hairstyle remains a neutral placeholder
+        # until the canonical sheet is visually inspected.
+        hair_cap = E("neutral hair cap - silhouette pending reference", (0,0.025,1.92), (0.16,0.15,0.13), hair)
+        hair_cap["hairstyle_status"] = "NEUTRAL_PLACEHOLDER_REFERENCE_SHAPE_PENDING"
+    if kind == "kira":
+        # Glasses are a confirmed identity cue; frame profile remains provisional.
+        for xx in (-0.052,0.052):
+            bpy.ops.mesh.primitive_torus_add(major_radius=0.038*s,minor_radius=0.006*s,major_segments=24,minor_segments=8,location=at((xx,-0.158,1.825*s)))
+            rim=bpy.context.object; rim.name=f"{name} | glasses rim"
+            for c in list(rim.users_collection): c.objects.unlink(rim)
+            coll.objects.link(rim); finish(rim,metal)
+            temple_start = (xx + (-0.034 if xx < 0 else 0.034), -0.155, 1.825*s)
+            temple_end = (xx + (-0.145 if xx < 0 else 0.145), 0.018, 1.80*s)
+            curve_line(f"{name} | glasses temple", [at(temple_start), at(temple_end)], 0.006, metal, coll)
+        curve_line(f"{name} | glasses bridge",[at((-0.014,-0.16,1.825*s)),at((0,-0.165,1.827*s)),at((0.014,-0.16,1.825*s))],0.005,metal,coll)
     # Character-specific clothing and accessories.
     if kind == "clara":
         C("shirt collar L",(-0.055,-0.13,1.49),(0.09,0.035,0.07),white if False else top,0.008, (0,0,-0.25))
         C("shirt collar R",(0.055,-0.13,1.49),(0.09,0.035,0.07),top,0.008,(0,0,0.25))
         C("loose tie",(0,-0.151,1.34),(0.045,0.025,0.23),accent,0.008)
         C("tie knot",(0,-0.16,1.475),(0.05,0.035,0.045),accent,0.008)
-        E("backpack body",(0,0.145,1.28),(0.19,0.09,0.25),accent)
+        backpack = E("backpack body",(0,0.145,1.28),(0.19,0.09,0.25),accent)
+        backpack["color_status"] = "UNCONFIRMED_NEUTRAL_ACCENT_PLACEHOLDER"
         for xx in (-0.15,0.15):
-            curve_line(f"{name} | backpack strap",[at((xx*0.75,-0.11,1.48*s)),at((xx*0.85,-0.14,1.22*s)),at((xx*0.65,-0.12,1.08*s))],0.018,accent,coll)
+            strap_points = [at((xx*0.75,-0.11,1.48*s)),at((xx*0.85,-0.14,1.22*s)),at((xx*0.65,-0.12,1.08*s))]
+            curve_line(f"{name} | backpack strap",strap_points,0.018,accent,coll)
+            curve_line(f"{name} | backpack strap edge",[(p[0] + (0.008 if xx > 0 else -0.008), p[1] - 0.006, p[2]) for p in strap_points],0.0025,metal,coll)
     elif kind == "xandria":
         # Hood volume and chest graphic, no invented readable logo.
         E("hood behind neck",(0,0.095,1.51),(0.19,0.105,0.17),accent)
-        C("abstract hoodie chest graphic",(0,-0.141,1.29),(0.15,0.012,0.11),accent,0.012)
+        graphic = C("graphic placement placeholder - replace from canonical sheet",(0,-0.141,1.29),(0.15,0.012,0.11),accent,0.012)
+        graphic["graphic_status"] = "PLACEHOLDER_NOT_CANONICAL_ARTWORK"
         curve_line(f"{name} | drawstring L",[at((-0.035,-0.153,1.48*s)),at((-0.045,-0.16,1.34*s))],0.004,metal,coll)
         curve_line(f"{name} | drawstring R",[at((0.035,-0.153,1.48*s)),at((0.045,-0.16,1.34*s))],0.004,metal,coll)
     elif kind == "nana":
@@ -224,16 +423,22 @@ def make_character(spec, root, x_offset):
         E("long white dress",(0,-0.004,0.78),(0.25,0.145,0.42),bottom)
         E("black outer layer",(0,-0.12,1.30),(0.245,0.035,0.27),top)
         curve_line(f"{name} | bag strap",[at((-0.17,-0.17,1.48*s)),at((-0.12,-0.19,1.18*s)),at((0.10,-0.18,0.94*s))],0.018,accent,coll)
-        E("crossbody bag",(0.15,-0.18,0.92),(0.105,0.055,0.12),accent)
+        bag = E("crossbody bag",(0.15,-0.18,0.92),(0.105,0.055,0.12),accent)
+        bag["color_status"] = "UNCONFIRMED_NEUTRAL_ACCENT_PLACEHOLDER"
+        bead_points = []
         for i in range(13):
             a=math.pi*0.08 + i*(math.pi*0.84/12)
-            E(f"prayer bead {i+1}",(0.19+0.045*math.cos(a),-0.205,1.02+0.075*math.sin(a)),(0.012,0.012,0.012),metal)
+            point = (0.19+0.045*math.cos(a),-0.205,1.02+0.075*math.sin(a))
+            bead_points.append(at((point[0], point[1], point[2]*s)))
+            E(f"prayer bead {i+1}",point,(0.012,0.012,0.012),metal)
+        curve_line(f"{name} | prayer bead connecting strand",bead_points,0.003,accent,coll)
     elif kind == "kira":
         E("hood behind neck",(0,0.095,1.51),(0.19,0.105,0.17),accent)
         # Red abstract motif, deliberately no text or unverified logo.
-        C("red chest motif upper",(0,-0.15,1.34),(0.14,0.014,0.025),accent,0.004, (0,0,-0.12))
-        C("red chest motif lower",(0,-0.15,1.29),(0.10,0.014,0.022),accent,0.004, (0,0,0.12))
-        E("backpack",(0,0.15,1.28),(0.18,0.085,0.24),bottom)
+        graphic = C("red graphic placement placeholder - replace from canonical sheet",(0,-0.15,1.315),(0.14,0.014,0.075),accent,0.004)
+        graphic["graphic_status"] = "PLACEHOLDER_NOT_CANONICAL_ARTWORK"
+        backpack = E("backpack",(0,0.15,1.28),(0.18,0.085,0.24),bottom)
+        backpack["color_status"] = "UNCONFIRMED_NEUTRAL_PLACEHOLDER"
     # Neutral identity metadata on every object in collection.
     for obj in coll.objects:
         obj["character_id"] = spec["id"]
@@ -294,12 +499,16 @@ def main():
     for idx,spec in enumerate(CHARACTERS):
         x=(idx-1.5)*1.15
         coll=make_character(spec,root,x)
+        uv_mesh_count = unwrap_character_meshes(coll)
         manifest["characters"].append({
             "character_id":spec["id"],"name":spec["name"],
             "status":"BLOCKING_PENDING_REFERENCE_LIKENESS_REVIEW",
+            "proportions_status":"TEMPORARY_BLOCKOUT_SCALE_NOT_REFERENCE_MEASURED",
             "collection":coll.name,
+            "uv_unwrapped_mesh_objects":uv_mesh_count,
+            "uv_status":"SMART_PROJECTED_BLOCKING_UV_REQUIRES_REVIEW",
             "model_file":f'{spec["id"].lower()}-prototype.glb',
-            "render_file":f'{spec["id"].lower()}-prototype.png'
+            "render_file":f'{spec["id"].lower()}-front.png' if a.render else None
         })
     scene=bpy.context.scene
     choose_render_engine(scene)
@@ -322,8 +531,74 @@ def main():
     if a.render:
         scene.render.filepath=str(out/"character-lineup.png")
         bpy.ops.render.render(write_still=True)
-    manifest["files"]={"blend":blend.name,"lineup_render":"character-lineup.png"}
+
+        # Produce a repeatable review set: front, side, back, three-quarter, and face close-up.
+        camera = scene.camera
+        studio_lights = [obj for obj in scene.objects if obj.type == "LIGHT"]
+        review_views = {
+            "front": (0.0, -4.2, 1.05, 2.45),
+            "side": (4.2, 0.0, 1.05, 2.45),
+            "back": (0.0, 4.2, 1.05, 2.45),
+            "three-quarter": (3.0, -3.5, 1.05, 2.45),
+            "face": (0.0, -3.2, 1.78, 0.82),
+            "accessory": (0.0, -3.2, 1.15, 1.35),
+        }
+        for idx, entry in enumerate(manifest["characters"]):
+            center_x = (idx - 1.5) * 1.15
+            target = Vector((center_x, 0.0, 1.03))
+            entry["render_files"] = {}
+            for view_name, (ox, oy, oz, ortho_scale) in review_views.items():
+                view_target = Vector((center_x, 0.0, 1.78 if view_name == "face" else (1.15 if view_name == "accessory" else 1.03)))
+                camera.location = (center_x + ox, oy, oz)
+                camera.rotation_euler = (view_target - camera.location).to_track_quat("-Z", "Y").to_euler()
+                camera.data.ortho_scale = ortho_scale
+                view_direction = (camera.location - view_target).normalized()
+                world_up = Vector((0.0, 0.0, 1.0))
+                right = view_direction.cross(world_up).normalized()
+                light_targets = (
+                    (view_target - right * 1.6 + view_direction * 2.0 + world_up * 2.0, 900, 3.0),
+                    (view_target + right * 1.8 + view_direction * 1.4 + world_up * 1.0, 450, 3.5),
+                    (view_target - view_direction * 1.8 + world_up * 2.0, 750, 2.5),
+                )
+                for light, (position, energy, size) in zip(studio_lights, light_targets):
+                    light.location = position
+                    light.data.energy = energy
+                    light.data.size = size
+                    light.rotation_euler = (view_target - light.location).to_track_quat("-Z", "Y").to_euler()
+                stem = entry["character_id"].lower()
+                filename = f"{stem}-{view_name}.png"
+                scene.render.filepath = str(out / filename)
+                bpy.ops.render.render(write_still=True)
+                entry["render_files"][view_name] = filename
+
+    manifest["files"]={
+        "blend": blend.name,
+        "lineup_render": "character-lineup.png" if a.render else None,
+        "individual_renders": [filename for item in manifest["characters"] for filename in item.get("render_files", {}).values()] if a.render else [],
+        "review_views_per_character": ["front", "side", "back", "three-quarter", "face", "accessory"] if a.render else [],
+    }
+    manifest["files"]["review_metadata"] = "review-metadata.json"
     manifest["note"]="Procedural first-pass geometry only. Not a final likeness, facial rig, or animation-ready asset. Compare against canonical sheets before approval."
+    review_metadata = {
+        "schema_version": "1.0.0",
+        "blender_version": bpy.app.version_string,
+        "model_version": "blocking-v0.2",
+        "render_profile": {
+            "engine": scene.render.engine,
+            "resolution": [scene.render.resolution_x, scene.render.resolution_y],
+            "color_management": scene.view_settings.view_transform,
+            "review_views": ["front", "side", "back", "three-quarter", "face", "accessory"],
+        },
+        "characters": [
+            {
+                "character_id": item["character_id"],
+                "review_status": "PENDING_CANONICAL_REFERENCE_COMPARISON",
+                "images": item.get("render_files", {}),
+            }
+            for item in manifest["characters"]
+        ],
+    }
+    (out/"review-metadata.json").write_text(json.dumps(review_metadata, indent=2), encoding="utf-8")
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")
     print(json.dumps(manifest,indent=2))
 

@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 SESSION_NAME="character-prototypes"
-BRANCH="feature/cinematic-location-environments"
+BRANCH="feature/character-pipeline-batch-completion"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 PY_FILE="$SCRIPT_DIR/run_character_prototypes_colab.py"
