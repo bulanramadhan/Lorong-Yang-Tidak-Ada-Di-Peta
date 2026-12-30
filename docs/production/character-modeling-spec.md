@@ -163,3 +163,10 @@ Every image must include character ID, model version, Blender version, render pr
 The existing Blender generator creates a procedural blocking pass and per-character GLB/render outputs. It is useful for testing the production pipeline and checking broad costume differentiation. It does **not** satisfy HIGH, RETOPO, LOOK, RIG, ANIM, EXPORT, or APPROVED. The generated placeholder measurements, face, and colors must not be treated as canon.
 
 The next detailed modeling work is to use the actual canonical PNGs to create measured front/side proportion guides and reference-derived material palettes, then refine Clara as the benchmark character before applying the approved construction standard to Xandria, Nana, and Kira.
+
+
+## 11. Blocking rig implementation status
+
+The implementation batch now includes `scripts/characters/build_character_rigs.py`. It creates a shared neutral humanoid armature template for each cast member, binds the current blocking mesh objects using smooth inverse-distance weights to nearby bone segments, authors technical idle-breathing and head-turn smoke actions, and exports a rigged blocking GLB per character. The Colab runner validates all four rigged GLB signatures and stores the rigging report in the run archive.
+
+This is deliberately a **technical blocking rig**, not a production rig. Because the current model is made of separate primitive mesh objects, distance-based weights are only a first pass; shoulder, elbow, wrist, hip, knee, neck, and garment deformation must be reviewed and corrected after Blender execution. Facial controls, finger controls, IK/FK, corrective shapes, final animation, and approval remain open gates.
