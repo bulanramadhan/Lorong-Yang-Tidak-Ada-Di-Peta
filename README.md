@@ -22,7 +22,7 @@ An AI-assisted horror storytelling and video production studio. This repository 
 
 ## Current status
 
-**Foundation and screenplay continuity baseline are in develop.** The character-first Blender pipeline now includes a pinned Blender 4.0.2 Colab runner, verified Git LFS reference retrieval, reference-board generation, four-character blocking prototype generation, five-angle review renders per character (front/side/back/three-quarter/face), output validation, checksums, and Drive ZIP backups. A Blender-independent static audit is included. The implementation batch is still under review; no Colab runtime pass, reference-matched sculpt, likeness approval, production rig, or finished character model is claimed yet.
+**Foundation and screenplay continuity baseline are in develop.** The character-first Blender pipeline now includes a pinned Blender 4.0.2 Colab runner, verified Git LFS reference retrieval, reference-board generation, four-character blocking prototype generation, five-angle review renders per character (front/side/back/three-quarter/face), deterministic humanoid blocking armatures, distance-weighted mesh binding, technical idle/head-turn smoke actions, rigged GLB exports, output validation, checksums, and Drive ZIP backups. A Blender-independent static audit is included. The implementation batch is still under review; no Colab runtime pass, reference-matched sculpt, likeness approval, production rig, or finished character model is claimed yet.
 
 - [Architecture](docs/architecture/overview.md)
 - [Implementation roadmap](docs/ROADMAP.md)
@@ -36,6 +36,7 @@ An AI-assisted horror storytelling and video production studio. This repository 
 - [3D character manifest](production/characters/manifest.json)
 - [Blender reference workspace tool](scripts/characters/prepare_reference_workspace.py)
 - [Blender 3D character prototype generator](scripts/characters/build_character_prototypes.py)
+- [Blocking character rig and smoke-action builder](scripts/characters/build_character_rigs.py)
 - [Blender-independent character pipeline audit](scripts/characters/audit_character_pipeline.py)
 - [Detailed character modeling specification](docs/production/character-modeling-spec.md)
 - [Audio production plan](docs/production/audio-production-plan.md)
