@@ -38,6 +38,7 @@ REQUIRED_OUTPUTS = {
     "char-kira-rigged-blocking.glb",
     "character-lineup.png",
     "manifest.json",
+    "review-metadata.json",
     "char-clara-prototype.glb",
     "char-xandria-prototype.glb",
     "char-nana-prototype.glb",
