@@ -22,7 +22,7 @@ An AI-assisted horror storytelling and video production studio. This repository 
 
 ## Current status
 
-**Foundation and screenplay continuity baseline are in develop.** The character-first Blender pipeline now includes a pinned Blender 4.0.2 Colab runner, verified Git LFS reference retrieval, reference-board generation, four-character blocking prototype generation, five-angle review renders per character (front/side/back/three-quarter/face), deterministic humanoid blocking armatures, distance-weighted mesh binding, technical idle/head-turn smoke actions, rigged GLB exports, output validation, checksums, and Drive ZIP backups. A Blender-independent static audit is included. The implementation batch is still under review; no Colab runtime pass, reference-matched sculpt, likeness approval, production rig, or finished character model is claimed yet.
+**Foundation and screenplay continuity baseline are in develop.** The character-first Blender pipeline now includes a pinned Blender 4.0.2 Colab runner, verified Git LFS reference retrieval, reference-board generation, four-character blocking prototype generation, six review renders per character (front/side/back/three-quarter/face/accessory), deterministic humanoid blocking armatures, distance-weighted mesh binding, technical idle/head-turn smoke actions, rigged GLB exports, output validation, checksums, and Drive ZIP backups. A Blender-independent static audit is included. The implementation batch is still under review; no Colab runtime pass, reference-matched sculpt, likeness approval, production rig, or finished character model is claimed yet.
 
 - [Architecture](docs/architecture/overview.md)
 - [Implementation roadmap](docs/ROADMAP.md)
@@ -60,3 +60,6 @@ From the repository root after updating the branch:
 git pull --ff-only origin feature/character-pipeline-batch-completion
 bash scripts/characters/blender_character_prototypes.sh
 ```
+
+
+The latest character batch also adds structured garment shells, hand/finger blockouts, signature-accessory geometry refinements, six-view review images, render metadata, and NLA-preserved rig smoke actions. These remain provisional blocking assets pending canonical visual comparison and deformation review.
