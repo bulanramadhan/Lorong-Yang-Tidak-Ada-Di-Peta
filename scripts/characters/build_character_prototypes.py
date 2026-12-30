@@ -355,6 +355,9 @@ def make_character(spec, root, x_offset):
                 rim=bpy.context.object; rim.name=f"{name} | glasses rim"
                 for c in list(rim.users_collection): c.objects.unlink(rim)
                 coll.objects.link(rim); finish(rim,metal)
+                temple_start = (xx + (-0.034 if xx < 0 else 0.034), -0.155, 1.825*s)
+                temple_end = (xx + (-0.145 if xx < 0 else 0.145), 0.018, 1.80*s)
+                curve_line(f"{name} | glasses temple", [at(temple_start), at(temple_end)], 0.006, metal, coll)
             curve_line(f"{name} | glasses bridge",[at((-0.014,-0.16,1.825*s)),at((0,-0.165,1.827*s)),at((0.014,-0.16,1.825*s))],0.005,metal,coll)
     # Character-specific clothing and accessories.
     if kind == "clara":
@@ -364,7 +367,9 @@ def make_character(spec, root, x_offset):
         C("tie knot",(0,-0.16,1.475),(0.05,0.035,0.045),accent,0.008)
         E("backpack body",(0,0.145,1.28),(0.19,0.09,0.25),accent)
         for xx in (-0.15,0.15):
-            curve_line(f"{name} | backpack strap",[at((xx*0.75,-0.11,1.48*s)),at((xx*0.85,-0.14,1.22*s)),at((xx*0.65,-0.12,1.08*s))],0.018,accent,coll)
+            strap_points = [at((xx*0.75,-0.11,1.48*s)),at((xx*0.85,-0.14,1.22*s)),at((xx*0.65,-0.12,1.08*s))]
+            curve_line(f"{name} | backpack strap",strap_points,0.018,accent,coll)
+            curve_line(f"{name} | backpack strap edge",[(p[0] + (0.008 if xx > 0 else -0.008), p[1] - 0.006, p[2]) for p in strap_points],0.0025,metal,coll)
     elif kind == "xandria":
         # Hood volume and chest graphic, no invented readable logo.
         E("hood behind neck",(0,0.095,1.51),(0.19,0.105,0.17),accent)
@@ -378,9 +383,13 @@ def make_character(spec, root, x_offset):
         E("black outer layer",(0,-0.12,1.30),(0.245,0.035,0.27),top)
         curve_line(f"{name} | bag strap",[at((-0.17,-0.17,1.48*s)),at((-0.12,-0.19,1.18*s)),at((0.10,-0.18,0.94*s))],0.018,accent,coll)
         E("crossbody bag",(0.15,-0.18,0.92),(0.105,0.055,0.12),accent)
+        bead_points = []
         for i in range(13):
             a=math.pi*0.08 + i*(math.pi*0.84/12)
-            E(f"prayer bead {i+1}",(0.19+0.045*math.cos(a),-0.205,1.02+0.075*math.sin(a)),(0.012,0.012,0.012),metal)
+            point = (0.19+0.045*math.cos(a),-0.205,1.02+0.075*math.sin(a))
+            bead_points.append(at((point[0], point[1], point[2]*s)))
+            E(f"prayer bead {i+1}",point,(0.012,0.012,0.012),metal)
+        curve_line(f"{name} | prayer bead connecting strand",bead_points,0.003,accent,coll)
     elif kind == "kira":
         E("hood behind neck",(0,0.095,1.51),(0.19,0.105,0.17),accent)
         # Red abstract motif, deliberately no text or unverified logo.
