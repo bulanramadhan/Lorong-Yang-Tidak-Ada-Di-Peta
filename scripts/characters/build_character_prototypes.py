@@ -25,25 +25,25 @@ SEED = 42017
 CHARACTERS = [
     {
         "id": "CHAR-CLARA", "name": "Clara", "height": 1.68,
-        "skin": (0.48, 0.29, 0.22, 1), "hair": (0.018, 0.014, 0.012, 1),
+        "skin": (0.42, 0.42, 0.42, 1), "hair": (0.018, 0.014, 0.012, 1),
         "top": (0.82, 0.83, 0.79, 1), "bottom": (0.045, 0.052, 0.065, 1),
         "accent": (0.22, 0.12, 0.085, 1), "kind": "clara"
     },
     {
         "id": "CHAR-XANDRIA", "name": "Xandria", "height": 1.73,
-        "skin": (0.58, 0.39, 0.31, 1), "hair": (0.014, 0.012, 0.011, 1),
+        "skin": (0.42, 0.42, 0.42, 1), "hair": (0.014, 0.012, 0.011, 1),
         "top": (0.025, 0.028, 0.034, 1), "bottom": (0.28, 0.29, 0.31, 1),
         "accent": (0.48, 0.46, 0.42, 1), "kind": "xandria"
     },
     {
         "id": "CHAR-NANA", "name": "Nana", "height": 1.62,
-        "skin": (0.66, 0.48, 0.39, 1), "hair": (0.025, 0.021, 0.02, 1),
+        "skin": (0.42, 0.42, 0.42, 1), "hair": (0.025, 0.021, 0.02, 1),
         "top": (0.055, 0.06, 0.07, 1), "bottom": (0.88, 0.87, 0.82, 1),
         "accent": (0.78, 0.77, 0.73, 1), "kind": "nana"
     },
     {
         "id": "CHAR-KIRA", "name": "Kira", "height": 1.66,
-        "skin": (0.63, 0.43, 0.34, 1), "hair": (0.014, 0.012, 0.011, 1),
+        "skin": (0.42, 0.42, 0.42, 1), "hair": (0.014, 0.012, 0.011, 1),
         "top": (0.025, 0.028, 0.034, 1), "bottom": (0.035, 0.04, 0.05, 1),
         "accent": (0.62, 0.075, 0.055, 1), "kind": "kira"
     },
@@ -138,6 +138,7 @@ def make_character(spec, root, x_offset):
     root.children.link(coll)
     def at(p): return (p[0]+x_offset, p[1], p[2])
     skin = material(f"{name} | skin", spec["skin"], 0.62)
+    skin["palette_status"] = "TEMPORARY_NEUTRAL_BLOCKING_MATERIAL_NOT_REFERENCE_SAMPLED"
     hair = material(f"{name} | hair", spec["hair"], 0.48)
     top = material(f"{name} | upper garment", spec["top"], 0.84)
     bottom = material(f"{name} | lower garment", spec["bottom"], 0.82)
@@ -216,7 +217,8 @@ def make_character(spec, root, x_offset):
     elif kind == "xandria":
         # Hood volume and chest graphic, no invented readable logo.
         E("hood behind neck",(0,0.095,1.51),(0.19,0.105,0.17),accent)
-        C("abstract hoodie chest graphic",(0,-0.141,1.29),(0.15,0.012,0.11),accent,0.012)
+        graphic = C("graphic placement placeholder - replace from canonical sheet",(0,-0.141,1.29),(0.15,0.012,0.11),accent,0.012)
+        graphic["graphic_status"] = "PLACEHOLDER_NOT_CANONICAL_ARTWORK"
         curve_line(f"{name} | drawstring L",[at((-0.035,-0.153,1.48*s)),at((-0.045,-0.16,1.34*s))],0.004,metal,coll)
         curve_line(f"{name} | drawstring R",[at((0.035,-0.153,1.48*s)),at((0.045,-0.16,1.34*s))],0.004,metal,coll)
     elif kind == "nana":
@@ -231,8 +233,8 @@ def make_character(spec, root, x_offset):
     elif kind == "kira":
         E("hood behind neck",(0,0.095,1.51),(0.19,0.105,0.17),accent)
         # Red abstract motif, deliberately no text or unverified logo.
-        C("red chest motif upper",(0,-0.15,1.34),(0.14,0.014,0.025),accent,0.004, (0,0,-0.12))
-        C("red chest motif lower",(0,-0.15,1.29),(0.10,0.014,0.022),accent,0.004, (0,0,0.12))
+        graphic = C("red graphic placement placeholder - replace from canonical sheet",(0,-0.15,1.315),(0.14,0.014,0.075),accent,0.004)
+        graphic["graphic_status"] = "PLACEHOLDER_NOT_CANONICAL_ARTWORK"
         E("backpack",(0,0.15,1.28),(0.18,0.085,0.24),bottom)
     # Neutral identity metadata on every object in collection.
     for obj in coll.objects:
